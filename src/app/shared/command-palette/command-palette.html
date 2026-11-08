@@ -1,0 +1,60 @@
+@let p = i18n.dict().ui.palette;
+<dialog
+  #dialog
+  class="command-palette"
+  aria-labelledby="command-palette-title"
+  (click)="onDialogClick($event)"
+  (close)="onDialogClose()"
+>
+  <div class="command-palette__box">
+    <h2 class="sr-only" id="command-palette-title">{{ p.title }}</h2>
+
+    <div class="command-palette__search">
+      <label class="sr-only" for="command-palette-input">{{ p.inputLabel }}</label>
+      <input
+        #input
+        class="command-palette__input"
+        id="command-palette-input"
+        type="text"
+        role="combobox"
+        autocomplete="off"
+        spellcheck="false"
+        [attr.placeholder]="p.placeholder"
+        aria-expanded="true"
+        aria-controls="command-palette-list"
+        aria-autocomplete="list"
+        [attr.aria-activedescendant]="activeId()"
+        [value]="query()"
+        (input)="onInput(input.value)"
+        (keydown)="onKeydown($event)"
+      />
+      <button type="button" class="command-palette__close tag_s" (click)="palette.close()">
+        <span class="sr-only">{{ p.close }}</span>
+        <span aria-hidden="true">ESC</span>
+      </button>
+    </div>
+
+    <div class="command-palette__list" id="command-palette-list" role="listbox" [attr.aria-label]="p.listLabel">
+      @for (group of groups(); track group.name) {
+        <div class="command-palette__group" role="group" [attr.aria-label]="group.name">
+          <p class="command-palette__group-title tag_s" aria-hidden="true">{{ group.name }}</p>
+          @for (item of group.items; track item.cmd.id) {
+            <div
+              class="command-palette__option body_regular_m"
+              role="option"
+              [id]="'cmd-' + item.cmd.id"
+              [class.is-active]="item.index === activeIndex()"
+              [attr.aria-selected]="item.index === activeIndex()"
+              (click)="execute(item.cmd)"
+              (mousemove)="activeIndex.set(item.index)"
+            >{{ item.cmd.label }}</div>
+          }
+        </div>
+      } @empty {
+        <p class="command-palette__empty body_regular_s">{{ p.empty }}</p>
+      }
+    </div>
+
+    <p class="command-palette__status body_regular_s" role="status" aria-live="polite">{{ status() }}</p>
+  </div>
+</dialog>

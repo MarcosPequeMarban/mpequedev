@@ -1,23 +1,11 @@
-<navbar></navbar>
+<a class="skip-link" href="#main-content" (click)="skipToContent($event)">{{ i18n.dict().ui.skipToContent }}</a>
 
-<router-outlet></router-outlet>
+<app-site-header />
 
-<footer class="site-footer">
-  <div class="container footer-content">
+<main class="app__main" id="main-content" tabindex="-1" #main>
+  <router-outlet />
+</main>
 
-    <div class="footer-left">
-      <span class="footer-name">
-        © 2025 Marcos · Software Developer
-      </span>
-    </div>
+<app-site-footer />
 
-    <div class="footer-right">
-      <span>Java</span>
-      <span>Angular</span>
-      <span>Liferay</span>
-      <span>Android</span>
-      <span>Docker</span>
-    </div>
-
-  </div>
-</footer>
+<app-command-palette />

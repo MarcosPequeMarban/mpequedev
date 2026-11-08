@@ -1,0 +1,951 @@
+{
+  "meta": {
+    "homeTitle": "Marcos Peque Marbán · Software Developer",
+    "homeDescription": "Marcos Peque Marbán, software developer in Salamanca, Spain. Projects, experience and stack: Java, Spring Boot, Angular, Liferay and Android.",
+    "jobTitle": "Rising Software Engineer",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "This page does not exist on the portfolio of Marcos Peque Marbán."
+  },
+  "ui": {
+    "skipToContent": "Skip to content",
+    "mainNav": "Main",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "openCommandMenu": "Open command menu",
+    "themeToDark": "Switch to dark theme",
+    "themeToLight": "Switch to light theme",
+    "language": "Language",
+    "opensNewTab": "(opens in a new tab)",
+    "footerHintBefore": "Press",
+    "footerHintAfter": "to navigate",
+    "sections": {
+      "projects": "Projects",
+      "experience": "Experience",
+      "stack": "Stack",
+      "about": "About",
+      "contact": "Contact"
+    },
+    "paletteSections": {
+      "projects": "Projects",
+      "experience": "Experience & education",
+      "stack": "Stack",
+      "about": "About",
+      "contact": "Contact"
+    },
+    "palette": {
+      "title": "Command menu",
+      "inputLabel": "Type a command or search",
+      "placeholder": "Type a command or search…",
+      "close": "Close command menu",
+      "listLabel": "Commands",
+      "empty": "No results",
+      "groupGoTo": "Go to",
+      "groupCases": "Case studies",
+      "groupActions": "Actions",
+      "copyEmail": "Copy email",
+      "copied": "Email copied",
+      "copyFailed": "Could not copy the email",
+      "sendEmail": "Send an email",
+      "openPrefix": "Open"
+    },
+    "caseStudy": {
+      "home": "Home",
+      "projects": "Projects",
+      "breadcrumb": "Breadcrumb",
+      "details": "Project details",
+      "stack": "Stack",
+      "links": "Links",
+      "onThisPage": "On this page",
+      "nextProject": "Next project",
+      "nextProjectLabel": "Next project"
+    },
+    "projects": {
+      "title": "Selected projects",
+      "highlights": "Highlights",
+      "stack": "Stack",
+      "readCase": "Read the case study",
+      "repository": "Repository"
+    },
+    "notFound": {
+      "eyebrow": "Error 404",
+      "title": "This page doesn't exist.",
+      "text": "The link may be old or mistyped. You can go back to the home page or browse the projects.",
+      "home": "Back to home",
+      "projects": "See projects"
+    }
+  },
+  "hero": {
+    "eyebrow": "Full-Stack Developer · Salamanca, Spain",
+    "title": "I build software, from the interface to the data.",
+    "lead": "I'm Marcos Peque Marbán, a software developer at NTT DATA in Salamanca, Spain. I work with a full view of the system: I understand how a Java and Spring Boot back end fits with interfaces in Angular, Liferay and Android to build solid, maintainable solutions.",
+    "leadMore": "I'm driven by growing as a developer, sharpening my technical skills and adapting to different contexts and projects, always with good practices and a will to keep learning. Away from the keyboard, football, the gym and boxing have taught me discipline and consistency.",
+    "photoAlt": "Portrait of Marcos Peque Marbán",
+    "primaryCta": "See projects",
+    "secondaryCta": "Get in touch"
+  },
+  "diagram": {
+    "label": "How I work across layers: interface, API and data",
+    "groupLabel": "Highlight a layer",
+    "layers": {
+      "fe": {
+        "button": "Frontend",
+        "tag": "01 · INTERFACE",
+        "tech": "Angular · Liferay · HTML/CSS · Android",
+        "caption": "Interface: what people see and use — Angular apps, Liferay portals and Android screens."
+      },
+      "be": {
+        "button": "Backend",
+        "tag": "02 · API & LOGIC",
+        "tech": "Java · Spring Boot · REST",
+        "caption": "API and logic: business rules and REST services in Java with Spring Boot."
+      },
+      "db": {
+        "button": "Data",
+        "tag": "03 · DATA",
+        "tech": "SQL · PL/SQL · MongoDB · Room",
+        "caption": "Data: modelling and queries with SQL, PL/SQL, MongoDB and Room on Android."
+      }
+    }
+  },
+  "experience": {
+    "title": "Experience & education",
+    "work": "Work",
+    "education": "Education",
+    "finalProject": "Final project",
+    "grade": "grade",
+    "caseStudy": "Case study",
+    "thesis": "Thesis PDF",
+    "workItems": {
+      "nttdata": {
+        "period": "Feb 2026 – Present",
+        "role": "Rising Software Engineer",
+        "details": "Salamanca · Hybrid.",
+        "pending": "[PENDING: what you work on now]"
+      },
+      "nttdata-internship": {
+        "period": "Oct 2025 – Dec 2025",
+        "role": "Software Developer (internship)",
+        "details": "Salamanca · Hybrid. Liferay, Angular, HTML5/CSS3, Java back end with Spring Boot. Real-project incident resolution."
+      },
+      "infocentro": {
+        "period": "Apr 2023 – Jun 2023",
+        "role": "IT Support Technician",
+        "details": "On-site. User support, hardware and software maintenance, system setup."
+      }
+    },
+    "educationItems": {
+      "dam": {
+        "period": "2023 – 2025",
+        "city": "Salamanca",
+        "title": "Multiplatform App Development (DAM)",
+        "details": "Java, databases and practical projects for professional environments."
+      },
+      "smr": {
+        "period": "2020 – 2023",
+        "title": "Microcomputer Systems and Networks (SMR)",
+        "details": "Systems administration, local networks, technical support and basic security."
+      }
+    }
+  },
+  "stack": {
+    "title": "Stack",
+    "groups": [
+      {
+        "tag": "BACKEND",
+        "title": "Java · Spring Boot",
+        "detail": "Business logic and REST APIs."
+      },
+      {
+        "tag": "FRONTEND",
+        "title": "Angular · Liferay",
+        "detail": "HTML5 · CSS3 · JavaScript. Corporate portals."
+      },
+      {
+        "tag": "MOBILE",
+        "title": "Android",
+        "detail": "Java · Room · MVVM · XML."
+      },
+      {
+        "tag": "DATA",
+        "title": "SQL · PL/SQL",
+        "detail": "MongoDB · XML."
+      },
+      {
+        "tag": "TOOLS",
+        "title": "Git · Docker",
+        "detail": "IntelliJ · Eclipse · Android Studio · Jira · Figma · Odoo (basic)."
+      },
+      {
+        "tag": "SYSTEMS",
+        "title": "Windows · Linux",
+        "detail": "Local networks · basic security · hardware and support."
+      }
+    ],
+    "extra": {
+      "tag": "ALSO",
+      "title": "Python · C · Kotlin",
+      "detail": "Basic to intermediate level."
+    }
+  },
+  "about": {
+    "title": "About",
+    "statement": "I like to understand the full context of a project — not just close tasks, but why each technical decision is made and how it affects the whole system.",
+    "statementNote": "I value clear, well-structured solutions that other people can work on comfortably.",
+    "basedInTag": "BASED IN",
+    "basedInValue": "Salamanca, Spain",
+    "localTime": "Local time",
+    "offKeyboardTag": "OFF THE KEYBOARD",
+    "offKeyboardValue": "Football · Gym · Boxing",
+    "offKeyboardNote": "Discipline and consistency I bring to work.",
+    "learningTag": "ALWAYS LEARNING",
+    "learningValue": "Software · Languages · Finance",
+    "teamworkTag": "TEAMWORK",
+    "teamworkValue": "Empathy and communication are key. I like building a good atmosphere and trust.",
+    "photoPortraitLabel": "NEW PHOTO · portrait · smart · 4:5",
+    "photoPortraitAlt": "Photo placeholder: professional portrait, business attire",
+    "photoDeskLabel": "NEW PHOTO · working at desk · 16:9",
+    "photoDeskAlt": "Photo placeholder: working at the desk, landscape"
+  },
+  "contact": {
+    "title": "Let's build something solid.",
+    "text": "Open to new professional opportunities where I can keep growing and add value.",
+    "emailCta": "Email me",
+    "copyCta": "Copy email",
+    "copiedCta": "Email copied",
+    "copyError": "Could not copy. Use the email button instead.",
+    "photoLabel": "NEW PHOTO · smiling · 4:5",
+    "photoAlt": "Photo placeholder: approachable portrait"
+  },
+  "projects": {
+    "healthy-wallet": {
+      "title": "Healthy Wallet",
+      "shortTitle": "Healthy Wallet",
+      "eyebrow": "Final degree project · DAM",
+      "homeLabel": "Final degree project",
+      "homeSummary": "Android app for personal finance and financial education, designed for people with no prior financial knowledge: income, expenses, budgets, savings goals and monthly statistics.",
+      "lead": "An Android app that helps people with no financial background manage their money and learn the basics of personal finance.",
+      "featured": {
+        "badges": [
+          {
+            "label": "Final degree project",
+            "tone": "accent"
+          },
+          {
+            "label": "Grade 8.43",
+            "tone": "muted"
+          }
+        ],
+        "chips": [
+          "Java",
+          "Android",
+          "Room · SQLite",
+          "MVVM",
+          "XML"
+        ],
+        "media": {
+          "kind": "screen",
+          "label": "SCREENSHOTS · 2–3 phones · 4:3",
+          "alt": "Photo placeholder: Healthy Wallet app screenshots",
+          "ratio": "landscape"
+        }
+      },
+      "meta": [
+        {
+          "label": "Type",
+          "value": "Final degree project"
+        },
+        {
+          "label": "School",
+          "value": "I.E.S. Venancio Blanco"
+        },
+        {
+          "label": "Year",
+          "value": "2025"
+        },
+        {
+          "label": "Grade",
+          "value": "8.43"
+        },
+        {
+          "label": "Platform",
+          "value": "Android"
+        }
+      ],
+      "cover": {
+        "kind": "screen",
+        "label": "COVER · 3 phone screenshots on a coloured background · 16:8",
+        "alt": "Image placeholder: Healthy Wallet cover with app screens",
+        "ratio": "wide"
+      },
+      "stack": [
+        "Java",
+        "Android",
+        "Room",
+        "SQLite",
+        "MVVM",
+        "XML",
+        "Git"
+      ],
+      "links": {
+        "repo": "Repository on GitHub",
+        "thesis": "Thesis · PDF, 5.3 MB",
+        "slides": "Presentation · PPTX, 2.2 MB"
+      },
+      "sections": [
+        {
+          "id": "problem",
+          "title": "The problem",
+          "blocks": [
+            {
+              "type": "p",
+              "text": [
+                "Many people manage their money without any financial training, and most finance apps assume they already know the basics."
+              ]
+            },
+            {
+              "type": "pending",
+              "text": "[PENDING: expand with the context from the thesis]"
+            }
+          ]
+        },
+        {
+          "id": "solution",
+          "title": "The solution",
+          "blocks": [
+            {
+              "type": "p",
+              "text": [
+                "An app that combines everyday money management with a learning module:"
+              ]
+            },
+            {
+              "type": "ul",
+              "items": [
+                [
+                  "Income, expenses and budgets"
+                ],
+                [
+                  "Savings goals tracking"
+                ],
+                [
+                  "Monthly balance and visual statistics"
+                ],
+                [
+                  "Financial education module"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "architecture",
+          "title": "Architecture",
+          "blocks": [
+            {
+              "type": "p",
+              "text": [
+                "MVVM keeps the screens independent from the data; Room on top of SQLite stores everything locally on the device."
+              ]
+            },
+            {
+              "type": "flow",
+              "steps": [
+                "View · XML",
+                "ViewModel",
+                "Repository",
+                "Room · SQLite"
+              ]
+            },
+            {
+              "type": "pending",
+              "text": "[CONFIRM: Repository layer exists in the code]"
+            }
+          ]
+        },
+        {
+          "id": "screens",
+          "title": "Screens",
+          "blocks": [
+            {
+              "type": "gallery",
+              "items": [
+                {
+                  "kind": "screen",
+                  "label": "SCREEN · dashboard",
+                  "alt": "Screenshot placeholder: dashboard",
+                  "ratio": "phone"
+                },
+                {
+                  "kind": "screen",
+                  "label": "SCREEN · budgets",
+                  "alt": "Screenshot placeholder: budgets",
+                  "ratio": "phone"
+                },
+                {
+                  "kind": "screen",
+                  "label": "SCREEN · statistics",
+                  "alt": "Screenshot placeholder: statistics",
+                  "ratio": "phone"
+                },
+                {
+                  "kind": "screen",
+                  "label": "SCREEN · learn",
+                  "alt": "Screenshot placeholder: education module",
+                  "ratio": "phone"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "title": "Result",
+          "blocks": [
+            {
+              "type": "stats",
+              "items": [
+                {
+                  "value": "8.43",
+                  "label": "Final project grade"
+                },
+                {
+                  "value": "[#]",
+                  "label": "[PENDING: a real figure — screens, tests, entities…]",
+                  "pending": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "iberdrola": {
+      "title": "Iberdrola Spain commercial website",
+      "shortTitle": "Iberdrola Spain",
+      "eyebrow": "Corporate project · NTT DATA",
+      "homeLabel": "Corporate project · NTT DATA",
+      "homeSummary": "Front-end work with Liferay, HTML, CSS and Angular in pre-production environments, inside a team with daily rituals. Private code — no screenshots.",
+      "lead": "Front-end work on the commercial website of Iberdrola in Spain, as part of an NTT DATA team working for the end client.",
+      "meta": [
+        {
+          "label": "Client",
+          "value": "Iberdrola (end client)"
+        },
+        {
+          "label": "Company",
+          "value": "NTT DATA"
+        },
+        {
+          "label": "Role",
+          "value": "Software Developer"
+        },
+        {
+          "label": "Period",
+          "value": "2025",
+          "pending": "[CONFIRM]"
+        },
+        {
+          "label": "Mode",
+          "value": "Hybrid · Salamanca"
+        }
+      ],
+      "notice": [
+        {
+          "strong": "Confidential project."
+        },
+        " No code, screenshots or client data are shown. This page describes my role and the way of working."
+      ],
+      "stack": [
+        "Liferay",
+        "HTML",
+        "CSS",
+        "Angular",
+        "Jira",
+        "Figma"
+      ],
+      "sections": [
+        {
+          "id": "context",
+          "title": "Context",
+          "blocks": [
+            {
+              "type": "p",
+              "text": [
+                "A large corporate website for an end client, built and maintained by a team inside a consultancy. My first experience in a real enterprise project, with its processes, environments and team rituals."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "role",
+          "title": "What I did",
+          "blocks": [
+            {
+              "type": "ul",
+              "items": [
+                [
+                  "Front-end development with Liferay, HTML and CSS"
+                ],
+                [
+                  "Training and collaboration on Angular tasks"
+                ],
+                [
+                  "Work in pre-production environments"
+                ],
+                [
+                  "Incident resolution on a live project"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "workflow",
+          "title": "How we worked",
+          "blocks": [
+            {
+              "type": "p",
+              "text": [
+                "Every change followed the same path, coordinated in daily meetings:"
+              ]
+            },
+            {
+              "type": "flow",
+              "steps": [
+                "Task · Jira",
+                "Design · Figma",
+                "Build · Liferay, HTML/CSS",
+                "Review · pre-production"
+              ]
+            },
+            {
+              "type": "pending",
+              "text": "[CONFIRM: this flow matches how the team worked]"
+            }
+          ]
+        },
+        {
+          "id": "learned",
+          "title": "What I learned",
+          "blocks": [
+            {
+              "type": "p",
+              "text": [
+                "Good practices and teamwork in a professional environment."
+              ]
+            },
+            {
+              "type": "pending",
+              "text": "[PENDING: 2–3 concrete lessons in your words]"
+            }
+          ]
+        }
+      ]
+    },
+    "la-tahona-de-alejos": {
+      "title": "La Tahona de Alejos",
+      "shortTitle": "La Tahona de Alejos",
+      "eyebrow": "Custom WordPress theme",
+      "homeLabel": "Client project · WordPress · 2026",
+      "homeSummary": "WordPress theme built from scratch for an artisan bakery: design tokens, semantic markup, technical SEO and GEO, so search engines and AI assistants understand it and cite it.",
+      "lead": "A WordPress theme built from scratch for an artisan bakery: design tokens, semantic markup, technical SEO and GEO, so search engines and AI assistants understand it and cite it.",
+      "meta": [
+        {
+          "label": "Role",
+          "value": "Front-end & WordPress developer (solo)"
+        },
+        {
+          "label": "Client",
+          "value": "La Tahona de Alejos, artisan bakery since 1999"
+        },
+        {
+          "label": "Year",
+          "value": "2026"
+        },
+        {
+          "label": "Live site",
+          "value": "latahonadealejos.com",
+          "badge": "Launching soon"
+        }
+      ],
+      "cover": {
+        "kind": "screen",
+        "label": "COVER · website on desktop + phone · 16:8",
+        "alt": "Image placeholder: La Tahona website on desktop and phone",
+        "ratio": "wide"
+      },
+      "stack": [
+        "Semantic HTML5",
+        "CSS3 · BEM · Design tokens",
+        "Vanilla JS",
+        "WordPress (custom theme)",
+        "PHP 8.2",
+        "Schema.org / JSON-LD",
+        "Technical SEO · GEO",
+        "WCAG AA",
+        "WooCommerce"
+      ],
+      "sections": [
+        {
+          "id": "brief",
+          "title": "The brief",
+          "blocks": [
+            {
+              "type": "p",
+              "text": [
+                "A family bakery with two shops in Benavente needed a website to show its products, help people find both shops and grow into an online shop later. My goal was to build it like a professional product: maintainable, accessible, and easy for both Google and AI assistants to read."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "approach",
+          "title": "The approach",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                {
+                  "title": "Foundations and tokens",
+                  "text": [
+                    "Every color, space, radius, shadow and font size comes from a design token in ",
+                    {
+                      "code": ":root"
+                    },
+                    ". Colors also come in RGB, for transparencies. Reusable text classes (",
+                    {
+                      "code": "title_*"
+                    },
+                    ", ",
+                    {
+                      "code": "body_*"
+                    },
+                    ", ",
+                    {
+                      "code": "tag_*"
+                    },
+                    ") are combined with BEM components, so every new page looks like the rest without new CSS."
+                  ]
+                },
+                {
+                  "title": "Structure",
+                  "text": [
+                    "BEM CSS split by layer: foundations, base, components, and one stylesheet per page, loaded only where it's needed. Vanilla JS organised by module, with guard clauses. Every piece of data is defined once and feeds both the HTML and the structured data. Mobile-first, checked at six breakpoints from 360 to 1920 px."
+                  ]
+                },
+                {
+                  "title": "Semantic markup and accessibility",
+                  "text": [
+                    "One h1 per page, labelled landmarks and sections, ",
+                    {
+                      "code": "aria-current"
+                    },
+                    ", ",
+                    {
+                      "code": "aria-expanded"
+                    },
+                    ", native ",
+                    {
+                      "code": "<details>"
+                    },
+                    " accordions, descriptive alt text, decorative icons hidden from screen readers, a skip link, a branded ",
+                    {
+                      "code": ":focus-visible"
+                    },
+                    ", and reduced-motion support everywhere (WCAG AA)."
+                  ]
+                },
+                {
+                  "title": "Technical SEO",
+                  "text": [
+                    "Unique metadata on every page, canonical URLs, Open Graph, noindex for utility and legal pages, breadcrumbs, ",
+                    {
+                      "code": "fetchpriority"
+                    },
+                    " on the hero (LCP), explicit image sizes (no layout shift) and self-hosted fonts."
+                  ]
+                },
+                {
+                  "title": "Structured data and GEO",
+                  "text": [
+                    "A Bakery schema with both shops (address, coordinates, opening hours) linked to its social profiles. An FAQ written as short, direct answers with FAQPage markup, and an ",
+                    {
+                      "code": "llms.txt"
+                    },
+                    ", so AI assistants can understand the business and quote it."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "code-screens",
+          "title": "Code & screens",
+          "blocks": [
+            {
+              "type": "gallery",
+              "items": [
+                {
+                  "kind": "code",
+                  "label": "CODE · ~15–20 lines · syntax-highlighted",
+                  "alt": "Code placeholder: excerpt of the :root design tokens or the JSON-LD for both shops",
+                  "pending": "[PENDING: real snippet from the theme — :root tokens or JSON-LD of both shops]",
+                  "caption": "From the theme's source."
+                },
+                {
+                  "kind": "screen",
+                  "label": "MOBILE · home page",
+                  "alt": "Screenshot placeholder: home page on a phone",
+                  "ratio": "phone",
+                  "caption": "Home page on mobile."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "title": "Result",
+          "blocks": [
+            {
+              "type": "stats",
+              "items": [
+                {
+                  "value": "6",
+                  "label": "breakpoints, mobile-first from 360 to 1920 px"
+                },
+                {
+                  "value": "3",
+                  "label": "schema types: Bakery (2 shops), FAQPage, Breadcrumbs"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "portfolio": {
+      "title": "This portfolio",
+      "shortTitle": "This portfolio",
+      "eyebrow": "Personal project · Angular",
+      "homeLabel": "Personal project · Angular · 2026",
+      "homeSummary": "Angular portfolio, statically prerendered in four languages: design tokens, semantic markup, technical SEO, structured data and security headers.",
+      "lead": "My personal website, built with Angular and prerendered in four languages: designed with tokens, accessible, with technical SEO and GEO, and protected with security headers.",
+      "meta": [
+        {
+          "label": "Type",
+          "value": "Personal website"
+        },
+        {
+          "label": "Role",
+          "value": "Design & development (solo)"
+        },
+        {
+          "label": "Year",
+          "value": "2026"
+        },
+        {
+          "label": "Languages",
+          "value": "EN · ES · DE · FR"
+        },
+        {
+          "label": "Hosting",
+          "value": "Vercel"
+        }
+      ],
+      "cover": {
+        "kind": "screen",
+        "label": "COVER · website on desktop + phone · 16:8",
+        "alt": "Image placeholder: this portfolio on desktop and phone",
+        "ratio": "wide"
+      },
+      "stack": [
+        "Angular 21",
+        "TypeScript",
+        "Signals",
+        "@angular/ssr · static prerender",
+        "SCSS · BEM · Design tokens",
+        "Custom i18n",
+        "Schema.org / JSON-LD",
+        "Vitest",
+        "Vercel"
+      ],
+      "links": {
+        "repo": "Repository on GitHub"
+      },
+      "sections": [
+        {
+          "id": "goal",
+          "title": "The goal",
+          "blocks": [
+            {
+              "type": "p",
+              "text": [
+                "I wanted a personal website that works like a professional product: fast, easy to read in a few clicks, in four languages, and ready for search engines and AI assistants to understand who I am and what I do."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "approach",
+          "title": "The approach",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                {
+                  "title": "Foundations and tokens",
+                  "text": [
+                    "Every color, space, radius, shadow and font size comes from a token in ",
+                    {
+                      "code": ":root"
+                    },
+                    ", with an RGB version for transparencies. Reusable text classes (",
+                    {
+                      "code": "title_*"
+                    },
+                    ", ",
+                    {
+                      "code": "body_*"
+                    },
+                    ", ",
+                    {
+                      "code": "tag_*"
+                    },
+                    ") combined with BEM components, light and dark themes built only with tokens, and a mobile-first layout checked at six breakpoints from 360 to 1920 px."
+                  ]
+                },
+                {
+                  "title": "Angular architecture",
+                  "text": [
+                    "Standalone components with signals and lazy loading per route. All content is defined once in ",
+                    {
+                      "code": "src/data"
+                    },
+                    " and in one JSON file per language: the HTML, the structured data and the sitemap all come from there. A single template renders every case study."
+                  ]
+                },
+                {
+                  "title": "Four languages and prerendering",
+                  "text": [
+                    "A custom i18n service with no dependencies: each language has its own URL, switches without reloading and remembers the visitor's choice. With ",
+                    {
+                      "code": "@angular/ssr"
+                    },
+                    " in static mode, every page is generated as real HTML at build time, with its own ",
+                    {
+                      "code": "lang"
+                    },
+                    ", title and description."
+                  ]
+                },
+                {
+                  "title": "Semantic markup and accessibility",
+                  "text": [
+                    "One h1 per page, labelled landmarks and sections, a skip link, a menu with ",
+                    {
+                      "code": "aria-expanded"
+                    },
+                    ", a command menu built on the native ",
+                    {
+                      "code": "<dialog>"
+                    },
+                    " with keyboard navigation, a branded ",
+                    {
+                      "code": ":focus-visible"
+                    },
+                    ", 44 px touch targets and reduced motion in every animation (WCAG AA)."
+                  ]
+                },
+                {
+                  "title": "Technical SEO and GEO",
+                  "text": [
+                    "Unique metadata, canonical URLs, ",
+                    {
+                      "code": "hreflang"
+                    },
+                    " with ",
+                    {
+                      "code": "x-default"
+                    },
+                    ", Open Graph per language, a multilingual sitemap generated at build time and JSON-LD for ",
+                    {
+                      "code": "Person"
+                    },
+                    ", ",
+                    {
+                      "code": "ProfilePage"
+                    },
+                    ", ",
+                    {
+                      "code": "CreativeWork"
+                    },
+                    " and ",
+                    {
+                      "code": "BreadcrumbList"
+                    },
+                    ", so search engines and AI assistants can identify me and cite me."
+                  ]
+                },
+                {
+                  "title": "Security",
+                  "text": [
+                    "HSTS, ",
+                    {
+                      "code": "nosniff"
+                    },
+                    ", ",
+                    {
+                      "code": "X-Frame-Options"
+                    },
+                    ", ",
+                    {
+                      "code": "Referrer-Policy"
+                    },
+                    " and ",
+                    {
+                      "code": "Permissions-Policy"
+                    },
+                    " headers, a strict CSP with a hash for the only inline script (the build fails if it stops matching), a spam-protected email address and a ",
+                    {
+                      "code": "security.txt"
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "title": "Result",
+          "blocks": [
+            {
+              "type": "stats",
+              "items": [
+                {
+                  "value": "4",
+                  "label": "languages, each with its own HTML"
+                },
+                {
+                  "value": "20",
+                  "label": "prerendered pages (5 per language)"
+                },
+                {
+                  "value": "6",
+                  "label": "breakpoints, from 360 to 1920 px"
+                },
+                {
+                  "value": "1",
+                  "label": "inline script, allowed by hash in the CSP"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+// =============================================================================
+// lang-switcher.scss — Bloque BEM .lang-switcher
+// Base 360: fila de 4 enlaces dentro del panel del menú. Igual en todos los
+// breakpoints (el header decide dónde se coloca).
+// =============================================================================
+
+:host {
+  display: block;
+}
+
+.lang-switcher {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+    padding-inline: var(--space-6);
+    border-radius: var(--radius-8);
+    color: var(--color-muted);
+    font-size: var(--fs-tag-m);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-ink);
+    }
+
+    &.is-current {
+      color: var(--color-ink);
+      text-decoration: underline;
+      text-decoration-thickness: var(--border-2);
+      text-underline-offset: var(--space-4);
+    }
+  }
+}

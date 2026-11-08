@@ -1,0 +1,219 @@
+// =============================================================================
+// site-header.scss — Bloque BEM .site-header
+// Base 360: marca + acciones; la navegación es un panel desplegable.
+// =============================================================================
+
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.site-header {
+  position: relative;
+  z-index: var(--z-header);
+  border-bottom: var(--border-1) solid var(--color-line);
+  background-color: var(--color-bg);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8) var(--space-16);
+    min-height: var(--header-height);
+  }
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    font-family: var(--font-heading);
+    font-size: var(--fs-brand);
+    font-weight: var(--fw-bold);
+    color: var(--color-ink);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+
+  // Panel móvil: oculto hasta que se abre
+  &__nav {
+    display: none;
+    order: 3;
+    width: 100%;
+    padding-bottom: var(--space-16);
+
+    &.is-open {
+      display: block;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item + &__item {
+    border-top: var(--border-1) solid var(--color-line);
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-comfort);
+    color: var(--color-ink);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  // Botón del menú de comandos: solo escritorio
+  &__palette-button {
+    display: none;
+    align-items: center;
+    min-height: var(--touch-min);
+    padding-inline: var(--space-12);
+    border: var(--border-1) solid var(--color-line);
+    border-radius: var(--radius-10);
+    background-color: var(--color-surface);
+    color: var(--color-muted);
+
+    &:hover {
+      border-color: var(--color-ink);
+      color: var(--color-ink);
+    }
+  }
+
+  &__icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-min);
+    height: var(--touch-min);
+    padding: 0;
+    border: var(--border-1) solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+
+    &:hover {
+      border-color: var(--color-ink);
+    }
+  }
+
+  &__icon {
+    width: var(--icon-m);
+    height: var(--icon-m);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  // Tema claro: se ofrece la luna; tema oscuro: el sol
+  &__icon--sun {
+    display: none;
+  }
+
+  // Menú: hamburguesa cerrado, aspa abierto
+  &__cross {
+    display: none;
+  }
+
+  &__menu-button[aria-expanded='true'] {
+    .site-header__burger {
+      display: none;
+    }
+
+    .site-header__cross {
+      display: inline;
+    }
+  }
+
+  // Selector de idioma dentro del panel móvil
+  &__langs {
+    margin-top: var(--space-8);
+    padding-top: var(--space-8);
+    border-top: var(--border-1) solid var(--color-line);
+  }
+}
+
+:host-context([data-theme='dark']) {
+  .site-header__icon--sun {
+    display: block;
+  }
+
+  .site-header__icon--moon {
+    display: none;
+  }
+}
+
+// ≥ 576 — sin cambios: el panel móvil sigue siendo adecuado
+// ≥ 768 — sin cambios
+
+// ≥ 992 — aparece el botón del menú de comandos (teclado físico)
+@include bp.from(lg) {
+  .site-header__palette-button {
+    display: inline-flex;
+  }
+}
+
+// ≥ 1200 — navegación e idiomas en línea (en 992 no caben los textos en ES/DE/FR)
+@include bp.from(xl) {
+  .site-header {
+    &__inner {
+      flex-wrap: nowrap;
+      gap: var(--space-32);
+    }
+
+    &__nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-24);
+      order: 0;
+      width: auto;
+      margin-left: auto;
+      padding-bottom: 0;
+    }
+
+    &__langs {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    &__list {
+      flex-direction: row;
+      gap: var(--space-24);
+    }
+
+    &__item + &__item {
+      border-top: 0;
+    }
+
+    &__link {
+      min-height: var(--touch-min);
+    }
+
+    &__menu-button {
+      display: none;
+    }
+  }
+}
+
+// ≥ 1920 — sin cambios

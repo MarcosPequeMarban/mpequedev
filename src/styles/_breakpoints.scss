@@ -1,0 +1,28 @@
+// =============================================================================
+// _breakpoints.scss — Breakpoints del proyecto (mobile-first)
+// -----------------------------------------------------------------------------
+// Base: 360 px (sin media query). A partir de ahí, solo `min-width`.
+// Las media queries no admiten custom properties, por eso los valores viven
+// aquí como mapa SCSS y en ningún otro sitio.
+// Uso:  @use 'breakpoints' as bp;   @include bp.from(md) { … }
+// =============================================================================
+
+@use 'sass:map';
+
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1920px,
+);
+
+@mixin from($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Breakpoint desconocido: #{$name}. Usa sm, md, lg, xl o xxl.';
+  }
+
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}

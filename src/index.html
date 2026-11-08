@@ -1,30 +1,39 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <title>MPMDev | Desarrollador de Software</title>
+  <meta charset="utf-8" />
   <base href="/" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+  <!-- Valores por defecto: SeoService los sustituye en cada ruta -->
+  <title>Marcos Peque Marbán · Software Developer</title>
+  <meta name="description" content="Marcos Peque Marbán, software developer in Salamanca, Spain. Projects, experience and stack: Java, Spring Boot, Angular, Liferay and Android." />
+  <meta name="theme-color" content="#FAFAF7" />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- Tema: se aplica antes del primer pintado para evitar el parpadeo -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('mpq-theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fuentes self-hosted: precarga solo de las dos que pintan el primer pantallazo -->
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
   <!-- Favicons -->
-  <link rel="icon" href="branding/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="branding/apple-touch-icon.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="branding/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="branding/favicon-16x16.png" />
-  <link rel="manifest" href="branding/site.webmanifest" />
-
-  <!-- Google Fonts (TIPOGRAFÍA PRO) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link rel="icon" href="/branding/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/branding/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/branding/favicon-96x96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/branding/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/branding/site.webmanifest" />
 </head>
-
 <body>
   <app-root></app-root>
 </body>
-
 </html>

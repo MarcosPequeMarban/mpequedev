@@ -1,0 +1,135 @@
+// =============================================================================
+// system-diagram.scss — Bloque BEM .system-diagram
+// Base 360: tarjeta a todo el ancho; el layout no cambia por breakpoint
+// (el ancho lo controla .hero__diagram).
+// =============================================================================
+
+:host {
+  display: block;
+}
+
+.system-diagram {
+  padding: var(--space-24);
+  border: var(--border-1) solid var(--color-line);
+  border-radius: var(--radius-20);
+  background-color: var(--color-surface);
+
+  &__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    margin-bottom: var(--space-20);
+  }
+
+  &__toggle {
+    min-height: var(--touch-min);
+    padding-inline: var(--space-14);
+    border: var(--border-1) solid var(--color-line);
+    border-radius: var(--radius-pill);
+    background-color: transparent;
+    color: var(--color-ink);
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard);
+
+    &:hover {
+      border-color: var(--color-ink);
+    }
+
+    &.is-active {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent-soft);
+    }
+  }
+
+  &__layers {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__layer {
+    padding: var(--space-16) var(--space-18);
+    border: var(--border-1-5) solid var(--color-line);
+    border-radius: var(--radius-14);
+    background-color: var(--color-bg);
+    transition:
+      border-color var(--duration-base) var(--ease-standard),
+      background-color var(--duration-base) var(--ease-standard);
+
+    &.is-active {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent-soft);
+    }
+  }
+
+  &__tag {
+    color: var(--color-muted);
+  }
+
+  &__tech {
+    margin-top: var(--space-2);
+    font-weight: var(--fw-semibold);
+  }
+
+  // Conector vertical entre capas con dos puntos que viajan
+  &__link {
+    position: relative;
+    width: var(--border-2);
+    height: var(--flow-line-height);
+    margin-inline: auto;
+    background-color: var(--color-line);
+  }
+
+  &__dot {
+    position: absolute;
+    top: 0;
+    left: var(--dot-offset);
+    width: var(--dot-size);
+    height: var(--dot-size);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    animation: system-diagram-flow var(--duration-flow) linear infinite;
+
+    &--late {
+      animation-delay: var(--delay-flow);
+    }
+  }
+
+  &__caption {
+    margin-top: var(--space-16);
+    color: var(--color-muted);
+  }
+}
+
+@keyframes system-diagram-flow {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  15%,
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(var(--flow-travel));
+    opacity: 0;
+  }
+}
+
+// Movimiento reducido: puntos quietos y visibles
+@media (prefers-reduced-motion: reduce) {
+  .system-diagram__dot {
+    animation: none;
+    opacity: 1;
+
+    &--late {
+      top: auto;
+      bottom: 0;
+    }
+  }
+}

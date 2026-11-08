@@ -1,0 +1,115 @@
+// =============================================================================
+// experience-section.scss — Bloque BEM .experience
+// Base 360: trabajo y formación apilados; timeline con línea a la izquierda.
+// =============================================================================
+
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.experience {
+  &__columns {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+  }
+
+  &__column {
+    min-width: 0;
+  }
+
+  &__heading {
+    margin-bottom: var(--space-24);
+    color: var(--color-muted);
+  }
+
+  &__timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+    margin: 0;
+    padding: 0 0 0 var(--space-24);
+    list-style: none;
+    border-left: var(--border-2) solid var(--color-line);
+
+    // Tramo de acento: señala la experiencia más reciente
+    &--progress {
+      background: linear-gradient(var(--color-accent), var(--color-accent)) no-repeat
+        calc(var(--border-2) * -1) 0 / var(--border-2) var(--timeline-progress);
+    }
+  }
+
+  &__period {
+    color: var(--color-muted);
+  }
+
+  &__pending {
+    color: var(--color-pending);
+  }
+
+  &__role {
+    margin-top: var(--space-4);
+    font-family: var(--font-body);
+  }
+
+  &__details {
+    max-width: var(--measure-m);
+    margin-top: var(--space-4);
+    color: var(--color-muted);
+  }
+
+  &__highlight {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8) var(--space-16);
+    margin-top: var(--space-14);
+    padding: var(--space-16) var(--space-18);
+    border-radius: var(--radius-14);
+    background-color: var(--color-accent-soft);
+  }
+
+  &__strong {
+    font-weight: var(--fw-semibold);
+  }
+
+  &__highlight-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-16);
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+  }
+}
+
+// ≥ 576 — timeline con más sangría
+@include bp.from(sm) {
+  .experience__timeline {
+    padding-left: var(--space-28);
+  }
+}
+
+// ≥ 768 — sin cambios
+
+// ≥ 992 — trabajo y formación en dos columnas
+@include bp.from(lg) {
+  .experience {
+    &__columns {
+      flex-direction: row;
+      gap: var(--space-64);
+    }
+
+    &__column {
+      flex: 1 1 0;
+    }
+  }
+}
+
+// ≥ 1200 / ≥ 1920 — sin cambios (contenedor limitado)

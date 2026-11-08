@@ -1,0 +1,146 @@
+// =============================================================================
+// projects-section.scss — Bloque BEM .projects
+// Base 360: tarjeta destacada apilada (texto → captura) y lista en una columna.
+// =============================================================================
+
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.projects {
+  // --- Proyecto destacado ---
+  &__featured {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+    margin-bottom: var(--space-16);
+    padding: var(--space-20);
+    border: var(--border-1) solid var(--color-line);
+    border-radius: var(--radius-24);
+    background-color: var(--color-surface);
+  }
+
+  &__featured-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    min-width: 0;
+  }
+
+  &__summary {
+    max-width: var(--measure-m);
+    color: var(--color-muted);
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-20);
+    margin-top: var(--space-8);
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: var(--touch-min);
+    color: var(--color-ink);
+
+    &--accent {
+      color: var(--color-accent);
+    }
+  }
+
+  &__media {
+    min-height: var(--media-min);
+    border-radius: var(--radius-16);
+  }
+
+  // --- Lista del resto de proyectos ---
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    border-bottom: var(--border-1) solid var(--color-line);
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-block: var(--space-28);
+  }
+
+  &__label {
+    color: var(--color-muted);
+  }
+
+  &__row-body {
+    min-width: 0;
+  }
+
+  &__row-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    min-height: var(--touch-min);
+    color: var(--color-ink);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+
+  &__row-body &__summary {
+    margin-top: var(--space-8);
+  }
+}
+
+// ≥ 576 / ≥ 768 — sin cambios de layout
+
+// ≥ 768 — más padding en la tarjeta destacada
+@include bp.from(md) {
+  .projects__featured {
+    padding: var(--space-32);
+  }
+}
+
+// ≥ 992 — destacado en dos columnas; filas con etiqueta lateral
+@include bp.from(lg) {
+  .projects {
+    &__featured {
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    &__featured-body {
+      flex: 3 1 0;
+    }
+
+    &__media {
+      flex: 2 1 0;
+    }
+
+    &__row {
+      flex-direction: row;
+      gap: var(--space-48);
+    }
+
+    &__label {
+      flex: 0 0 var(--project-label-width);
+      padding-top: var(--space-10);
+    }
+
+    &__row-body {
+      flex: 1 1 0;
+    }
+  }
+}
+
+// ≥ 1200 / ≥ 1920 — sin cambios (contenedor limitado)

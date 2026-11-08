@@ -1,0 +1,30 @@
+<figure class="system-diagram" [attr.aria-label]="diagram().label">
+  <div class="system-diagram__controls" role="group" [attr.aria-label]="diagram().groupLabel">
+    @for (layer of layers(); track layer.id) {
+      <button
+        type="button"
+        class="system-diagram__toggle button_main"
+        [class.is-active]="active() === layer.id"
+        [attr.aria-pressed]="active() === layer.id"
+        (click)="active.set(layer.id)"
+      >{{ layer.button }}</button>
+    }
+  </div>
+
+  <ol class="system-diagram__layers">
+    @for (layer of layers(); track layer.id; let last = $last) {
+      <li class="system-diagram__layer" [class.is-active]="active() === layer.id">
+        <p class="system-diagram__tag tag_s">{{ layer.tag }}</p>
+        <p class="system-diagram__tech body_regular_m">{{ layer.tech }}</p>
+      </li>
+      @if (!last) {
+        <li class="system-diagram__link" aria-hidden="true">
+          <span class="system-diagram__dot"></span>
+          <span class="system-diagram__dot system-diagram__dot--late"></span>
+        </li>
+      }
+    }
+  </ol>
+
+  <figcaption class="system-diagram__caption body_regular_s" aria-live="polite">{{ caption() }}</figcaption>
+</figure>

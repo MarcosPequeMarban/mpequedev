@@ -1,0 +1,204 @@
+// =============================================================================
+// case-block.scss — Bloque BEM .case-block (contenido de los casos de estudio)
+// Base 360: todo a una columna. La galería y las cifras usan flex-wrap y se
+// reparten solas al crecer el ancho; no necesitan media queries.
+// =============================================================================
+
+:host {
+  display: block;
+}
+
+.case-block {
+  &__text {
+    color: var(--color-body);
+  }
+
+  // --- Lista ---
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    margin: 0;
+    padding-left: var(--space-20);
+    color: var(--color-body);
+  }
+
+  // --- Pasos numerados ---
+  &__steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__step {
+    display: flex;
+    gap: var(--space-16);
+    padding: var(--space-20);
+    border: var(--border-1) solid var(--color-line);
+    border-radius: var(--radius-16);
+    background-color: var(--color-surface);
+  }
+
+  &__step-number {
+    padding-top: var(--space-6);
+    color: var(--color-accent);
+  }
+
+  &__step-body {
+    min-width: 0;
+  }
+
+  &__step-title {
+    margin-bottom: var(--space-6);
+  }
+
+  // --- Flujo (pasos con flechas) ---
+  &__flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__flow-step {
+    padding: var(--space-8) var(--space-12);
+    border: var(--border-1) solid var(--color-line-strong);
+    border-radius: var(--radius-10);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  &__flow-arrow {
+    color: var(--color-muted);
+  }
+
+  // --- Galería ---
+  &__gallery {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-12);
+  }
+
+  &__figure {
+    flex: 1 1 var(--media-min-s);
+    min-width: 0;
+
+    &--code {
+      flex: 2 1 var(--card-min-l);
+    }
+
+    &--phone {
+      max-width: var(--phone-max);
+    }
+  }
+
+  &__screen {
+    width: 100%;
+
+    &--wide {
+      aspect-ratio: var(--ratio-wide);
+    }
+
+    &--landscape {
+      aspect-ratio: var(--ratio-landscape);
+    }
+
+    &--portrait {
+      aspect-ratio: var(--ratio-portrait);
+    }
+
+    &--phone {
+      aspect-ratio: var(--ratio-phone);
+      max-height: var(--phone-max-height);
+    }
+
+    &--square {
+      aspect-ratio: var(--ratio-square);
+    }
+  }
+
+  &__code {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-16);
+    min-height: var(--code-min-height);
+    padding: var(--space-24);
+    border-radius: var(--radius-18);
+    background-color: var(--color-code-bg);
+    color: var(--color-code-ink);
+    line-height: var(--lh-code);
+  }
+
+  &__code-dots {
+    display: flex;
+    gap: var(--space-6);
+  }
+
+  &__code-dot {
+    width: var(--space-10);
+    height: var(--space-10);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-code-dot);
+  }
+
+  &__code-pending {
+    color: var(--color-code-pending);
+    font-weight: var(--fw-semibold);
+  }
+
+  &__caption {
+    margin-top: var(--space-8);
+    color: var(--color-muted);
+  }
+
+  // --- Cifras ---
+  &__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__stat {
+    flex: 1 1 var(--media-min-s);
+    padding: var(--space-24);
+    border: var(--border-1) solid var(--color-line);
+    border-radius: var(--radius-18);
+    background-color: var(--color-surface);
+
+    &.is-pending {
+      border: var(--border-2) dashed var(--color-placeholder);
+      background-color: transparent;
+
+      .case-block__stat-value,
+      .case-block__stat-label {
+        color: var(--color-pending);
+      }
+    }
+  }
+
+  &__stat-value {
+    font-family: var(--font-heading);
+    font-size: var(--fs-stat);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-stat);
+    color: var(--color-accent);
+  }
+
+  &__stat-label {
+    margin-top: var(--space-8);
+    color: var(--color-body);
+  }
+}
+
+// ≥ 576 / 768 / 992 / 1200 / 1920 — sin media queries (flex-wrap reparte solo)

@@ -1,0 +1,52 @@
+// =============================================================================
+// stack-section.scss — Bloque BEM .stack
+// Base 360: una columna. auto-fit reparte columnas según el ancho disponible
+// (1 → 2 → 3) sin media queries extra.
+// =============================================================================
+
+:host {
+  display: block;
+}
+
+.stack {
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-8) var(--space-24);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min-l)), 1fr));
+    gap: var(--space-16);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__card {
+    padding: var(--space-24);
+    border: var(--border-1) solid var(--color-line);
+    border-radius: var(--radius-18);
+    background-color: var(--color-surface);
+  }
+
+  &__tag {
+    margin-bottom: var(--space-12);
+    color: var(--color-accent);
+  }
+
+  &__title {
+    font-weight: var(--fw-semibold);
+  }
+
+  &__detail {
+    margin-top: var(--space-6);
+    color: var(--color-muted);
+  }
+}
+
+// ≥ 576 / 768 / 992 / 1200 / 1920 — sin media queries: el grid auto-fit
+// pasa a 2 columnas hacia 650 px y a 3 columnas hacia 980 px.

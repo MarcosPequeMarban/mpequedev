@@ -1,0 +1,22 @@
+@let hero = i18n.dict().hero;
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__inner container">
+    <div class="hero__content">
+      <p class="hero__eyebrow tag_m">{{ hero.eyebrow }}</p>
+      <h1 class="hero__title title_xl" id="hero-title">{{ hero.title }}</h1>
+      <p class="hero__lead body_regular_l">{{ hero.lead }}</p>
+      <p class="hero__pending pending-note">{{ hero.pending }}</p>
+
+      <div class="hero__actions">
+        <a class="btn-primary button_main" [routerLink]="i18n.link('/')" fragment="projects">
+          {{ hero.primaryCta }}
+        </a>
+        <a class="btn-ghost button_main" [routerLink]="i18n.link('/')" fragment="contact">
+          {{ hero.secondaryCta }}
+        </a>
+      </div>
+    </div>
+
+    <app-system-diagram class="hero__diagram" />
+  </div>
+</section>

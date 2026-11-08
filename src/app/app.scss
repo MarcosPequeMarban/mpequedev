@@ -1,0 +1,13 @@
+// =============================================================================
+// app.scss — Shell de la aplicación
+// El <main> recibe el foco desde el skip link: sin anillo, porque no es un
+// control interactivo (el foco solo marca el punto de partida del teclado).
+// =============================================================================
+
+.app__main {
+  display: block;
+
+  &:focus {
+    outline: none;
+  }
+}

@@ -1,0 +1,89 @@
+@let b = block();
+@switch (b.type) {
+  @case ('p') {
+    <p class="case-block__text body_regular_m"><app-rich-text [text]="b.text" /></p>
+  }
+
+  @case ('ul') {
+    <ul class="case-block__list body_regular_m">
+      @for (item of b.items; track $index) {
+        <li class="case-block__list-item"><app-rich-text [text]="item" /></li>
+      }
+    </ul>
+  }
+
+  @case ('steps') {
+    <ol class="case-block__steps">
+      @for (step of b.items; track step.title; let i = $index) {
+        <li class="case-block__step">
+          <span class="case-block__step-number tag_s" aria-hidden="true">{{ stepNumber(i) }}</span>
+          <div class="case-block__step-body">
+            <h3 class="case-block__step-title title_xs">{{ step.title }}</h3>
+            <p class="case-block__text body_regular_m"><app-rich-text [text]="step.text" /></p>
+          </div>
+        </li>
+      }
+    </ol>
+  }
+
+  @case ('flow') {
+    <ol class="case-block__flow">
+      @for (step of b.steps; track step; let last = $last) {
+        <li class="case-block__flow-step tag_s">{{ step }}</li>
+        @if (!last) {
+          <li class="case-block__flow-arrow" aria-hidden="true">→</li>
+        }
+      }
+    </ol>
+  }
+
+  @case ('gallery') {
+    <div class="case-block__gallery">
+      @for (item of b.items; track item.label) {
+        @if (item.kind === 'code') {
+          <figure class="case-block__figure case-block__figure--code">
+            <div class="case-block__code" role="img" [attr.aria-label]="item.alt">
+              <span class="case-block__code-dots" aria-hidden="true">
+                <span class="case-block__code-dot"></span>
+                <span class="case-block__code-dot"></span>
+                <span class="case-block__code-dot"></span>
+              </span>
+              <span class="case-block__code-pending tag_s">{{ item.pending }}</span>
+              <span class="tag_s">{{ item.label }}</span>
+            </div>
+            @if (item.caption) {
+              <figcaption class="case-block__caption body_regular_s">{{ item.caption }}</figcaption>
+            }
+          </figure>
+        } @else {
+          <figure class="case-block__figure" [class.case-block__figure--phone]="item.ratio === 'phone'">
+            <div
+              class="case-block__screen media-placeholder tag_s"
+              [class]="ratioClass(item.ratio)"
+              role="img"
+              [attr.aria-label]="item.alt"
+            >{{ item.label }}</div>
+            @if (item.caption) {
+              <figcaption class="case-block__caption body_regular_s">{{ item.caption }}</figcaption>
+            }
+          </figure>
+        }
+      }
+    </div>
+  }
+
+  @case ('stats') {
+    <ul class="case-block__stats">
+      @for (stat of b.items; track stat.label) {
+        <li class="case-block__stat" [class.is-pending]="stat.pending">
+          <p class="case-block__stat-value">{{ stat.value }}</p>
+          <p class="case-block__stat-label body_regular_s">{{ stat.label }}</p>
+        </li>
+      }
+    </ul>
+  }
+
+  @case ('pending') {
+    <p class="pending-note">{{ b.text }}</p>
+  }
+}

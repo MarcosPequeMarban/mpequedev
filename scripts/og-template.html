@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>OG image template</title>
+<!-- Plantilla de la imagen Open Graph (public/og/og-default.png, 1200×630).
+     Para regenerarla: abrir este archivo en Chrome a 1200×630 y hacer captura. -->
+<style>
+@font-face{font-family:'Inter';src:url('../public/fonts/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900}
+@font-face{font-family:'Space Grotesk';src:url('../public/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:300 700}
+@font-face{font-family:'JetBrains Mono';src:url('../public/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800}
+:root{--bg:#FAFAF7;--surface:#FFFFFF;--ink:#141414;--muted:#55565B;--line:#E4E4DF;--accent:#1D4ED8;--soft:#E3EAFF}
+*{box-sizing:border-box}
+body{margin:0;width:1200px;height:630px;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;display:flex;padding:72px;gap:56px;align-items:center}
+.text{flex:1}
+.eyebrow{margin:0 0 24px;font-size:22px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:76px;line-height:1.02;letter-spacing:-.03em}
+.lead{margin:28px 0 0;font-size:26px;color:var(--muted)}
+.url{margin:40px 0 0;font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--ink)}
+.diagram{width:340px;padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.layer{padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg)}
+.layer.is-active{border-color:var(--accent);background:var(--soft)}
+.tag{margin:0;font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--muted)}
+.tech{margin:4px 0 0;font-size:19px;font-weight:600}
+.link{position:relative;width:2px;height:34px;margin:0 auto;background:var(--line)}
+.dot{position:absolute;left:-3px;top:12px;width:8px;height:8px;border-radius:999px;background:var(--accent)}
+</style></head>
+<body>
+  <div class="text">
+    <p class="eyebrow">Software Developer · Salamanca, Spain</p>
+    <h1>Marcos Peque Marbán</h1>
+    <p class="lead">Java · Spring Boot · Angular · Liferay · Android</p>
+    <p class="url">mpequedev.work</p>
+  </div>
+  <div class="diagram" aria-hidden="true">
+    <div class="layer"><p class="tag">01 · INTERFACE</p><p class="tech">Angular · Liferay</p></div>
+    <div class="link"><span class="dot"></span></div>
+    <div class="layer is-active"><p class="tag">02 · API &amp; LOGIC</p><p class="tech">Java · Spring Boot</p></div>
+    <div class="link"><span class="dot"></span></div>
+    <div class="layer"><p class="tag">03 · DATA</p><p class="tech">SQL · MongoDB</p></div>
+  </div>
+</body></html>

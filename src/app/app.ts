@@ -1,14 +1,31 @@
-import { Component, signal } from '@angular/core';
+/**
+ * App — Shell: skip link, header, <main>, footer y menú de comandos.
+ */
+
+import { ChangeDetectionStrategy, Component, ElementRef, inject, viewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Navbar } from './shared/navbar/navbar';
+
+import { I18nService } from './core/i18n.service';
+import { CommandPalette } from './shared/command-palette/command-palette';
+import { SiteFooter } from './shared/site-footer/site-footer';
+import { SiteHeader } from './shared/site-header/site-header';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [RouterOutlet, Navbar],
+  imports: [RouterOutlet, SiteHeader, SiteFooter, CommandPalette],
   templateUrl: './app.html',
-  styleUrls: ['./app.scss'],
+  styleUrl: './app.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  protected readonly title = signal('mpequedev');
+  protected readonly i18n = inject(I18nService);
+  private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
+
+  /** Salta al contenido sin cambiar la URL (evita navegar con href="#…"). */
+  protected skipToContent(event: Event): void {
+    event.preventDefault();
+    const main = this.main().nativeElement;
+    main.focus();
+    main.scrollIntoView();
+  }
 }

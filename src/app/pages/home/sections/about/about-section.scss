@@ -1,0 +1,96 @@
+// =============================================================================
+// about-section.scss — Bloque BEM .about (bento)
+// Base 360: una columna; las celdas anchas/altas solo se expanden desde 768,
+// cuando el grid ya tiene al menos dos columnas (evita desbordes en móvil).
+// =============================================================================
+
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.about {
+  &__bento {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
+    grid-auto-rows: minmax(var(--media-min-s), auto);
+    gap: var(--space-16);
+  }
+
+  &__picture {
+    display: block;
+    min-height: var(--card-min);
+  }
+
+  &__photo {
+    width: 100%;
+    height: 100%;
+    min-height: var(--card-min);
+    border-radius: var(--radius-18);
+    object-fit: cover;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-12);
+    padding: var(--space-24);
+    border: var(--border-1) solid var(--color-line);
+    border-radius: var(--radius-18);
+    background-color: var(--color-surface);
+
+    &--statement {
+      justify-content: center;
+      padding: var(--space-28);
+    }
+
+    &--accent {
+      border-color: transparent;
+      background-color: var(--color-accent-soft);
+    }
+  }
+
+  &__statement {
+    max-width: var(--measure-s);
+  }
+
+  &__tag,
+  &__note {
+    color: var(--color-muted);
+  }
+
+  &__value {
+    font-family: var(--font-body);
+  }
+
+  &__time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__media {
+    min-height: var(--media-min-s);
+  }
+
+  &__cell--tall.about__media {
+    min-height: var(--card-min);
+  }
+}
+
+// ≥ 576 — sin cambios (una columna)
+
+// ≥ 768 — el grid ya tiene 2+ columnas: activamos celdas anchas y altas
+@include bp.from(md) {
+  .about {
+    &__cell--wide {
+      grid-column: span 2;
+    }
+
+    &__cell--tall {
+      grid-row: span 2;
+    }
+  }
+}
+
+// ≥ 992 / ≥ 1200 / ≥ 1920 — sin cambios: auto-fit pasa a 3 columnas solo

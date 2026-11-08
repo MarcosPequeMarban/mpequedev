@@ -1,0 +1,70 @@
+@let t = i18n.dict().ui;
+<header class="site-header" role="banner">
+  <div class="site-header__inner container">
+    <a class="site-header__brand" [routerLink]="i18n.link('/')" (click)="closeMenu()">{{ name }}</a>
+
+    <nav
+      class="site-header__nav"
+      [class.is-open]="menuOpen()"
+      [attr.aria-label]="t.mainNav"
+      id="site-nav"
+    >
+      <ul class="site-header__list">
+        @for (section of sections; track section) {
+          <li class="site-header__item">
+            <a
+              class="site-header__link body_regular_s"
+              [routerLink]="i18n.link('/')"
+              [fragment]="section"
+              (click)="closeMenu()"
+            >{{ t.sections[section] }}</a>
+          </li>
+        }
+      </ul>
+      <app-lang-switcher class="site-header__langs" (picked)="closeMenu()" />
+    </nav>
+
+    <div class="site-header__actions">
+      <button
+        type="button"
+        class="site-header__palette-button tag_s"
+        aria-haspopup="dialog"
+        (click)="palette.open()"
+      >
+        <span class="sr-only">{{ t.openCommandMenu }}</span>
+        <span aria-hidden="true">{{ palette.shortcutLabel() }}</span>
+      </button>
+
+      <!-- Los dos iconos se pintan siempre; el CSS muestra el que toca según
+           [data-theme] (así el HTML prerenderizado no depende del tema). -->
+      <button
+        type="button"
+        class="site-header__icon-button"
+        [attr.aria-label]="theme.isDark() ? t.themeToLight : t.themeToDark"
+        (click)="theme.toggle()"
+      >
+        <svg class="site-header__icon site-header__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+        <svg class="site-header__icon site-header__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="site-header__icon-button site-header__menu-button"
+        aria-controls="site-nav"
+        [attr.aria-expanded]="menuOpen()"
+        (click)="toggleMenu()"
+      >
+        <span class="sr-only">{{ menuOpen() ? t.closeMenu : t.openMenu }}</span>
+        <svg class="site-header__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path class="site-header__burger" d="M4 7h16M4 12h16M4 17h16"></path>
+          <path class="site-header__cross" d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

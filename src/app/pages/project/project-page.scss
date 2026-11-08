@@ -1,0 +1,228 @@
+// =============================================================================
+// project-page.scss — Bloque BEM .case (layout del caso de estudio)
+// Base 360: todo en una columna; el lateral va antes del contenido.
+// =============================================================================
+
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.case {
+  // --- Cabecera ---
+  &__intro {
+    padding-block: var(--space-40);
+  }
+
+  &__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-8);
+    margin: 0 0 var(--space-28);
+    padding: 0;
+    list-style: none;
+    color: var(--color-muted);
+  }
+
+  &__crumb:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--space-8);
+  }
+
+  &__crumb-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    color: var(--color-muted);
+  }
+
+  &__eyebrow {
+    margin-bottom: var(--space-16);
+    color: var(--color-accent);
+  }
+
+  &__lead {
+    max-width: var(--measure-m);
+    margin-top: var(--space-24);
+    color: var(--color-body);
+  }
+
+  &__meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--media-min-s)), 1fr));
+    gap: var(--space-16);
+    margin-top: var(--space-40);
+    padding-top: var(--space-24);
+    border-top: var(--border-1) solid var(--color-line);
+  }
+
+  &__meta-label {
+    color: var(--color-muted);
+    text-transform: uppercase;
+  }
+
+  &__meta-value {
+    margin-top: var(--space-4);
+    font-weight: var(--fw-semibold);
+  }
+
+  &__badge {
+    margin-left: var(--space-4);
+  }
+
+  &__pending {
+    margin-left: var(--space-4);
+    color: var(--color-pending);
+  }
+
+  // --- Portada / aviso ---
+  // width explícito: si no, min-height + aspect-ratio ensanchan la caja en 360
+  &__cover {
+    width: 100%;
+    aspect-ratio: var(--ratio-wide);
+    min-height: var(--media-min-s);
+    border-radius: var(--radius-24);
+
+    .media-placeholder__icon {
+      width: var(--icon-xl);
+      height: var(--icon-xl);
+    }
+  }
+
+  &__notice {
+    max-width: var(--measure-l);
+    padding: var(--space-20) var(--space-24);
+    border-radius: var(--radius-18);
+    background-color: var(--color-accent-soft);
+  }
+
+  // --- Cuerpo ---
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+    padding-block: var(--section-space);
+  }
+
+  &__aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-28);
+  }
+
+  &__aside-title {
+    margin-bottom: var(--space-12);
+    color: var(--color-muted);
+  }
+
+  &__links,
+  &__toc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: var(--touch-min);
+    font-weight: var(--fw-semibold);
+  }
+
+  &__toc-item + &__toc-item {
+    border-top: var(--border-1) solid var(--color-line);
+  }
+
+  &__toc-link {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    color: var(--color-ink);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-56);
+    min-width: 0;
+    max-width: var(--measure-l);
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    scroll-margin-top: var(--space-24);
+  }
+
+  // --- Siguiente proyecto ---
+  &__next {
+    border-top: var(--border-1) solid var(--color-line);
+  }
+
+  &__next-link {
+    display: block;
+    padding-block: var(--space-48);
+    color: var(--color-ink);
+    text-decoration: none;
+
+    &:hover .case__next-title {
+      color: var(--color-accent);
+    }
+  }
+
+  &__next-label {
+    display: block;
+    color: var(--color-muted);
+  }
+
+  &__next-title {
+    display: block;
+    margin-top: var(--space-4);
+  }
+}
+
+// ≥ 576 / ≥ 768 — más aire en la cabecera
+@include bp.from(md) {
+  .case__intro {
+    padding-block: var(--space-64) var(--space-40);
+  }
+}
+
+// ≥ 992 — lateral fijo (sticky) a la izquierda y contenido a la derecha
+@include bp.from(lg) {
+  .case {
+    &__body {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: var(--space-80);
+    }
+
+    &__aside {
+      position: sticky;
+      top: var(--space-24);
+      flex: 0 0 var(--case-aside-width);
+    }
+
+    &__content {
+      flex: 1 1 0;
+    }
+  }
+}
+
+// ≥ 1200 — cabecera con más aire
+@include bp.from(xl) {
+  .case__intro {
+    padding-top: var(--space-80);
+  }
+}
+
+// ≥ 1920 — sin cambios (contenedor limitado)

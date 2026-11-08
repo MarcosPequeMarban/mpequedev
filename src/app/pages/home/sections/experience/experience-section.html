@@ -1,0 +1,57 @@
+@let t = i18n.dict().experience;
+<section class="experience page-section" id="experience" aria-labelledby="experience-title">
+  <div class="page-section__inner container">
+    <h2 class="page-section__title title_l" id="experience-title">{{ t.title }}</h2>
+
+    <div class="experience__columns">
+      <div class="experience__column">
+        <h3 class="experience__heading tag_m">{{ t.work }}</h3>
+        <ol class="experience__timeline experience__timeline--progress">
+          @for (item of content.work(); track item.id) {
+            <li class="experience__entry">
+              <p class="experience__period tag_s">
+                <time [attr.datetime]="item.start">{{ item.period }}</time>
+                @if (item.pending) {
+                  <span class="experience__pending"> {{ item.pending }}</span>
+                }
+              </p>
+              <h4 class="experience__role title_xs">{{ item.role }} · {{ item.org }}</h4>
+              <p class="experience__details body_regular_m">{{ item.details }}</p>
+            </li>
+          }
+        </ol>
+      </div>
+
+      <div class="experience__column">
+        <h3 class="experience__heading tag_m">{{ t.education }}</h3>
+        <ol class="experience__timeline">
+          @for (item of content.education(); track item.id) {
+            <li class="experience__entry">
+              <p class="experience__period tag_s">
+                <time [attr.datetime]="item.start">{{ item.period }}</time>
+                @if (item.city) {
+                  · {{ item.city }}
+                }
+              </p>
+              <h4 class="experience__role title_xs">{{ item.title }}</h4>
+              <p class="experience__details body_regular_m">{{ item.school }}. {{ item.details }}</p>
+
+              @if (item.highlight; as h) {
+                <div class="experience__highlight">
+                  <p class="experience__highlight-text body_regular_s">
+                    <strong class="experience__strong">{{ t.finalProject }}:</strong>
+                    {{ h.project }} · {{ t.grade }} <strong class="experience__strong">{{ h.grade }}</strong>
+                  </p>
+                  <span class="experience__highlight-links button_main">
+                    <a class="experience__link" [routerLink]="i18n.link('/projects/' + h.caseSlug)">{{ t.caseStudy }}</a>
+                    <a class="experience__link" [href]="h.thesisHref" type="application/pdf">{{ t.thesis }}</a>
+                  </span>
+                </div>
+              }
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

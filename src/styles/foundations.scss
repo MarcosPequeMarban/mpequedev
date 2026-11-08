@@ -1,0 +1,575 @@
+// =============================================================================
+// foundations.scss — Tokens de diseño, fuentes y clases base reutilizables
+// -----------------------------------------------------------------------------
+// 1. @font-face (self-hosted, woff2 variables, font-display: swap)
+// 2. Tokens en :root (tema claro por defecto)
+// 3. Tokens del tema oscuro ([data-theme='dark'] en <html>)
+// 4. Tokens que cambian por breakpoint (márgenes de página, espaciado de sección)
+// 5. Clases tipográficas base: title_*, body_regular_*, tag_*, button_main
+// 6. Componentes atómicos globales: .container, .btn-primary, .btn-ghost, .chip
+//
+// Regla: ningún componente usa valores sueltos. Si falta un token, se añade aquí.
+// =============================================================================
+
+@use 'breakpoints' as bp;
+
+// -----------------------------------------------------------------------------
+// 1. Fuentes (Fontsource 5.3.0 · OFL-1.1 · licencias en /public/fonts)
+// -----------------------------------------------------------------------------
+
+$unicode-latin: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+  U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+$unicode-latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+  U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+  U+2C60-2C7F, U+A720-A7FF;
+
+$fonts: (
+  ('Inter', 'inter', '100 900'),
+  ('Space Grotesk', 'space-grotesk', '300 700'),
+  ('JetBrains Mono', 'jetbrains-mono', '100 800')
+);
+
+@each $family, $file, $weights in $fonts {
+  @font-face {
+    font-family: $family;
+    font-style: normal;
+    font-weight: #{$weights};
+    font-display: swap;
+    src: url('/fonts/#{$file}-latin-wght-normal.woff2') format('woff2-variations');
+    unicode-range: $unicode-latin;
+  }
+
+  @font-face {
+    font-family: $family;
+    font-style: normal;
+    font-weight: #{$weights};
+    font-display: swap;
+    src: url('/fonts/#{$file}-latin-ext-wght-normal.woff2') format('woff2-variations');
+    unicode-range: $unicode-latin-ext;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 2. Tokens · tema claro (por defecto)
+// -----------------------------------------------------------------------------
+
+:root {
+  color-scheme: light;
+
+  // --- Color: canales RGB (para transparencias con rgb(var(--rgb-x) / α)) ---
+  --rgb-bg: 250 250 247; //           #FAFAF7
+  --rgb-surface: 255 255 255; //      #FFFFFF
+  --rgb-ink: 20 20 20; //             #141414
+  --rgb-body: 58 59 64; //            #3A3B40
+  --rgb-muted: 85 86 91; //           #55565B
+  --rgb-line: 228 228 223; //         #E4E4DF
+  --rgb-line-strong: 214 214 208; //  #D6D6D0
+  --rgb-accent: 29 78 216; //         #1D4ED8
+  --rgb-accent-hover: 30 58 138; //   #1E3A8A
+  --rgb-on-accent: 255 255 255; //    #FFFFFF
+  --rgb-accent-soft: 227 234 255; //  #E3EAFF
+  --rgb-chip: 239 239 234; //         #EFEFEA
+  --rgb-pending: 154 52 18; //        #9A3412
+  --rgb-placeholder: 185 186 179; //  #B9BAB3
+  --rgb-code-bg: 20 20 20; //         #141414
+  --rgb-code-ink: 163 166 174; //     #A3A6AE
+  --rgb-code-dot: 74 78 87; //        #4A4E57
+  --rgb-code-pending: 253 186 116; // #FDBA74
+  --rgb-shadow: 0 0 0; //             #000000
+
+  // --- Color: valores finales ---
+  --color-bg: rgb(var(--rgb-bg));
+  --color-surface: rgb(var(--rgb-surface));
+  --color-ink: rgb(var(--rgb-ink));
+  --color-body: rgb(var(--rgb-body));
+  --color-muted: rgb(var(--rgb-muted));
+  --color-line: rgb(var(--rgb-line));
+  --color-line-strong: rgb(var(--rgb-line-strong));
+  --color-accent: rgb(var(--rgb-accent));
+  --color-accent-hover: rgb(var(--rgb-accent-hover));
+  --color-on-accent: rgb(var(--rgb-on-accent));
+  --color-accent-soft: rgb(var(--rgb-accent-soft));
+  --color-chip: rgb(var(--rgb-chip));
+  --color-pending: rgb(var(--rgb-pending));
+  --color-placeholder: rgb(var(--rgb-placeholder));
+  --color-code-bg: rgb(var(--rgb-code-bg));
+  --color-code-ink: rgb(var(--rgb-code-ink));
+  --color-code-dot: rgb(var(--rgb-code-dot));
+  --color-code-pending: rgb(var(--rgb-code-pending));
+  --color-scrim: rgb(var(--rgb-ink) / var(--alpha-scrim));
+
+  // --- Opacidades ---
+  --alpha-scrim: 0.35;
+  --alpha-header: 0.92;
+  --alpha-shadow-s: 0.08;
+  --alpha-shadow-l: 0.25;
+
+  // --- Tipografía: familias ---
+  --font-heading: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  // --- Tipografía: tamaños (rem; base 16 px) ---
+  --fs-title-xl: clamp(2.5rem, 6.4vw, 5.25rem); //        40 → 84
+  --fs-title-xl-compact: clamp(2.25rem, 5.6vw, 4.5rem); // 36 → 72 (cierre de contacto)
+  --fs-title-l: clamp(1.75rem, 4vw, 2.75rem); //          28 → 44
+  --fs-title-m: clamp(1.625rem, 3vw, 2.25rem); //         26 → 36
+  --fs-title-s: clamp(1.375rem, 2.6vw, 1.875rem); //      22 → 30
+  --fs-title-xs: 1.25rem; //                               20
+  --fs-body-l: clamp(1.125rem, 2vw, 1.3125rem); //        18 → 21
+  --fs-body-m: 1.0625rem; //                               17
+  --fs-body-s: 0.9375rem; //                               15
+  --fs-tag-m: 0.875rem; //                                 14
+  --fs-tag-s: 0.75rem; //                                  12
+  --fs-chip: 0.8125rem; //                                 13
+  --fs-button: 0.9375rem; //                               15
+  --fs-stat: 3rem; //                                      48
+  --fs-brand: 1.25rem; //                                  20
+  --fs-input: 1rem; //                                     16 (evita el zoom de iOS)
+  --fs-code-inline: 0.85em; //                             relativo al texto que lo rodea
+  --fs-print: 11pt;
+  --fs-print-s: 9pt;
+
+  // --- Tipografía: pesos, interlineados y tracking ---
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-display: 1.02;
+  --lh-heading: 1.1;
+  --lh-snug: 1.25;
+  --lh-body: 1.6;
+  --lh-code: 1.7;
+  --lh-stat: 1;
+
+  --ls-display: -0.03em;
+  --ls-heading: -0.02em;
+  --ls-normal: 0;
+  --ls-caps: 0.08em;
+
+  // --- Medidas de lectura (máx. 70–78ch para texto largo) ---
+  --measure-title-hero: 13ch;
+  --measure-title-contact: 14ch;
+  --measure-s: 52ch;
+  --measure-m: 60ch;
+  --measure-l: 72ch;
+
+  // --- Espaciado (escala completa en px nominales) ---
+  --space-2: 0.125rem;
+  --space-4: 0.25rem;
+  --space-6: 0.375rem;
+  --space-8: 0.5rem;
+  --space-10: 0.625rem;
+  --space-12: 0.75rem;
+  --space-14: 0.875rem;
+  --space-16: 1rem;
+  --space-18: 1.125rem;
+  --space-20: 1.25rem;
+  --space-24: 1.5rem;
+  --space-28: 1.75rem;
+  --space-32: 2rem;
+  --space-36: 2.25rem;
+  --space-40: 2.5rem;
+  --space-48: 3rem;
+  --space-56: 3.5rem;
+  --space-64: 4rem;
+  --space-80: 5rem;
+  --space-96: 6rem;
+  --space-112: 7rem;
+  --space-120: 7.5rem;
+  --space-128: 8rem;
+
+  // --- Radios ---
+  --radius-6: 0.375rem;
+  --radius-8: 0.5rem;
+  --radius-10: 0.625rem;
+  --radius-14: 0.875rem;
+  --radius-16: 1rem;
+  --radius-18: 1.125rem;
+  --radius-20: 1.25rem;
+  --radius-24: 1.5rem;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+
+  // --- Bordes ---
+  --border-1: 1px;
+  --border-1-5: 1.5px;
+  --border-2: 2px;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
+
+  // --- Sombras ---
+  --shadow-s: 0 8px 24px rgb(var(--rgb-shadow) / var(--alpha-shadow-s));
+  --shadow-l: 0 24px 64px rgb(var(--rgb-shadow) / var(--alpha-shadow-l));
+
+  // --- Tamaños de componentes ---
+  --touch-min: 2.75rem; //       44 px · mínimo táctil
+  --touch-comfort: 3rem; //      48 px · botones principales
+  --touch-large: 3.25rem; //     52 px · CTA de contacto
+  --header-height: 4.5rem; //    72 px
+  --container-max: 75rem; //     1200 px
+  --dialog-max: 35rem; //        560 px
+  --dialog-offset: 7.5rem; //    120 px desde arriba
+  --dialog-list-max: 60svh;
+  --input-height: 3.5rem; //     56 px
+  --icon-s: 1rem;
+  --icon-m: 1.125rem;
+  --icon-l: 1.75rem;
+  --icon-xl: 2rem;
+  --icon-stroke: 2;
+  --icon-stroke-thin: 1.8;
+  --sr-only-size: 1px;
+  --dot-size: 0.5rem; //         puntos del diagrama
+  --dot-offset: -0.1875rem; //   centra el punto sobre la línea de 2 px
+  --flow-line-height: 3rem;
+  --flow-travel: 2.5rem; //      recorrido del punto
+  --diagram-max: 27.5rem; //     440 px
+  --card-min: 16.25rem; //       260 px · min de columnas auto-fit
+  --card-min-l: 18.75rem; //     300 px
+  --media-min: 17.5rem; //       280 px
+  --media-min-s: 11.25rem; //    180 px
+  --phone-max: 17.5rem; //       280 px · captura de móvil
+  --phone-max-height: 26.25rem; // 420 px
+  --code-min-height: 22.5rem; // 360 px
+  --portrait-max: 20rem; //      320 px
+  --timeline-progress: 55%; //   tramo coloreado del timeline de trabajo
+  --project-label-width: 30%; // columna de etiqueta en la lista de proyectos (≥ 992)
+  --case-aside-width: 15rem; //  240 px · columna lateral del caso de estudio
+
+  // --- Proporciones de imagen ---
+  --ratio-wide: 16 / 8;
+  --ratio-screen: 16 / 10;
+  --ratio-landscape: 4 / 3;
+  --ratio-portrait: 4 / 5;
+  --ratio-phone: 9 / 16;
+  --ratio-square: 1 / 1;
+
+  // --- Movimiento ---
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-flow: 1.8s;
+  --delay-flow: 0.9s;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  // --- Capas ---
+  --z-header: 10;
+  --z-dialog: 100;
+  --z-skip: 1000;
+
+  // --- Márgenes de página por breakpoint (compartidos por header, secciones y footer) ---
+  --page-margin-360: 1rem;
+  --page-margin-576: 1.5rem;
+  --page-margin-768: 2rem;
+  --page-margin-992: 3rem;
+  --page-margin-1200: 4rem;
+  --page-margin-1920: 4rem;
+
+  // --- Espaciado vertical de sección por breakpoint ---
+  --section-space-360: 3.5rem;
+  --section-space-576: 4rem;
+  --section-space-768: 5rem;
+  --section-space-992: 6rem;
+  --section-space-1200: 7rem;
+  --section-space-1920: 8rem;
+
+  // --- Valores activos (los cambia la sección 4) ---
+  --page-margin: var(--page-margin-360);
+  --section-space: var(--section-space-360);
+}
+
+// -----------------------------------------------------------------------------
+// 3. Tokens · tema oscuro (solo canales; los --color-* se recalculan solos)
+// -----------------------------------------------------------------------------
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --rgb-bg: 14 15 18; //              #0E0F12
+  --rgb-surface: 23 25 30; //         #17191E
+  --rgb-ink: 242 242 238; //          #F2F2EE
+  --rgb-body: 201 203 209; //         #C9CBD1
+  --rgb-muted: 163 166 174; //        #A3A6AE
+  --rgb-line: 42 45 52; //            #2A2D34
+  --rgb-line-strong: 58 62 71; //     #3A3E47
+  --rgb-accent: 138 176 255; //       #8AB0FF
+  --rgb-accent-hover: 180 204 255; // #B4CCFF
+  --rgb-on-accent: 14 15 18; //       #0E0F12
+  --rgb-accent-soft: 28 39 66; //     #1C2742
+  --rgb-chip: 34 37 44; //            #22252C
+  --rgb-pending: 253 186 116; //      #FDBA74
+  --rgb-placeholder: 74 78 87; //     #4A4E57
+  --rgb-code-bg: 10 11 13; //         #0A0B0D
+
+  --alpha-scrim: 0.6;
+}
+
+// -----------------------------------------------------------------------------
+// 4. Tokens por breakpoint (mobile-first)
+// -----------------------------------------------------------------------------
+
+// ≥ 576
+@include bp.from(sm) {
+  :root {
+    --page-margin: var(--page-margin-576);
+    --section-space: var(--section-space-576);
+  }
+}
+
+// ≥ 768
+@include bp.from(md) {
+  :root {
+    --page-margin: var(--page-margin-768);
+    --section-space: var(--section-space-768);
+  }
+}
+
+// ≥ 992
+@include bp.from(lg) {
+  :root {
+    --page-margin: var(--page-margin-992);
+    --section-space: var(--section-space-992);
+  }
+}
+
+// ≥ 1200
+@include bp.from(xl) {
+  :root {
+    --page-margin: var(--page-margin-1200);
+    --section-space: var(--section-space-1200);
+  }
+}
+
+// ≥ 1920
+@include bp.from(xxl) {
+  :root {
+    --page-margin: var(--page-margin-1920);
+    --section-space: var(--section-space-1920);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 5. Clases tipográficas base (se combinan con BEM; nunca se quitan)
+// -----------------------------------------------------------------------------
+
+.title_xl,
+.title_l,
+.title_m,
+.title_s,
+.title_xs {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-semibold);
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.title_xl {
+  font-size: var(--fs-title-xl);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+}
+
+.title_l {
+  font-size: var(--fs-title-l);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+}
+
+.title_m {
+  font-size: var(--fs-title-m);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+}
+
+.title_s {
+  font-size: var(--fs-title-s);
+  line-height: var(--lh-snug);
+}
+
+.title_xs {
+  font-size: var(--fs-title-xs);
+  line-height: var(--lh-snug);
+}
+
+.body_regular_l,
+.body_regular_m,
+.body_regular_s {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+}
+
+.body_regular_l {
+  font-size: var(--fs-body-l);
+}
+
+.body_regular_m {
+  font-size: var(--fs-body-m);
+}
+
+.body_regular_s {
+  font-size: var(--fs-body-s);
+}
+
+// Eyebrow / etiqueta de sección: mayúsculas con tracking
+.tag_m {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-tag-m);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+}
+
+// Etiqueta técnica en monoespaciada (fechas, capas, metadatos)
+.tag_s {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-tag-s);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+}
+
+.button_main {
+  font-family: var(--font-body);
+  font-size: var(--fs-button);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+}
+
+// -----------------------------------------------------------------------------
+// 6. Componentes atómicos globales
+// -----------------------------------------------------------------------------
+
+// Contenedor compartido por header, secciones y footer
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+// Sección de página: separador superior y espaciado vertical por breakpoint
+.page-section {
+  border-top: var(--border-1) solid var(--color-line);
+
+  &__inner {
+    padding-block: var(--section-space);
+  }
+
+  &__title {
+    margin-bottom: var(--space-40);
+  }
+}
+
+// Botones (se usan junto a .button_main)
+.btn-primary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: var(--touch-comfort);
+  padding-inline: var(--space-24);
+  border: var(--border-1) solid transparent;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.btn-primary {
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+
+  &:hover {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  // Variante de acento (CTA de contacto)
+  &--accent {
+    min-height: var(--touch-large);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+
+    &:hover {
+      background-color: var(--color-accent-hover);
+      color: var(--color-on-accent);
+    }
+  }
+}
+
+.btn-ghost {
+  background-color: transparent;
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+
+  &:hover {
+    background-color: var(--color-ink);
+    color: var(--color-bg);
+  }
+
+  // Variante suave (botón secundario sobre superficie)
+  &--soft {
+    min-height: var(--touch-large);
+    border-color: var(--color-line);
+    background-color: var(--color-surface);
+
+    &:hover {
+      border-color: var(--color-ink);
+      background-color: var(--color-surface);
+      color: var(--color-ink);
+    }
+  }
+}
+
+// Chip de tecnología / etiqueta
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-4) var(--space-12);
+  border: var(--border-1) solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--fs-chip);
+  line-height: var(--lh-body);
+  color: var(--color-ink);
+
+  &--accent {
+    border-color: transparent;
+    background-color: var(--color-accent-soft);
+    font-weight: var(--fw-semibold);
+  }
+
+  &--muted {
+    border-color: transparent;
+    background-color: var(--color-chip);
+    font-weight: var(--fw-semibold);
+  }
+}
+
+// Lista de chips
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Marcador de contenido pendiente de Marcos (se elimina antes de publicar)
+.pending-note {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-tag-m);
+  font-weight: var(--fw-semibold);
+  color: var(--color-pending);
+}

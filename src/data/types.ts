@@ -1,0 +1,108 @@
+/**
+ * types.ts — Tipos de contenido compartidos por los datos neutros y los
+ * diccionarios de idioma.
+ */
+
+/** Texto enriquecido sin innerHTML: segmentos de texto, código o negrita. */
+export type RichSegment = string | { readonly code: string } | { readonly strong: string };
+export type Rich = readonly RichSegment[];
+
+/** Proporciones de los huecos de imagen. */
+export type MediaRatio = 'wide' | 'landscape' | 'portrait' | 'phone' | 'square';
+
+/** Hueco de imagen pendiente de foto o captura real. */
+export interface MediaPlaceholder {
+  readonly kind: 'screen';
+  /** Texto visible dentro del hueco (qué foto va ahí). */
+  readonly label: string;
+  /** Descripción accesible del hueco. */
+  readonly alt: string;
+  readonly ratio: MediaRatio;
+  readonly caption?: string;
+}
+
+/** Hueco para un fragmento de código real. */
+export interface CodePlaceholder {
+  readonly kind: 'code';
+  readonly label: string;
+  readonly alt: string;
+  readonly pending: string;
+  readonly caption?: string;
+}
+
+export type GalleryItem = MediaPlaceholder | CodePlaceholder;
+
+export interface StatItem {
+  readonly value: string;
+  readonly label: string;
+  /** Si es true, la cifra está pendiente de dato real. */
+  readonly pending?: boolean;
+}
+
+export interface MetaItem {
+  readonly label: string;
+  readonly value: string;
+  readonly pending?: string;
+  /** Etiqueta pequeña junto al valor (p. ej. "Launching soon"). */
+  readonly badge?: string;
+}
+
+/** Bloques de contenido de un caso de estudio. */
+export type CaseBlock =
+  | { readonly type: 'p'; readonly text: Rich }
+  | { readonly type: 'ul'; readonly items: readonly Rich[] }
+  | { readonly type: 'steps'; readonly items: readonly { readonly title: string; readonly text: Rich }[] }
+  | { readonly type: 'flow'; readonly steps: readonly string[] }
+  | { readonly type: 'gallery'; readonly items: readonly GalleryItem[] }
+  | { readonly type: 'stats'; readonly items: readonly StatItem[] }
+  | { readonly type: 'pending'; readonly text: string };
+
+export interface CaseSection {
+  /** Id del ancla (índice lateral). Igual en todos los idiomas. */
+  readonly id: string;
+  readonly title: string;
+  readonly blocks: readonly CaseBlock[];
+}
+
+/** Textos de un proyecto en un idioma (src/i18n/<lang>.json → projects.<slug>). */
+export interface ProjectText {
+  readonly title: string;
+  /** Nombre corto para migas de pan. */
+  readonly shortTitle: string;
+  readonly eyebrow: string;
+  /** Etiqueta en la lista del Home (tipo · empresa · año). */
+  readonly homeLabel: string;
+  readonly homeSummary: string;
+  /** Resumen de una línea del caso (también meta description). */
+  readonly lead: string;
+  /** Solo en el proyecto destacado del Home. */
+  readonly featured?: {
+    readonly badges: readonly { readonly label: string; readonly tone: 'accent' | 'muted' }[];
+    readonly chips: readonly string[];
+    readonly media: MediaPlaceholder;
+  };
+  readonly meta: readonly MetaItem[];
+  readonly cover?: MediaPlaceholder;
+  /** Aviso destacado (p. ej. proyecto confidencial). */
+  readonly notice?: Rich;
+  readonly stack: readonly string[];
+  /** Texto de cada enlace, por id (ver src/data/projects.ts). */
+  readonly links?: Readonly<Record<string, string>>;
+  readonly sections: readonly CaseSection[];
+}
+
+/** Enlace ya resuelto (dato neutro + texto del idioma). */
+export interface ResolvedLink {
+  readonly label: string;
+  readonly href: string;
+  readonly external?: boolean;
+  readonly download?: boolean;
+}
+
+/** Proyecto listo para pintar: datos neutros + textos del idioma activo. */
+export interface ProjectCase extends Omit<ProjectText, 'links'> {
+  readonly slug: string;
+  readonly year: string;
+  readonly next: string;
+  readonly links: readonly ResolvedLink[];
+}
