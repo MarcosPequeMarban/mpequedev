@@ -61,11 +61,13 @@
       "titleLabel": "Étude de cas"
     },
     "projects": {
-      "title": "Projets sélectionnés",
+      "title": "Projets sélectionnés.",
       "highlights": "Points forts",
       "stack": "Stack",
       "readCase": "Lire l'étude de cas",
-      "repository": "Dépôt"
+      "repository": "Dépôt",
+      "subtitle": "Du projet de fin d'études aux vrais clients.",
+      "confidential": "Code privé · pas de captures"
     },
     "notFound": {
       "eyebrow": "Erreur 404",
@@ -109,7 +111,7 @@
     }
   },
   "experience": {
-    "title": "Expérience et formation",
+    "title": "Expérience et formation.",
     "work": "Expérience",
     "education": "Formation",
     "finalProject": "Projet de fin d'études",
@@ -145,10 +147,11 @@
         "title": "Systèmes micro-informatiques et réseaux (SMR)",
         "details": "Administration de systèmes, réseaux locaux, support technique et sécurité informatique de base."
       }
-    }
+    },
+    "subtitle": "Chaque étape, un commit dans mon historique."
   },
   "stack": {
-    "title": "Stack",
+    "title": "Stack.",
     "groups": [
       {
         "tag": "BACKEND",
@@ -185,10 +188,11 @@
       "tag": "ÉGALEMENT",
       "title": "Python · C · Kotlin",
       "detail": "Niveau débutant à intermédiaire."
-    }
+    },
+    "subtitle": "Les outils avec lesquels je travaille au quotidien."
   },
   "about": {
-    "title": "À propos",
+    "title": "À propos.",
     "statement": "J'aime comprendre le contexte complet d'un projet : pas seulement terminer des tâches, mais savoir pourquoi chaque décision technique est prise et comment elle affecte l'ensemble du système.",
     "statementNote": "J'apprécie les solutions claires et bien structurées, sur lesquelles d'autres personnes peuvent travailler confortablement.",
     "basedInTag": "BASÉ À",
@@ -205,7 +209,8 @@
     "photoPortraitLabel": "NOUVELLE PHOTO · portrait · tenue soignée · 4:5",
     "photoPortraitAlt": "Emplacement photo : portrait professionnel en tenue de ville",
     "photoDeskLabel": "NOUVELLE PHOTO · au bureau · 16:9",
-    "photoDeskAlt": "Emplacement photo : au travail au bureau, format paysage"
+    "photoDeskAlt": "Emplacement photo : au travail au bureau, format paysage",
+    "subtitle": "Ma façon de travailler et ce qui me motive."
   },
   "contact": {
     "title": "Construisons quelque chose de solide.",
@@ -426,7 +431,7 @@
       "shortTitle": "Iberdrola Espagne",
       "eyebrow": "Projet d'entreprise · NTT DATA",
       "homeLabel": "Projet d'entreprise · NTT DATA",
-      "homeSummary": "Front-end avec Liferay, HTML, CSS et Angular, et back-end avec des microservices et des API, en contact avec le client et avec des mises en production à dates fixes. Code privé — pas de captures.",
+      "homeSummary": "Front-end avec Liferay, HTML, CSS et Angular, et back-end avec des microservices et des API, en contact avec le client et avec des mises en production à dates fixes.",
       "lead": "Développement front-end et back-end sur le site commercial d'Iberdrola en Espagne, au sein d'une équipe NTT DATA en relation directe avec le client final.",
       "metaDescription": "Le travail de Marcos Peque Marbán chez NTT DATA sur le site d'Iberdrola Espagne : Liferay, Angular, microservices, API et mises en production.",
       "meta": [

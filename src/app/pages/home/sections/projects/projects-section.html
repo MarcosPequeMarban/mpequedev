@@ -1,67 +1,65 @@
 @let t = i18n.dict().ui;
 <section class="projects page-section" id="projects" aria-labelledby="projects-title">
   <div class="page-section__inner container">
-    <h2 class="page-section__title title_l" id="projects-title">{{ t.projects.title }}</h2>
+    <h2 class="page-section__title title_l reveal" id="projects-title">{{ t.projects.title }} <span class="page-section__title-sub">{{ t.projects.subtitle }}</span></h2>
 
-    @for (project of content.featuredProjects(); track project.slug) {
-      @if (project.featured; as f) {
-        <article class="projects__featured" [attr.aria-labelledby]="'project-' + project.slug">
-          <div class="projects__featured-body">
+    <div class="projects__list">
+      @for (card of cards(); track card.project.slug) {
+        @let project = card.project;
+        <article class="projects__card lift reveal" [attr.aria-labelledby]="'project-' + project.slug">
+          <div class="projects__body">
             <ul class="projects__badges chip-list" [attr.aria-label]="t.projects.highlights">
-              @for (badge of f.badges; track badge.label) {
+              @for (badge of card.badges; track badge.label) {
                 <li class="chip" [class.chip--accent]="badge.tone === 'accent'" [class.chip--muted]="badge.tone === 'muted'">
                   {{ badge.label }}
                 </li>
               }
             </ul>
-            <h3 class="projects__featured-title title_m" [id]="'project-' + project.slug">{{ project.title }}</h3>
+            <h3 class="projects__title title_m" [id]="'project-' + project.slug">{{ project.title }}</h3>
             <p class="projects__summary body_regular_m">{{ project.homeSummary }}</p>
             <ul class="chip-list" [attr.aria-label]="t.projects.stack">
-              @for (chip of f.chips; track chip) {
+              @for (chip of card.chips; track chip) {
                 <li class="chip">{{ chip }}</li>
               }
             </ul>
             <div class="projects__links button_main">
               <a class="projects__link projects__link--accent" [routerLink]="i18n.link('/projects/' + project.slug)">
-                {{ t.projects.readCase }} <span aria-hidden="true">→</span>
+                {{ t.projects.readCase }} <span class="link-arrow" aria-hidden="true">→</span>
               </a>
               @for (link of project.links; track link.href) {
                 @if (link.external) {
                   <a class="projects__link" [href]="link.href" target="_blank" rel="noopener noreferrer">
-                    {{ t.projects.repository }} <span aria-hidden="true">↗</span><span class="sr-only"> {{ t.opensNewTab }}</span>
+                    {{ t.projects.repository }} <span class="link-arrow link-arrow--out" aria-hidden="true">↗</span><span class="sr-only"> {{ t.opensNewTab }}</span>
                   </a>
                 }
               }
             </div>
           </div>
 
-          <div class="projects__media media-placeholder" role="img" [attr.aria-label]="f.media.alt">
-            <svg class="media-placeholder__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <rect x="7" y="2" width="10" height="20" rx="2"></rect>
-              <path d="M11 18h2"></path>
-            </svg>
-            <span class="tag_s">{{ f.media.label }}</span>
-          </div>
+          @if (card.confidential) {
+            <div class="projects__media projects__media--private" role="img" [attr.aria-label]="t.projects.confidential">
+              <svg class="media-placeholder__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+              <span class="tag_s">{{ t.projects.confidential }}</span>
+            </div>
+          } @else if (card.media; as media) {
+            <div class="projects__media media-placeholder" role="img" [attr.aria-label]="media.alt">
+              <svg class="media-placeholder__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                @if (card.phone) {
+                  <rect x="7" y="2" width="10" height="20" rx="2"></rect>
+                  <path d="M11 18h2"></path>
+                } @else {
+                  <rect x="2" y="4" width="20" height="13" rx="2"></rect>
+                  <path d="M8 21h8M12 17v4"></path>
+                }
+              </svg>
+              <span class="tag_s">{{ media.label }}</span>
+            </div>
+          }
         </article>
       }
-    }
-
-    <ul class="projects__list">
-      @for (project of content.otherProjects(); track project.slug) {
-        <li class="projects__item">
-          <article class="projects__row" [attr.aria-labelledby]="'project-' + project.slug">
-            <p class="projects__label body_regular_s">{{ project.homeLabel }}</p>
-            <div class="projects__row-body">
-              <h3 class="projects__row-title title_s" [id]="'project-' + project.slug">
-                <a class="projects__row-link" [routerLink]="i18n.link('/projects/' + project.slug)">
-                  {{ project.title }} <span aria-hidden="true">→</span>
-                </a>
-              </h3>
-              <p class="projects__summary body_regular_m">{{ project.homeSummary }}</p>
-            </div>
-          </article>
-        </li>
-      }
-    </ul>
+    </div>
   </div>
 </section>

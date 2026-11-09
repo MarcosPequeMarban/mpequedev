@@ -12,13 +12,13 @@
   </div>
 
   <ol class="system-diagram__layers">
-    @for (layer of layers(); track layer.id; let last = $last) {
-      <li class="system-diagram__layer" [class.is-active]="active() === layer.id">
+    @for (layer of layers(); track layer.id; let last = $last; let i = $index) {
+      <li class="system-diagram__layer" [class.is-active]="active() === layer.id" [style.--step]="i * 2">
         <p class="system-diagram__tag tag_s">{{ layer.tag }}</p>
         <p class="system-diagram__tech body_regular_m">{{ layer.tech }}</p>
       </li>
       @if (!last) {
-        <li class="system-diagram__link" aria-hidden="true">
+        <li class="system-diagram__link" aria-hidden="true" [style.--step]="i * 2 + 1">
           <span class="system-diagram__dot"></span>
           <span class="system-diagram__dot system-diagram__dot--late"></span>
         </li>

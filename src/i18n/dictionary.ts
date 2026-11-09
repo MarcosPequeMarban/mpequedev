@@ -61,10 +61,13 @@ export interface Dictionary {
     };
     readonly projects: {
       readonly title: string;
+      readonly subtitle: string;
       readonly highlights: string;
       readonly stack: string;
       readonly readCase: string;
       readonly repository: string;
+      /** Texto del hueco de imagen de un proyecto confidencial. */
+      readonly confidential: string;
     };
     readonly notFound: {
       readonly eyebrow: string;
@@ -97,6 +100,7 @@ export interface Dictionary {
 
   readonly experience: {
     readonly title: string;
+    readonly subtitle: string;
     readonly work: string;
     readonly education: string;
     readonly finalProject: string;
@@ -116,6 +120,7 @@ export interface Dictionary {
 
   readonly stack: {
     readonly title: string;
+    readonly subtitle: string;
     readonly groups: readonly { readonly tag: string; readonly title: string; readonly detail: string }[];
     /** Tarjeta ancha final (lenguajes a nivel básico–medio). */
     readonly extra: { readonly tag: string; readonly title: string; readonly detail: string };
@@ -123,6 +128,7 @@ export interface Dictionary {
 
   readonly about: {
     readonly title: string;
+    readonly subtitle: string;
     readonly statement: string;
     readonly statementNote: string;
     readonly basedInTag: string;

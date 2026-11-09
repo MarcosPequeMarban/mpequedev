@@ -15,7 +15,7 @@
   @case ('steps') {
     <ol class="case-block__steps">
       @for (step of b.items; track step.title; let i = $index) {
-        <li class="case-block__step">
+        <li class="case-block__step lift">
           <span class="case-block__step-number tag_s" aria-hidden="true">{{ stepNumber(i) }}</span>
           <div class="case-block__step-body">
             <h3 class="case-block__step-title title_xs">{{ step.title }}</h3>
@@ -75,7 +75,7 @@
   @case ('stats') {
     <ul class="case-block__stats">
       @for (stat of b.items; track stat.label) {
-        <li class="case-block__stat" [class.is-pending]="stat.pending">
+        <li class="case-block__stat lift" [class.is-pending]="stat.pending">
           <p class="case-block__stat-value">{{ stat.value }}</p>
           <p class="case-block__stat-label body_regular_s">{{ stat.label }}</p>
         </li>

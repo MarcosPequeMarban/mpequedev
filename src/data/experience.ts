@@ -8,8 +8,10 @@ export interface WorkData {
   readonly org: string;
   /** Fecha ISO para <time datetime>. */
   readonly start: string;
-  /** Sin `end`: puesto actual. */
+  /** Sin `end`: puesto actual (HEAD en el git graph). */
   readonly end?: string;
+  /** Rama del git graph: 'branch' se separa de main y se fusiona en el puesto siguiente. */
+  readonly lane: 'main' | 'branch';
 }
 
 export interface EducationData {
@@ -26,9 +28,9 @@ export interface EducationData {
 }
 
 export const WORK: readonly WorkData[] = [
-  { id: 'nttdata', org: 'NTT DATA', start: '2026-02' },
-  { id: 'nttdata-internship', org: 'NTT DATA', start: '2025-10', end: '2025-12' },
-  { id: 'infocentro', org: 'Infocentro Benavente', start: '2023-04', end: '2023-06' },
+  { id: 'nttdata', org: 'NTT DATA', start: '2026-02', lane: 'main' },
+  { id: 'nttdata-internship', org: 'NTT DATA', start: '2025-10', end: '2025-12', lane: 'branch' },
+  { id: 'infocentro', org: 'Infocentro Benavente', start: '2023-04', end: '2023-06', lane: 'main' },
 ];
 
 export const EDUCATION: readonly EducationData[] = [

@@ -1,16 +1,26 @@
 @let t = i18n.dict().experience;
 <section class="experience page-section" id="experience" aria-labelledby="experience-title">
   <div class="page-section__inner container">
-    <h2 class="page-section__title title_l" id="experience-title">{{ t.title }}</h2>
+    <h2 class="page-section__title title_l reveal" id="experience-title">{{ t.title }} <span class="page-section__title-sub">{{ t.subtitle }}</span></h2>
 
     <div class="experience__columns">
       <div class="experience__column">
         <h3 class="experience__heading tag_m">{{ t.work }}</h3>
-        <ol class="experience__timeline experience__timeline--progress">
+        <ol class="experience__timeline">
           @for (item of content.work(); track item.id) {
-            <li class="experience__entry">
+            <li
+              class="experience__entry reveal"
+              [class.experience__entry--head]="!item.end"
+              [class.experience__entry--branch]="item.lane === 'branch'"
+            >
+              @if (item.lane === 'branch') {
+                <span class="experience__fork" aria-hidden="true"></span>
+              }
               <p class="experience__period tag_s">
                 <time [attr.datetime]="item.start">{{ item.period }}</time>
+                @if (!item.end) {
+                  <span class="experience__ref" aria-hidden="true">HEAD</span>
+                }
                 @if (item.pending) {
                   <span class="experience__pending"> {{ item.pending }}</span>
                 }
@@ -26,7 +36,7 @@
         <h3 class="experience__heading tag_m">{{ t.education }}</h3>
         <ol class="experience__timeline">
           @for (item of content.education(); track item.id) {
-            <li class="experience__entry">
+            <li class="experience__entry reveal">
               <p class="experience__period tag_s">
                 <time [attr.datetime]="item.start">{{ item.period }}</time>
                 @if (item.city) {

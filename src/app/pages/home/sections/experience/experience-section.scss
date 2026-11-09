@@ -1,5 +1,5 @@
 // Bloque BEM .experience
-// Base 360: trabajo y formación apilados; timeline con línea a la izquierda.
+// Base 360: trabajo y formación apilados; timeline como git graph.
 
 @use 'breakpoints' as bp;
 
@@ -23,20 +23,103 @@
     color: var(--color-muted);
   }
 
+  // Git graph: línea principal (main), cada etapa es un commit
   &__timeline {
+    --graph-x: calc(var(--node-size) / 2 - var(--border-1)); // eje de main
+    --graph-gap: var(--space-32);
+
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--space-32);
+    gap: var(--graph-gap);
     margin: 0;
-    padding: 0 0 0 var(--space-24);
+    padding: 0;
     list-style: none;
-    border-left: var(--border-2) solid var(--color-line);
 
-    // Tramo de acento: señala la experiencia más reciente
-    &--progress {
-      background: linear-gradient(var(--color-accent), var(--color-accent)) no-repeat
-        calc(var(--border-2) * -1) 0 / var(--border-2) var(--timeline-progress);
+    // main: línea base y trazo verde que se dibuja con el scroll
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: var(--space-6);
+      bottom: 0;
+      left: var(--graph-x);
+      width: var(--border-2);
+      background-color: var(--color-line);
     }
+
+    &::after {
+      background-color: var(--color-accent);
+      transform-origin: top;
+    }
+  }
+
+  &__entry {
+    position: relative;
+    padding-left: calc(var(--node-size) + var(--space-20));
+
+    // Commit
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: var(--z-raised);
+      top: var(--space-4);
+      left: 0;
+      width: var(--node-size);
+      height: var(--node-size);
+      border: var(--border-2) solid var(--color-accent);
+      border-radius: var(--radius-round);
+      background-color: var(--color-bg);
+    }
+
+    // Puesto actual: commit relleno (HEAD)
+    &--head::before {
+      background-color: var(--color-accent);
+      box-shadow: 0 0 0 var(--space-4) var(--color-accent-soft);
+    }
+
+    // Rama: sale de main por debajo y se fusiona en el commit de arriba
+    &--branch {
+      padding-left: calc(var(--lane-offset) + var(--node-size) + var(--space-20));
+
+      &::before {
+        left: var(--lane-offset);
+      }
+
+      // Fusión con main (┐ hacia arriba)
+      &::after {
+        content: '';
+        position: absolute;
+        top: calc(var(--graph-gap) / -2);
+        left: var(--graph-x);
+        width: var(--lane-offset);
+        height: calc(var(--graph-gap) / 2 + var(--space-4) + var(--node-size) / 2);
+        border-top: var(--border-2) solid var(--color-accent);
+        border-right: var(--border-2) solid var(--color-accent);
+        border-top-right-radius: var(--radius-14);
+      }
+    }
+  }
+
+  // Salida de la rama desde main (┘ hacia abajo)
+  &__fork {
+    position: absolute;
+    top: calc(var(--space-4) + var(--node-size) / 2);
+    bottom: calc(var(--graph-gap) / -2);
+    left: var(--graph-x);
+    width: var(--lane-offset);
+    border-right: var(--border-2) solid var(--color-accent);
+    border-bottom: var(--border-2) solid var(--color-accent);
+    border-bottom-right-radius: var(--radius-14);
+  }
+
+  // Etiqueta HEAD junto a la fecha del puesto actual
+  &__ref {
+    margin-left: var(--space-8);
+    padding: 0 var(--space-6);
+    border-radius: var(--radius-6);
+    background-color: var(--color-accent-soft);
+    color: var(--color-ink);
   }
 
   &__period {
@@ -87,12 +170,7 @@
   }
 }
 
-// ≥ 576 — timeline con más sangría
-@include bp.from(sm) {
-  .experience__timeline {
-    padding-left: var(--space-28);
-  }
-}
+// ≥ 576 — sin cambios
 
 // ≥ 768 — sin cambios
 
@@ -111,3 +189,24 @@
 }
 
 // ≥ 1200 / ≥ 1920 — sin cambios (contenedor limitado)
+
+// La línea verde de main se dibuja al entrar en pantalla (si el navegador lo soporta)
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .experience__timeline::after {
+      animation: experience-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 60%;
+    }
+  }
+}
+
+@keyframes experience-draw {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}

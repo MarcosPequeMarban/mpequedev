@@ -10,6 +10,8 @@ import { ThemeService } from '../../core/theme.service';
 import { BrandMark } from '../brand-mark/brand-mark';
 import { LangSwitcher } from '../lang-switcher/lang-switcher';
 
+const SCROLL_THRESHOLD = 16;
+
 @Component({
   selector: 'app-site-header',
   imports: [RouterLink, BrandMark, LangSwitcher],
@@ -18,6 +20,7 @@ import { LangSwitcher } from '../lang-switcher/lang-switcher';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(document:keydown.escape)': 'closeMenu()',
+    '(window:scroll)': 'onScroll()',
   },
 })
 export class SiteHeader {
@@ -27,6 +30,12 @@ export class SiteHeader {
   protected readonly sections = HOME_SECTION_IDS;
   protected readonly name = PERSON.name;
   protected readonly menuOpen = signal(false);
+  /** Al bajar, el header pasa a píldora flotante. */
+  protected readonly scrolled = signal(false);
+
+  protected onScroll(): void {
+    this.scrolled.set(window.scrollY > SCROLL_THRESHOLD);
+  }
 
   protected toggleMenu(): void {
     this.menuOpen.update((v) => !v);

@@ -3,20 +3,58 @@
 
 @use 'breakpoints' as bp;
 
+// El sticky va en el host: si fuera en <header>, no tendría recorrido dentro del componente
 :host {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
   display: block;
 }
 
 .site-header {
-  position: relative;
-  z-index: var(--z-header);
   border-bottom: var(--border-1) solid var(--color-line);
   background-color: var(--color-bg);
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    padding var(--duration-base) var(--ease-standard);
+
+  // Al hacer scroll: cápsula flotante, translúcida y con borde fino
+  &.is-scrolled {
+    padding-top: var(--space-8);
+    border-bottom-color: transparent;
+    background-color: transparent;
+  }
+
+  // Móvil: casi a todo el ancho para que marca y botones quepan en una línea
+  &.is-scrolled &__inner {
+    width: calc(100% - var(--space-16));
+    min-height: var(--header-height-compact);
+    padding-block: var(--space-6);
+    padding-inline: var(--space-8);
+    border: var(--border-1) solid var(--color-line);
+    border-radius: var(--radius-24);
+    background-color: rgb(var(--rgb-surface) / var(--alpha-header));
+    box-shadow: var(--shadow-s);
+    backdrop-filter: blur(var(--header-blur));
+  }
+
+  // Con el menú abierto, fondo opaco para que el panel se lea bien
+  &.is-scrolled.is-menu-open &__inner {
+    background-color: var(--color-surface);
+  }
 
   &__inner {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    border: var(--border-1) solid transparent;
+    transition:
+      width var(--duration-base) var(--ease-standard),
+      min-height var(--duration-base) var(--ease-standard),
+      padding var(--duration-base) var(--ease-standard),
+      background-color var(--duration-base) var(--ease-standard),
+      box-shadow var(--duration-base) var(--ease-standard);
     justify-content: space-between;
     gap: var(--space-8);
     min-height: var(--header-height);
@@ -70,6 +108,15 @@
     display: flex;
     align-items: center;
     white-space: nowrap;
+    // Subrayado que se dibuja de izquierda a derecha al hover
+    background: linear-gradient(var(--color-accent), var(--color-accent)) left 0 bottom var(--space-10) / 0 var(--border-1-5) no-repeat;
+    transition:
+      color var(--duration-fast) var(--ease-standard),
+      background-size var(--duration-base) var(--ease-standard);
+
+    &:hover {
+      background-size: 100% var(--border-1-5);
+    }
     min-height: var(--touch-comfort);
     color: var(--color-ink);
     text-decoration: none;
@@ -175,6 +222,11 @@
     --logo-size: var(--logo-size-l);
 
     font-size: var(--fs-brand);
+  }
+
+  .site-header.is-scrolled .site-header__inner {
+    width: calc(100% - var(--page-margin) * 2);
+    padding-inline: var(--space-16);
   }
 }
 

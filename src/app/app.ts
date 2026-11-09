@@ -5,12 +5,13 @@ import { RouterOutlet } from '@angular/router';
 
 import { I18nService } from './core/i18n.service';
 import { CommandPalette } from './shared/command-palette/command-palette';
+import { CursorFollower } from './shared/cursor/cursor-follower';
 import { SiteFooter } from './shared/site-footer/site-footer';
 import { SiteHeader } from './shared/site-header/site-header';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, SiteHeader, SiteFooter, CommandPalette],
+  imports: [RouterOutlet, SiteHeader, SiteFooter, CommandPalette, CursorFollower],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

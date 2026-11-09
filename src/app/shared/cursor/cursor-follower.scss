@@ -1,0 +1,118 @@
+// Bloque BEM .cursor (decorativo, solo con ratón; el JS no lo arranca en táctil
+// ni con movimiento reducido). Igual en todos los breakpoints.
+
+:host {
+  display: contents;
+}
+
+.cursor {
+  --corner: var(--cursor-corner);
+  --stroke: var(--border-1-5);
+  --ink: var(--color-accent);
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-cursor);
+  // No se pinta hasta que el JS lo activa (solo con ratón y sin movimiento reducido)
+  display: none;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+
+  &.is-ready {
+    display: block;
+  }
+
+  &.is-visible {
+    opacity: 1;
+  }
+
+  // Esquinas de selección (8 trazos: 2 por esquina)
+  &__frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: var(--radius-6);
+    background:
+      linear-gradient(var(--ink), var(--ink)) top left / var(--corner) var(--stroke) no-repeat,
+      linear-gradient(var(--ink), var(--ink)) top left / var(--stroke) var(--corner) no-repeat,
+      linear-gradient(var(--ink), var(--ink)) top right / var(--corner) var(--stroke) no-repeat,
+      linear-gradient(var(--ink), var(--ink)) top right / var(--stroke) var(--corner) no-repeat,
+      linear-gradient(var(--ink), var(--ink)) bottom left / var(--corner) var(--stroke) no-repeat,
+      linear-gradient(var(--ink), var(--ink)) bottom left / var(--stroke) var(--corner) no-repeat,
+      linear-gradient(var(--ink), var(--ink)) bottom right / var(--corner) var(--stroke) no-repeat,
+      linear-gradient(var(--ink), var(--ink)) bottom right / var(--stroke) var(--corner) no-repeat;
+    opacity: var(--alpha-cursor-idle);
+    transition: opacity var(--duration-fast) var(--ease-standard);
+    will-change: transform, width, height;
+  }
+
+  // Contenido: marco tenue · Enlaces y botones: marco intenso
+  &.is-active &__frame {
+    opacity: var(--alpha-cursor-block);
+  }
+
+  &.is-active.is-interactive &__frame {
+    opacity: 1;
+  }
+
+  // Etiqueta del elemento enmarcado (<a>, <button>)
+  &__label {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    margin-bottom: var(--space-4);
+    padding: 0 var(--space-6);
+    border-radius: var(--radius-6);
+    background-color: var(--color-accent-soft);
+    color: var(--color-ink);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(var(--space-2));
+    transition:
+      opacity var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard);
+  }
+
+  &.is-active &__label {
+    opacity: 1;
+    transform: none;
+  }
+
+  &.is-interactive &__label {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  // Sin sitio arriba (p. ej. en el header): la etiqueta va debajo del marco
+  &.is-flipped &__label {
+    top: 100%;
+    bottom: auto;
+    margin-top: var(--space-4);
+    margin-bottom: 0;
+  }
+
+  // Punto exacto del puntero
+  &__dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--cursor-dot);
+    height: var(--cursor-dot);
+    border-radius: var(--radius-round);
+    background-color: var(--color-accent);
+    will-change: transform;
+  }
+
+  &.is-active.is-interactive &__dot {
+    opacity: 0;
+  }
+}
+
+@media print {
+  .cursor {
+    display: none;
+  }
+}
+
+// ≥ 576 / ≥ 768 / ≥ 992 / ≥ 1200 / ≥ 1920 — sin cambios: decorativo y fijo, solo depende del puntero

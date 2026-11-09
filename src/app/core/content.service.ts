@@ -29,12 +29,6 @@ export class ContentService {
   private readonly i18n = inject(I18nService);
 
   readonly projects = computed(() => PROJECTS.map((p) => buildProject(p, this.i18n.dict())));
-  readonly featuredProjects = computed(() =>
-    this.projects().filter((p) => PROJECTS.find((d) => d.slug === p.slug)?.featured),
-  );
-  readonly otherProjects = computed(() =>
-    this.projects().filter((p) => !PROJECTS.find((d) => d.slug === p.slug)?.featured),
-  );
 
   readonly work = computed(() => {
     const items = this.i18n.dict().experience.workItems;

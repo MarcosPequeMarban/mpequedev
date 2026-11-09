@@ -1,7 +1,7 @@
 @let t = i18n.dict().contact;
 <section class="contact page-section" id="contact" aria-labelledby="contact-title">
   <div class="contact__inner page-section__inner container">
-    <div class="contact__content">
+    <div class="contact__content reveal">
       <h2 class="contact__title title_xl" id="contact-title">{{ t.title }}</h2>
       <p class="contact__text body_regular_m">{{ t.text }}</p>
 
@@ -14,7 +14,7 @@
         </button>
         @for (link of social; track link.id) {
           <a class="contact__social button_main" [href]="link.href" target="_blank" rel="noopener noreferrer me">
-            {{ link.label }} <span aria-hidden="true">↗</span><span class="sr-only"> {{ i18n.dict().ui.opensNewTab }}</span>
+            {{ link.label }} <span class="link-arrow link-arrow--out" aria-hidden="true">↗</span><span class="sr-only"> {{ i18n.dict().ui.opensNewTab }}</span>
           </a>
         }
       </div>

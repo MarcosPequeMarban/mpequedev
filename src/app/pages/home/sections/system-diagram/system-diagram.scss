@@ -118,6 +118,42 @@
   }
 }
 
+// Entrada al cargar: capa, conexión, capa… (--step la pone la plantilla)
+@media (prefers-reduced-motion: no-preference) {
+  .system-diagram__layer {
+    animation: system-diagram-layer var(--duration-enter) var(--ease-standard) both;
+    animation-delay: calc(var(--step, 0) * var(--stagger));
+  }
+
+  .system-diagram__link {
+    transform-origin: top;
+    animation: system-diagram-link var(--duration-enter) var(--ease-standard) both;
+    animation-delay: calc(var(--step, 0) * var(--stagger));
+  }
+}
+
+@keyframes system-diagram-layer {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-8));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes system-diagram-link {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
 // Movimiento reducido: puntos quietos y visibles
 @media (prefers-reduced-motion: reduce) {
   .system-diagram__dot {
@@ -130,3 +166,5 @@
     }
   }
 }
+
+// ≥ 576 / ≥ 768 / ≥ 992 / ≥ 1200 / ≥ 1920 — sin cambios: el ancho lo controla .hero__diagram

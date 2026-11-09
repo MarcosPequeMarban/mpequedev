@@ -1,5 +1,5 @@
 @let t = i18n.dict().ui;
-<header class="site-header" role="banner">
+<header class="site-header" [class.is-scrolled]="scrolled()" [class.is-menu-open]="menuOpen()" role="banner">
   <div class="site-header__inner container">
     <a class="site-header__brand" [routerLink]="i18n.link('/')" (click)="closeMenu()">
       <app-brand-mark />

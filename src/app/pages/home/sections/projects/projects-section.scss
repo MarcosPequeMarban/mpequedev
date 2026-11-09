@@ -1,5 +1,5 @@
 // Bloque BEM .projects
-// Base 360: tarjeta destacada apilada (texto → captura) y lista en una columna.
+// Base 360: tarjetas apiladas (texto → imagen), una debajo de otra.
 
 @use 'breakpoints' as bp;
 
@@ -8,19 +8,23 @@
 }
 
 .projects {
-  // --- Proyecto destacado ---
-  &__featured {
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  &__card {
     display: flex;
     flex-direction: column;
     gap: var(--space-32);
-    margin-bottom: var(--space-16);
     padding: var(--space-20);
     border: var(--border-1) solid var(--color-line);
     border-radius: var(--radius-24);
     background-color: var(--color-surface);
   }
 
-  &__featured-body {
+  &__body {
     display: flex;
     flex-direction: column;
     gap: var(--space-12);
@@ -54,89 +58,45 @@
   &__media {
     min-height: var(--media-min);
     border-radius: var(--radius-16);
-  }
 
-  // --- Lista del resto de proyectos ---
-  &__list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  &__item {
-    border-bottom: var(--border-1) solid var(--color-line);
-  }
-
-  &__row {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
-    padding-block: var(--space-28);
-  }
-
-  &__label {
-    color: var(--color-muted);
-  }
-
-  &__row-body {
-    min-width: 0;
-  }
-
-  &__row-link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-8);
-    min-height: var(--touch-min);
-    color: var(--color-ink);
-    text-decoration: none;
-
-    &:hover {
-      color: var(--color-accent);
+    // Proyecto confidencial: aviso en lugar de captura
+    &--private {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-8);
+      padding: var(--space-16);
+      background-color: var(--color-chip);
+      color: var(--color-muted);
+      text-align: center;
     }
-  }
-
-  &__row-body &__summary {
-    margin-top: var(--space-8);
   }
 }
 
-// ≥ 576 / ≥ 768 — sin cambios de layout
+// ≥ 576 — sin cambios
 
-// ≥ 768 — más padding en la tarjeta destacada
+// ≥ 768 — más aire dentro de la tarjeta
 @include bp.from(md) {
-  .projects__featured {
+  .projects__card {
     padding: var(--space-32);
   }
 }
 
-// ≥ 992 — destacado en dos columnas; filas con etiqueta lateral
+// ≥ 992 — texto e imagen en dos columnas
 @include bp.from(lg) {
   .projects {
-    &__featured {
+    &__card {
       flex-direction: row;
       align-items: stretch;
     }
 
-    &__featured-body {
+    &__body {
       flex: 3 1 0;
     }
 
     &__media {
       flex: 2 1 0;
-    }
-
-    &__row {
-      flex-direction: row;
-      gap: var(--space-48);
-    }
-
-    &__label {
-      flex: 0 0 var(--project-label-width);
-      padding-top: var(--space-10);
-    }
-
-    &__row-body {
-      flex: 1 1 0;
     }
   }
 }

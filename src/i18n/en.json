@@ -61,11 +61,13 @@
       "titleLabel": "Case study"
     },
     "projects": {
-      "title": "Selected projects",
+      "title": "Selected projects.",
       "highlights": "Highlights",
       "stack": "Stack",
       "readCase": "Read the case study",
-      "repository": "Repository"
+      "repository": "Repository",
+      "subtitle": "From my final degree project to real clients.",
+      "confidential": "Private code · no screenshots"
     },
     "notFound": {
       "eyebrow": "Error 404",
@@ -109,7 +111,7 @@
     }
   },
   "experience": {
-    "title": "Experience & education",
+    "title": "Experience & education.",
     "work": "Work",
     "education": "Education",
     "finalProject": "Final project",
@@ -145,10 +147,11 @@
         "title": "Microcomputer Systems and Networks (SMR)",
         "details": "Systems administration, local networks, technical support and basic security."
       }
-    }
+    },
+    "subtitle": "Every stage, a commit in my history."
   },
   "stack": {
-    "title": "Stack",
+    "title": "Stack.",
     "groups": [
       {
         "tag": "BACKEND",
@@ -185,10 +188,11 @@
       "tag": "ALSO",
       "title": "Python · C · Kotlin",
       "detail": "Basic to intermediate level."
-    }
+    },
+    "subtitle": "The tools I work with every day."
   },
   "about": {
-    "title": "About",
+    "title": "About.",
     "statement": "I like to understand the full context of a project — not just close tasks, but why each technical decision is made and how it affects the whole system.",
     "statementNote": "I value clear, well-structured solutions that other people can work on comfortably.",
     "basedInTag": "BASED IN",
@@ -205,7 +209,8 @@
     "photoPortraitLabel": "NEW PHOTO · portrait · smart · 4:5",
     "photoPortraitAlt": "Photo placeholder: professional portrait, business attire",
     "photoDeskLabel": "NEW PHOTO · working at desk · 16:9",
-    "photoDeskAlt": "Photo placeholder: working at the desk, landscape"
+    "photoDeskAlt": "Photo placeholder: working at the desk, landscape",
+    "subtitle": "How I work and what drives me."
   },
   "contact": {
     "title": "Let's build something solid.",
@@ -426,7 +431,7 @@
       "shortTitle": "Iberdrola Spain",
       "eyebrow": "Corporate project · NTT DATA",
       "homeLabel": "Corporate project · NTT DATA",
-      "homeSummary": "Front end with Liferay, HTML, CSS and Angular, and back end with microservices and APIs, working with the client and releasing to production on fixed dates. Private code — no screenshots.",
+      "homeSummary": "Front end with Liferay, HTML, CSS and Angular, and back end with microservices and APIs, working with the client and releasing to production on fixed dates.",
       "lead": "Front-end and back-end work on the commercial website of Iberdrola in Spain, as part of an NTT DATA team working directly with the end client.",
       "metaDescription": "Marcos Peque Marbán's work at NTT DATA on Iberdrola Spain's commercial website: Liferay, Angular, microservices and APIs, with production releases.",
       "meta": [

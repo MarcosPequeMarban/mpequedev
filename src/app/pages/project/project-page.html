@@ -68,7 +68,7 @@
                 <li>
                   @if (link.external) {
                     <a class="case__link body_regular_s" [href]="link.href" target="_blank" rel="noopener noreferrer">
-                      {{ link.label }} <span aria-hidden="true">↗</span><span class="sr-only"> {{ t.opensNewTab }}</span>
+                      {{ link.label }} <span class="link-arrow link-arrow--out" aria-hidden="true">↗</span><span class="sr-only"> {{ t.opensNewTab }}</span>
                     </a>
                   } @else {
                     <a class="case__link body_regular_s" [href]="link.href" [attr.download]="link.download ? '' : null">
@@ -95,7 +95,7 @@
 
       <div class="case__content">
         @for (section of p.sections; track section.id) {
-          <section class="case__section" [id]="section.id" [attr.aria-labelledby]="section.id + '-title'">
+          <section class="case__section reveal" [id]="section.id" [attr.aria-labelledby]="section.id + '-title'">
             <h2 class="case__section-title title_s" [id]="section.id + '-title'">{{ section.title }}</h2>
             @for (block of section.blocks; track $index) {
               <app-case-block [block]="block" />
@@ -110,7 +110,7 @@
       <nav class="case__next" [attr.aria-label]="t.caseStudy.nextProject">
         <a class="case__next-link container" [routerLink]="i18n.link('/projects/' + n.slug)">
           <span class="case__next-label body_regular_s">{{ t.caseStudy.nextProjectLabel }}</span>
-          <span class="case__next-title title_l">{{ n.title }} <span aria-hidden="true">→</span></span>
+          <span class="case__next-title title_l">{{ n.title }} <span class="link-arrow" aria-hidden="true">→</span></span>
         </a>
       </nav>
     }

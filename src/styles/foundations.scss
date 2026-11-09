@@ -93,7 +93,11 @@ $fonts: (
   --alpha-scrim: 0.35;
   --alpha-header: 0.92;
   --alpha-shadow-s: 0.08;
+  --alpha-shadow-m: 0.12;
   --alpha-shadow-l: 0.25;
+  --alpha-ring: 0.55;
+  --alpha-cursor-idle: 0.55; //   esquinas del cursor en reposo
+  --alpha-cursor-block: 0.8; //   esquinas sobre tarjetas, chips e imágenes
 
   // --- Tipografía: familias ---
   --font-heading: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -190,16 +194,29 @@ $fonts: (
   --border-2: 2px;
   --focus-ring-width: 3px;
   --focus-ring-offset: 3px;
+  --underline-offset: 0.2em;
 
   // --- Sombras ---
   --shadow-s: 0 8px 24px rgb(var(--rgb-shadow) / var(--alpha-shadow-s));
   --shadow-l: 0 24px 64px rgb(var(--rgb-shadow) / var(--alpha-shadow-l));
+  // Tarjeta al hover: sombra amplia + contorno fino del acento
+  --shadow-lift:
+    0 18px 40px rgb(var(--rgb-shadow) / var(--alpha-shadow-m)), 0 0 0 var(--border-1-5) rgb(var(--rgb-accent) / var(--alpha-ring));
 
   // --- Tamaños de componentes ---
   --touch-min: 2.75rem; //       44 px · mínimo táctil
   --touch-comfort: 3rem; //      48 px · botones principales
   --touch-large: 3.25rem; //     52 px · CTA de contacto
+  --viewport-min: 100svh; //     alto mínimo del documento (svh: sin saltos en móvil)
   --header-height: 4.5rem; //    72 px
+  --header-height-compact: 3.5rem; // 56 px · header en píldora al hacer scroll
+  --header-blur: 12px;
+  --node-size: 0.875rem; //      14 px · commit del git graph
+  --cursor-dot: 0.375rem; //     6 px · punto del cursor
+  --cursor-corner: 0.5rem; //    8 px · esquinas del cursor de inspector
+  --nudge: 0.1875rem; //         3 px · desplazamiento de flechas y botones al hover
+  --lift: -0.3125rem; //         -5 px · elevación de las tarjetas al hover
+  --lane-offset: 1.5rem; //      24 px · separación entre ramas
   --container-max: 75rem; //     1200 px
   --dialog-max: 35rem; //        560 px
   --dialog-offset: 7.5rem; //    120 px desde arriba
@@ -229,8 +246,6 @@ $fonts: (
   --phone-max-height: 26.25rem; // 420 px
   --code-min-height: 22.5rem; // 360 px
   --portrait-max: 20rem; //      320 px
-  --timeline-progress: 55%; //   tramo coloreado del timeline de trabajo
-  --project-label-width: 30%; // columna de etiqueta en la lista de proyectos (≥ 992)
   --case-aside-width: 15rem; //  240 px · columna lateral del caso de estudio
 
   // --- Proporciones de imagen ---
@@ -242,14 +257,20 @@ $fonts: (
   --ratio-square: 1 / 1;
 
   // --- Movimiento ---
+  --duration-instant: 0.01ms; //  movimiento reducido: transiciones prácticamente instantáneas
   --duration-fast: 150ms;
   --duration-base: 250ms;
   --duration-flow: 1.8s;
   --delay-flow: 0.9s;
+  --duration-enter: 500ms; //    entrada del diagrama, capa a capa
+  --stagger: 160ms;
+  --reveal-distance: 1rem; //    desplazamiento sutil al aparecer con el scroll
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   // --- Capas ---
+  --z-raised: 1; //              por encima de su propio contexto (commits del git graph)
   --z-header: 10;
+  --z-cursor: 900;
   --z-dialog: 100;
   --z-skip: 1000;
 
@@ -448,6 +469,12 @@ $fonts: (
   &__title {
     margin-bottom: var(--space-40);
   }
+
+  // Segunda frase del titular, en gris (titular a dos tonos)
+  &__title-sub {
+    display: block;
+    color: var(--color-muted);
+  }
 }
 
 // Botones (se usan junto a .button_main)
@@ -466,7 +493,33 @@ $fonts: (
   transition:
     background-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard);
+    border-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+
+  &:hover {
+    transform: translateY(calc(var(--border-1) * -1));
+    box-shadow: var(--shadow-s);
+  }
+
+  &:active {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+// Flechas de enlaces: se desplazan un poco al pasar el ratón por el enlace
+.link-arrow {
+  display: inline-block;
+  transition: transform var(--duration-fast) var(--ease-standard);
+
+  a:hover & {
+    transform: translateX(var(--nudge));
+  }
+
+  a:hover &--out {
+    transform: translate(var(--nudge), calc(var(--nudge) * -1));
+  }
 }
 
 .btn-primary {
@@ -537,6 +590,27 @@ $fonts: (
     border-color: transparent;
     background-color: var(--color-chip);
     font-weight: var(--fw-semibold);
+  }
+}
+
+// Tarjeta que reacciona al pasar el ratón: se eleva, gana sombra y un contorno fino verde.
+// Usa `translate` (no `transform`) para no chocar con la animación de aparición.
+.lift {
+  transition:
+    translate var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 var(--lift);
+      box-shadow: var(--shadow-lift);
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: reduce) {
+    &:hover {
+      translate: none;
+    }
   }
 }
 

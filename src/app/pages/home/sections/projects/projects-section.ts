@@ -1,10 +1,13 @@
-// Proyecto destacado (TFG) + lista del resto.
+// Proyectos: todos con la misma tarjeta (etiquetas, resumen, stack, enlaces e imagen).
 
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { ContentService } from '../../../../core/content.service';
 import { I18nService } from '../../../../core/i18n.service';
+
+/** Chips de tecnología que se muestran en la tarjeta (el resto, en el caso de estudio). */
+const MAX_CHIPS = 5;
 
 @Component({
   selector: 'app-projects-section',
@@ -15,5 +18,18 @@ import { I18nService } from '../../../../core/i18n.service';
 })
 export class ProjectsSection {
   protected readonly i18n = inject(I18nService);
-  protected readonly content = inject(ContentService);
+  private readonly content = inject(ContentService);
+
+  /** Datos de tarjeta de cada proyecto: si no tiene los suyos propios, salen del caso de estudio. */
+  protected readonly cards = computed(() =>
+    this.content.projects().map((project) => ({
+      project,
+      badges: project.featured?.badges ?? [{ label: project.homeLabel, tone: 'accent' as const }],
+      chips: project.featured?.chips ?? project.stack.slice(0, MAX_CHIPS),
+      media: project.featured?.media ?? project.cover ?? null,
+      /** Proyecto confidencial: sin capturas, se muestra un aviso en su lugar. */
+      confidential: !!project.notice,
+      phone: !!project.featured,
+    })),
+  );
 }
