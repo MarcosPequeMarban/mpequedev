@@ -52,7 +52,7 @@ describe('App', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(document.documentElement.lang).toBe('es');
     expect(el.querySelectorAll('h1').length).toBe(1);
-    expect(el.querySelector('h1')?.textContent).toContain('Construyo software');
+    expect(el.querySelector('h1')?.textContent).toContain('Marcos Peque Marbán');
   });
 
   it('el Home tiene un único h1', async () => {

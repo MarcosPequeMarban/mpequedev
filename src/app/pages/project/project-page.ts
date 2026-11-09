@@ -37,8 +37,8 @@ export class ProjectPage {
       const project = this.project();
       if (!project) return;
       this.seo.set({
-        title: project.title,
-        description: project.lead,
+        title: `${project.shortTitle} · ${this.i18n.dict().ui.caseStudy.titleLabel}`,
+        description: project.metaDescription,
         path: `/projects/${project.slug}`,
         type: 'article',
         jsonLd: projectSchema(project, this.i18n.dict(), this.i18n.lang()),

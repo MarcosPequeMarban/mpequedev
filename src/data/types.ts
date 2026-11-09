@@ -72,6 +72,8 @@ export interface ProjectText {
   readonly homeSummary: string;
   /** Resumen de una línea del caso (también meta description). */
   readonly lead: string;
+  /** Meta description del caso (≤ 160 caracteres, con el nombre del autor). */
+  readonly metaDescription: string;
   /** Solo en el proyecto destacado del Home. */
   readonly featured?: {
     readonly badges: readonly { readonly label: string; readonly tone: 'accent' | 'muted' }[];

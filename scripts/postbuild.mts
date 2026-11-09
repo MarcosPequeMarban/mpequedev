@@ -1,11 +1,13 @@
-// Tras `ng build`: sitemap, robots.txt, 404.html y comprobación de la CSP.
+// Tras `ng build`: sitemap, robots.txt, llms.txt, 404.html y comprobación de la CSP.
 
 import { createHash } from 'node:crypto';
 import { copyFile, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { DEFAULT_LANG, LANGS, type Lang, localizedPath } from '../src/data/languages.ts';
-import { SITE } from '../src/data/site.ts';
+import { EDUCATION, WORK } from '../src/data/experience.ts';
+import { PROJECTS } from '../src/data/projects.ts';
+import { PERSON, SITE, SOCIAL } from '../src/data/site.ts';
 
 const DIST = join(import.meta.dirname, '..', 'dist', 'mpequedev');
 const BROWSER = join(DIST, 'browser');
@@ -73,6 +75,47 @@ async function main(): Promise<void> {
   // 2. robots.txt
   await writeFile(join(BROWSER, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 
+  // 2b. llms.txt: resumen en texto plano para asistentes de IA (GEO)
+  const en = JSON.parse(await readFile(join(import.meta.dirname, '..', 'src', 'i18n', 'en.json'), 'utf8'));
+  const lines = [
+    `# ${PERSON.name}`,
+    '',
+    `> ${en.hero.lead}`,
+    '',
+    en.hero.leadMore,
+    '',
+    '## Profile',
+    `- Name: ${PERSON.name} (also written ${PERSON.alternateNames.join(', ')})`,
+    `- Role: ${en.meta.jobTitle} at ${PERSON.worksFor}`,
+    `- Location: ${PERSON.city}, Spain`,
+    `- Website: ${SITE.url}/`,
+    ...SOCIAL.map((s) => `- ${s.label}: ${s.href}`),
+    '',
+    '## Experience',
+    ...WORK.map((w) => {
+      const t = en.experience.workItems[w.id];
+      return `- ${t.role} · ${w.org} (${t.period}): ${t.details}`;
+    }),
+    '',
+    '## Education',
+    ...EDUCATION.map((e) => {
+      const t = en.experience.educationItems[e.id];
+      return `- ${t.title} · ${e.school} (${t.period}). ${t.details}`;
+    }),
+    '',
+    '## Skills',
+    ...en.stack.groups.map((g: { title: string; detail: string }) => `- ${g.title}: ${g.detail}`),
+    `- ${en.stack.extra.title}: ${en.stack.extra.detail}`,
+    '',
+    '## Projects',
+    ...PROJECTS.map((p) => `- [${en.projects[p.slug].title}](${SITE.url}/projects/${p.slug}): ${en.projects[p.slug].lead}`),
+    '',
+    '## Other languages',
+    ...LANGS.filter((l) => l.prefix).map((l) => `- ${l.native}: ${absolute(l.prefix)}`),
+    '',
+  ];
+  await writeFile(join(BROWSER, 'llms.txt'), lines.join('\n'));
+
   // 3. 404.html
   await copyFile(htmlFile('/404'), join(BROWSER, '404.html'));
 
@@ -100,7 +143,7 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  console.log(`✔ postbuild: sitemap (${urls.length} URLs), robots.txt, 404.html y CSP verificada.`);
+  console.log(`✔ postbuild: sitemap (${urls.length} URLs), robots.txt, llms.txt, 404.html y CSP verificada.`);
 }
 
 await main();

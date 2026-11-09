@@ -4,6 +4,8 @@ export const SITE = {
   /** URL canónica sin barra final. Pendiente: www o sin www. */
   url: 'https://www.mpequedev.work',
   name: 'MPequeDev',
+  /** Nombre del sitio que muestra Google en los resultados. */
+  siteName: 'Marcos Peque Marbán',
   titleSuffix: 'Marcos Peque Marbán',
   /** Imagen Open Graph 1200×630. */
   ogImage: '/og/og-default.png',
@@ -14,6 +16,9 @@ export const SITE = {
 export const PERSON = {
   name: 'Marcos Peque Marbán',
   givenName: 'Marcos',
+  familyName: 'Peque Marbán',
+  /** Variantes con las que se busca el nombre (sin tilde, abreviado, marca). */
+  alternateNames: ['Marcos Peque Marban', 'Marcos Peque', 'MPequeDev'],
   worksFor: 'NTT DATA',
   city: 'Salamanca',
   countryCode: 'ES',

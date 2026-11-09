@@ -56,6 +56,8 @@ export interface Dictionary {
       readonly onThisPage: string;
       readonly nextProject: string;
       readonly nextProjectLabel: string;
+      /** Etiqueta del <title> del caso: «Caso de estudio». */
+      readonly titleLabel: string;
     };
     readonly projects: {
       readonly title: string;

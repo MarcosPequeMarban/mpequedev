@@ -18,7 +18,10 @@ function personNode(dict: Dictionary): JsonLd {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: PERSON.name,
+    alternateName: PERSON.alternateNames,
     givenName: PERSON.givenName,
+    familyName: PERSON.familyName,
+    description: dict.meta.homeDescription,
     jobTitle: dict.meta.jobTitle,
     worksFor: { '@type': 'Organization', name: PERSON.worksFor },
     address: {
@@ -39,7 +42,8 @@ function websiteNode(): JsonLd {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     url: `${SITE.url}/`,
-    name: SITE.name,
+    name: SITE.siteName,
+    alternateName: [SITE.name, 'mpequedev.work'],
     inLanguage: LANGS.map((l) => l.code),
     author: { '@id': PERSON_ID },
   };

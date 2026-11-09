@@ -18,4 +18,5 @@ export class HomeHero {
   protected readonly i18n = inject(I18nService);
   /** Foto de carnet: pequeña, para que se vea la cara desde el primer pantallazo. */
   protected readonly photo = PERSON.avatar;
+  protected readonly name = PERSON.name;
 }

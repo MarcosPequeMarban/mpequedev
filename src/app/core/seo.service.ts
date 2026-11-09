@@ -44,7 +44,7 @@ export class SeoService {
     this.tag('name', 'robots', page.noindex ? 'noindex, follow' : 'index, follow');
 
     this.tag('property', 'og:type', page.type ?? 'website');
-    this.tag('property', 'og:site_name', SITE.name);
+    this.tag('property', 'og:site_name', SITE.siteName);
     this.tag('property', 'og:locale', langInfo(lang).ogLocale);
     this.tag('property', 'og:title', fullTitle);
     this.tag('property', 'og:description', page.description);

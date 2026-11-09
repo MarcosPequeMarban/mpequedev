@@ -39,7 +39,20 @@
     object-fit: cover;
   }
 
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  &__name {
+    display: block;
+    font-family: var(--font-body);
+  }
+
   &__eyebrow {
+    display: block;
     color: var(--color-accent);
   }
 

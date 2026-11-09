@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "Marcos Peque Marbán · Développeur logiciel",
-    "homeDescription": "Marcos Peque Marbán, développeur logiciel à Salamanque (Espagne). Projets, expérience et stack : Java, Spring Boot, Angular, Liferay et Android.",
+    "homeTitle": "Marcos Peque Marbán · Développeur full-stack",
+    "homeDescription": "Marcos Peque Marbán, développeur full-stack chez NTT DATA à Salamanque (Espagne). Projets, expérience et stack : Java, Spring Boot, Angular, Liferay, Android.",
     "jobTitle": "Rising Software Engineer",
     "notFoundTitle": "Page introuvable",
     "notFoundDescription": "Cette page n'existe pas sur le portfolio de Marcos Peque Marbán."
@@ -57,7 +57,8 @@
       "links": "Liens",
       "onThisPage": "Sur cette page",
       "nextProject": "Projet suivant",
-      "nextProjectLabel": "Projet suivant"
+      "nextProjectLabel": "Projet suivant",
+      "titleLabel": "Étude de cas"
     },
     "projects": {
       "title": "Projets sélectionnés",
@@ -224,6 +225,7 @@
       "homeLabel": "Projet de fin d'études",
       "homeSummary": "Application Android de gestion et d'éducation financières, conçue pour les personnes sans connaissances financières préalables : revenus, dépenses, budgets, objectifs d'épargne et statistiques mensuelles.",
       "lead": "Une application Android qui aide les personnes sans formation financière à gérer leur argent et à apprendre les bases des finances personnelles.",
+      "metaDescription": "Healthy Wallet, projet de fin d'études de Marcos Peque Marbán : application Android en Java avec MVVM et Room pour gérer son argent.",
       "featured": {
         "badges": [
           {
@@ -426,6 +428,7 @@
       "homeLabel": "Projet d'entreprise · NTT DATA",
       "homeSummary": "Front-end avec Liferay, HTML, CSS et Angular, et back-end avec des microservices et des API, en contact avec le client et avec des mises en production à dates fixes. Code privé — pas de captures.",
       "lead": "Développement front-end et back-end sur le site commercial d'Iberdrola en Espagne, au sein d'une équipe NTT DATA en relation directe avec le client final.",
+      "metaDescription": "Le travail de Marcos Peque Marbán chez NTT DATA sur le site d'Iberdrola Espagne : Liferay, Angular, microservices, API et mises en production.",
       "meta": [
         {
           "label": "Client",
@@ -555,6 +558,7 @@
       "homeLabel": "Projet client · WordPress · 2026",
       "homeSummary": "Thème WordPress conçu de zéro pour une boulangerie artisanale : design tokens, balisage sémantique, SEO technique et GEO, pour que les moteurs de recherche et les assistants IA la comprennent et la citent.",
       "lead": "Un thème WordPress conçu de zéro pour une boulangerie artisanale : design tokens, balisage sémantique, SEO technique et GEO, pour que les moteurs de recherche et les assistants IA la comprennent et la citent.",
+      "metaDescription": "La Tahona de Alejos : thème WordPress de Marcos Peque Marbán pour une boulangerie artisanale, avec design tokens, balisage sémantique, SEO et GEO.",
       "meta": [
         {
           "label": "Rôle",
@@ -738,6 +742,7 @@
       "homeLabel": "Projet personnel · Angular · 2026",
       "homeSummary": "Portfolio Angular prérendu en quatre langues : design tokens, balisage sémantique, SEO technique, données structurées et en-têtes de sécurité.",
       "lead": "Mon site personnel, construit avec Angular et prérendu en quatre langues : conçu avec des tokens, accessible, avec du SEO technique et du GEO, et protégé par des en-têtes de sécurité.",
+      "metaDescription": "Comment Marcos Peque Marbán a construit ce portfolio : Angular 21, prérendu statique en quatre langues, design tokens, accessibilité, SEO et sécurité.",
       "meta": [
         {
           "label": "Type",

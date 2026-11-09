@@ -16,9 +16,14 @@
             decoding="async"
           />
         </picture>
-        <p class="hero__eyebrow tag_m">{{ hero.eyebrow }}</p>
+        <!-- h1 = nombre + rol: lo que se busca en Google -->
+        <h1 class="hero__heading" id="hero-title">
+          <span class="hero__name title_xs">{{ name }}</span>
+          <span class="sr-only">, </span>
+          <span class="hero__eyebrow tag_m">{{ hero.eyebrow }}</span>
+        </h1>
       </div>
-      <h1 class="hero__title title_xl" id="hero-title">{{ hero.title }}</h1>
+      <p class="hero__title title_xl">{{ hero.title }}</p>
       <p class="hero__lead body_regular_l">{{ hero.lead }}</p>
       <p class="hero__lead-more body_regular_m">{{ hero.leadMore }}</p>
 
