@@ -1,5 +1,4 @@
 {
-  "_note": "Traducción automática revisada por Claude. PENDIENTE DE REVISIÓN HUMANA (nativo alemán).",
   "meta": {
     "homeTitle": "Marcos Peque Marbán · Softwareentwickler",
     "homeDescription": "Marcos Peque Marbán, Softwareentwickler in Salamanca (Spanien). Projekte, Erfahrung und Stack: Java, Spring Boot, Angular, Liferay und Android.",
@@ -97,8 +96,8 @@
       "be": {
         "button": "Backend",
         "tag": "02 · API & LOGIK",
-        "tech": "Java · Spring Boot · REST",
-        "caption": "API und Logik: Geschäftsregeln und REST-Services in Java mit Spring Boot."
+        "tech": "Java · Spring Boot · Microservices",
+        "caption": "API und Logik: Geschäftsregeln, REST-APIs und Microservices in Java mit Spring Boot."
       },
       "db": {
         "button": "Daten",
@@ -120,8 +119,7 @@
       "nttdata": {
         "period": "Feb. 2026 – heute",
         "role": "Rising Software Engineer",
-        "details": "Salamanca · Hybrid.",
-        "pending": "[AUSSTEHEND: aktuelle Aufgaben]"
+        "details": "Salamanca · Hybrid. Projekt für Iberdrola: Frontend mit Liferay, HTML und CSS sowie mit Angular (ng, Node), Backend mit Microservices und APIs. Direkter Kundenkontakt und Produktiv-Releases zu festen Terminen."
       },
       "nttdata-internship": {
         "period": "Okt. 2025 – Dez. 2025",
@@ -154,12 +152,12 @@
       {
         "tag": "BACKEND",
         "title": "Java · Spring Boot",
-        "detail": "Geschäftslogik und REST-APIs."
+        "detail": "Geschäftslogik, REST-APIs und Microservices."
       },
       {
         "tag": "FRONTEND",
         "title": "Angular · Liferay",
-        "detail": "HTML5 · CSS3 · JavaScript. Unternehmensportale."
+        "detail": "HTML5 · CSS3 · JavaScript · Node. Unternehmensportale."
       },
       {
         "tag": "MOBILE",
@@ -200,6 +198,7 @@
     "offKeyboardNote": "Disziplin und Beständigkeit, die ich auch in die Arbeit einbringe.",
     "learningTag": "IMMER AM LERNEN",
     "learningValue": "Software · Sprachen · Finanzen",
+    "learningNote": "Ich suche ein Umfeld, in dem ich wachsen, etwas beitragen und an echten Projekten lernen kann.",
     "teamworkTag": "TEAMARBEIT",
     "teamworkValue": "Empathie und Kommunikation sind entscheidend. Ich schaffe gern eine gute Atmosphäre und Vertrauen.",
     "photoPortraitLabel": "NEUES FOTO · Porträt · elegant · 4:5",
@@ -425,8 +424,8 @@
       "shortTitle": "Iberdrola Spanien",
       "eyebrow": "Unternehmensprojekt · NTT DATA",
       "homeLabel": "Unternehmensprojekt · NTT DATA",
-      "homeSummary": "Frontend-Arbeit mit Liferay, HTML, CSS und Angular in Pre-Production-Umgebungen, in einem Team mit täglichen Abstimmungen. Privater Code – keine Screenshots.",
-      "lead": "Frontend-Arbeit an der kommerziellen Website von Iberdrola in Spanien, als Teil eines NTT-DATA-Teams für den Endkunden.",
+      "homeSummary": "Frontend mit Liferay, HTML, CSS und Angular sowie Backend mit Microservices und APIs, im Kontakt mit dem Kunden und mit Produktiv-Releases zu festen Terminen. Privater Code – keine Screenshots.",
+      "lead": "Frontend- und Backend-Arbeit an der kommerziellen Website von Iberdrola in Spanien, als Teil eines NTT-DATA-Teams im direkten Austausch mit dem Endkunden.",
       "meta": [
         {
           "label": "Kunde",
@@ -438,12 +437,11 @@
         },
         {
           "label": "Rolle",
-          "value": "Softwareentwickler"
+          "value": "Rising Software Engineer"
         },
         {
           "label": "Zeitraum",
-          "value": "2025",
-          "pending": "[BESTÄTIGEN]"
+          "value": "2025 – heute"
         },
         {
           "label": "Arbeitsmodell",
@@ -461,6 +459,9 @@
         "HTML",
         "CSS",
         "Angular",
+        "Node",
+        "Microservices",
+        "REST APIs",
         "Jira",
         "Figma"
       ],
@@ -488,13 +489,16 @@
                   "Frontend-Entwicklung mit Liferay, HTML und CSS"
                 ],
                 [
-                  "Einarbeitung und Mitarbeit an Angular-Aufgaben"
+                  "Angular-Entwicklung mit Angular CLI und Node"
                 ],
                 [
-                  "Arbeit in Pre-Production-Umgebungen"
+                  "Backend mit Microservices und APIs"
                 ],
                 [
-                  "Fehlerbehebung in einem Live-Projekt"
+                  "Direkter Kundenkontakt"
+                ],
+                [
+                  "Produktiv-Releases zu festen Terminen"
                 ]
               ]
             }
@@ -502,12 +506,12 @@
         },
         {
           "id": "workflow",
-          "title": "Wie wir gearbeitet haben",
+          "title": "Wie wir arbeiten",
           "blocks": [
             {
               "type": "p",
               "text": [
-                "Jede Änderung folgte demselben Weg, abgestimmt in täglichen Meetings:"
+                "Jede Änderung folgt demselben Weg, abgestimmt in täglichen Meetings:"
               ]
             },
             {
@@ -515,8 +519,9 @@
               "steps": [
                 "Aufgabe · Jira",
                 "Design · Figma",
-                "Umsetzung · Liferay, HTML/CSS",
-                "Prüfung · Pre-Production"
+                "Umsetzung · Liferay, Angular, Microservices",
+                "Prüfung · Pre-Production",
+                "Release · Produktion"
               ]
             },
             {
@@ -527,7 +532,7 @@
         },
         {
           "id": "learned",
-          "title": "Was ich gelernt habe",
+          "title": "Was ich lerne",
           "blocks": [
             {
               "type": "p",

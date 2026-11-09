@@ -1,6 +1,4 @@
-/**
- * ExperienceSection — Timeline de trabajo y formación, con el TFG destacado.
- */
+// Timeline de trabajo y formación, con el TFG destacado.
 
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';

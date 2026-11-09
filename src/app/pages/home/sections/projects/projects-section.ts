@@ -1,7 +1,4 @@
-/**
- * ProjectsSection — Proyecto destacado (TFG) + lista del resto.
- * Cada proyecto enlaza a su caso de estudio [/<lang>]/projects/<slug>.
- */
+// Proyecto destacado (TFG) + lista del resto.
 
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';

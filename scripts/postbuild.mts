@@ -1,15 +1,4 @@
-/**
- * postbuild.mts — Pasos tras `ng build` (se ejecuta con `npm run build`).
- *
- * 1. sitemap.xml multidioma (con xhtml:link hreflang + x-default) a partir
- *    de las rutas prerenderizadas, sin 404, sin noindex y sin redirecciones.
- * 2. robots.txt con la URL del sitemap.
- * 3. 404.html en la raíz (Vercel la sirve para cualquier ruta inexistente).
- * 4. Comprobación de la CSP: cada <script> inline del HTML generado debe tener
- *    su hash en vercel.json. Si no, el build falla (evita romper la CSP sin darse cuenta).
- *
- * Usa src/data como única fuente (Node ≥ 22.18 ejecuta TypeScript sin compilar).
- */
+// Tras `ng build`: sitemap, robots.txt, 404.html y comprobación de la CSP.
 
 import { createHash } from 'node:crypto';
 import { copyFile, readFile, writeFile } from 'node:fs/promises';
@@ -51,7 +40,7 @@ async function main(): Promise<void> {
   const html = new Map<string, string>();
   for (const route of routes) html.set(route, await readFile(htmlFile(route), 'utf8'));
 
-  // --- 1. Sitemap ----------------------------------------------------------
+  // 1. Sitemap
   const indexable = routes.filter((route) => {
     const page = html.get(route) ?? '';
     return !page.includes('http-equiv="refresh"') && !page.includes('content="noindex');
@@ -81,13 +70,13 @@ async function main(): Promise<void> {
     `${urls.join('\n')}\n</urlset>\n`;
   await writeFile(join(BROWSER, 'sitemap.xml'), sitemap);
 
-  // --- 2. robots.txt -------------------------------------------------------
+  // 2. robots.txt
   await writeFile(join(BROWSER, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 
-  // --- 3. 404.html ---------------------------------------------------------
+  // 3. 404.html
   await copyFile(htmlFile('/404'), join(BROWSER, '404.html'));
 
-  // --- 4. Comprobación de la CSP --------------------------------------------
+  // 4. Comprobación de la CSP
   const vercel = JSON.parse(await readFile(join(import.meta.dirname, '..', 'vercel.json'), 'utf8')) as {
     headers: { headers: { key: string; value: string }[] }[];
   };

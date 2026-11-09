@@ -1,7 +1,4 @@
-/**
- * ContentService — Une los datos neutros (src/data) con los textos del
- * idioma activo (src/i18n) y los expone como señales listas para pintar.
- */
+// Une los datos neutros con los textos del idioma activo.
 
 import { Injectable, computed, inject } from '@angular/core';
 
@@ -46,7 +43,13 @@ export class ContentService {
 
   readonly education = computed(() => {
     const items = this.i18n.dict().experience.educationItems;
-    return EDUCATION.map((e) => ({ ...e, ...items[e.id] }));
+    // Nota con el separador decimal del idioma: 8.43 (en) · 8,43 (es/de/fr)
+    const number = new Intl.NumberFormat(this.i18n.lang(), { minimumFractionDigits: 2 });
+    return EDUCATION.map((e) => ({
+      ...e,
+      ...items[e.id],
+      grade: e.highlight ? number.format(Number(e.highlight.grade)) : null,
+    }));
   });
 
   project(slug: string): ProjectCase | undefined {

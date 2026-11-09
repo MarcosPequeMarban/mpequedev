@@ -1,10 +1,4 @@
-/**
- * SiteHeader — Cabecera global (landmark banner).
- *
- * < 992 px: marca + tema + botón de menú (disclosure con aria-expanded);
- *           el panel contiene la navegación y el selector de idioma.
- * ≥ 992 px: marca + navegación + idiomas en línea + menú de comandos + tema.
- */
+// Cabecera global (landmark banner).
 
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -13,11 +7,12 @@ import { HOME_SECTION_IDS, PERSON } from '../../../data/site';
 import { CommandPaletteService } from '../../core/command-palette.service';
 import { I18nService } from '../../core/i18n.service';
 import { ThemeService } from '../../core/theme.service';
+import { BrandMark } from '../brand-mark/brand-mark';
 import { LangSwitcher } from '../lang-switcher/lang-switcher';
 
 @Component({
   selector: 'app-site-header',
-  imports: [RouterLink, LangSwitcher],
+  imports: [RouterLink, BrandMark, LangSwitcher],
   templateUrl: './site-header.html',
   styleUrl: './site-header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

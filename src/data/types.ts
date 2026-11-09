@@ -1,7 +1,4 @@
-/**
- * types.ts — Tipos de contenido compartidos por los datos neutros y los
- * diccionarios de idioma.
- */
+// Tipos de contenido compartidos.
 
 /** Texto enriquecido sin innerHTML: segmentos de texto, código o negrita. */
 export type RichSegment = string | { readonly code: string } | { readonly strong: string };

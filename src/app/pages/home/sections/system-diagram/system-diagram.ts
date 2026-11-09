@@ -1,9 +1,4 @@
-/**
- * SystemDiagram — Diagrama de capas Interface → API → Data con flujo animado.
- *
- * Botones con aria-pressed para resaltar una capa; el pie de figura se anuncia
- * con aria-live. La animación de los puntos respeta prefers-reduced-motion.
- */
+// Diagrama de capas Interface → API → Data con flujo animado.
 
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 

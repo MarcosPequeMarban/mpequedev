@@ -1,11 +1,9 @@
-/**
- * HomeHero — Primer pantallazo: eyebrow, h1 único, frase "who I am" y CTAs,
- * más el diagrama de capas del sistema.
- */
+// Hero: foto, titular, presentación y diagrama de capas.
 
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { PERSON } from '../../../../../data/site';
 import { I18nService } from '../../../../core/i18n.service';
 import { SystemDiagram } from '../system-diagram/system-diagram';
 
@@ -18,4 +16,6 @@ import { SystemDiagram } from '../system-diagram/system-diagram';
 })
 export class HomeHero {
   protected readonly i18n = inject(I18nService);
+  /** Foto de carnet: pequeña, para que se vea la cara desde el primer pantallazo. */
+  protected readonly photo = PERSON.avatar;
 }

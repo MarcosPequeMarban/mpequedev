@@ -1,9 +1,4 @@
-/**
- * experience.ts — Datos neutros de experiencia y formación.
- * Los textos (puesto, descripción, periodo legible) están en src/i18n → experience.
- *
- * NTT DATA: prácticas oct–dic 2025; Rising Software Engineer desde feb 2026.
- */
+// Datos neutros de experiencia y formación.
 
 export type WorkId = 'nttdata' | 'nttdata-internship' | 'infocentro';
 export type EducationId = 'dam' | 'smr';

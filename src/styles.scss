@@ -1,11 +1,4 @@
-// =============================================================================
-// styles.scss — Punto de entrada de los estilos globales
-// -----------------------------------------------------------------------------
-// Orden de capas:
-//   1. foundations → tokens, fuentes, clases tipográficas y átomos (.btn, .chip)
-//   2. base        → reset, accesibilidad, movimiento reducido e impresión
-// El resto del CSS vive encapsulado en cada componente (BEM).
-// =============================================================================
+// Punto de entrada de los estilos globales
 
 @use 'foundations';
 @use 'base';

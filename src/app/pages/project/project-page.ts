@@ -1,11 +1,4 @@
-/**
- * ProjectPage — Caso de estudio [/<lang>]/projects/<slug>.
- *
- * Una sola plantilla para todos los proyectos: datos neutros de
- * src/data/projects.ts + textos de src/i18n. SEO: title, description = lead,
- * canonical, hreflang y JSON-LD CreativeWork + BreadcrumbList.
- * Slug desconocido → 404 (noindex).
- */
+// Caso de estudio [/<lang>]/projects/<slug>.
 
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';

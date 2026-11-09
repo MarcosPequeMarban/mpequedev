@@ -1,11 +1,4 @@
-/**
- * ThemeService — Tema claro (por defecto) / oscuro.
- *
- * - Aplica `data-theme="dark"` en <html>; los tokens de foundations.scss hacen el resto.
- * - Recuerda la elección en localStorage (siempre dentro de try/catch).
- * - El script inline de index.html aplica el tema guardado antes del primer pintado.
- * - Compatible con prerender: sin acceso a window/localStorage fuera del navegador.
- */
+// Tema claro (por defecto) / oscuro.
 
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';

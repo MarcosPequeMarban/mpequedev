@@ -1,6 +1,4 @@
-/**
- * App — Shell: skip link, header, <main>, footer y menú de comandos.
- */
+// Shell: skip link, header, <main>, footer y menú de comandos.
 
 import { ChangeDetectionStrategy, Component, ElementRef, inject, viewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';

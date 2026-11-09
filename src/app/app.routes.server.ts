@@ -1,10 +1,4 @@
-/**
- * app.routes.server.ts — Qué se prerenderiza en el build.
- *
- * Todo es estático (RenderMode.Prerender): Home y caso de estudio de cada
- * proyecto en los 4 idiomas, más /404. Los slugs salen de src/data, así que
- * un proyecto nuevo se prerenderiza solo.
- */
+// Qué se prerenderiza en el build.
 
 import { RenderMode, type ServerRoute } from '@angular/ssr';
 

@@ -1,7 +1,4 @@
-/**
- * CaseBlockView — Pinta un bloque de contenido de un caso de estudio
- * (párrafo, lista, pasos numerados, flujo, galería, cifras o pendiente).
- */
+// Bloque de contenido de un caso de estudio.
 
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 

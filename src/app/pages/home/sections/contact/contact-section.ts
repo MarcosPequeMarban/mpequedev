@@ -1,6 +1,4 @@
-/**
- * ContactSection — Cierre con CTA de correo (protegido), copiar correo y redes.
- */
+// Cierre con CTA de correo (protegido), copiar correo y redes.
 
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 

@@ -1,9 +1,4 @@
-/**
- * EmailService — Correo protegido contra spam.
- *
- * La dirección nunca aparece entera en el HTML: se compone en el navegador
- * solo cuando alguien pulsa "Email me" o "Copy email".
- */
+// Correo protegido contra spam.
 
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';

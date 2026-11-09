@@ -1,5 +1,4 @@
 {
-  "_note": "Traducción automática revisada por Claude. PENDIENTE DE REVISIÓN HUMANA (nativo francés).",
   "meta": {
     "homeTitle": "Marcos Peque Marbán · Développeur logiciel",
     "homeDescription": "Marcos Peque Marbán, développeur logiciel à Salamanque (Espagne). Projets, expérience et stack : Java, Spring Boot, Angular, Liferay et Android.",
@@ -97,8 +96,8 @@
       "be": {
         "button": "Backend",
         "tag": "02 · API ET LOGIQUE",
-        "tech": "Java · Spring Boot · REST",
-        "caption": "API et logique : règles métier et services REST en Java avec Spring Boot."
+        "tech": "Java · Spring Boot · Microservices",
+        "caption": "API et logique : règles métier, API REST et microservices en Java avec Spring Boot."
       },
       "db": {
         "button": "Données",
@@ -120,8 +119,7 @@
       "nttdata": {
         "period": "Févr. 2026 – aujourd'hui",
         "role": "Rising Software Engineer",
-        "details": "Salamanque · Hybride.",
-        "pending": "[EN ATTENTE : missions actuelles]"
+        "details": "Salamanque · Hybride. Projet pour Iberdrola : front-end avec Liferay, HTML et CSS et avec Angular (ng, Node), back-end avec des microservices et des API. Contact direct avec le client et mises en production à dates fixes."
       },
       "nttdata-internship": {
         "period": "Oct. 2025 – Déc. 2025",
@@ -154,12 +152,12 @@
       {
         "tag": "BACKEND",
         "title": "Java · Spring Boot",
-        "detail": "Logique métier et API REST."
+        "detail": "Logique métier, API REST et microservices."
       },
       {
         "tag": "FRONTEND",
         "title": "Angular · Liferay",
-        "detail": "HTML5 · CSS3 · JavaScript. Portails d'entreprise."
+        "detail": "HTML5 · CSS3 · JavaScript · Node. Portails d'entreprise."
       },
       {
         "tag": "MOBILE",
@@ -200,6 +198,7 @@
     "offKeyboardNote": "La discipline et la régularité que j'apporte aussi au travail.",
     "learningTag": "TOUJOURS EN APPRENTISSAGE",
     "learningValue": "Logiciel · Langues · Finance",
+    "learningNote": "Je cherche un environnement où progresser, apporter de la valeur et apprendre sur des projets réels.",
     "teamworkTag": "TRAVAIL D'ÉQUIPE",
     "teamworkValue": "L'empathie et la communication sont essentielles. J'aime créer une bonne ambiance et instaurer la confiance.",
     "photoPortraitLabel": "NOUVELLE PHOTO · portrait · tenue soignée · 4:5",
@@ -425,8 +424,8 @@
       "shortTitle": "Iberdrola Espagne",
       "eyebrow": "Projet d'entreprise · NTT DATA",
       "homeLabel": "Projet d'entreprise · NTT DATA",
-      "homeSummary": "Développement front-end avec Liferay, HTML, CSS et Angular en environnements de préproduction, au sein d'une équipe avec des points quotidiens. Code privé — pas de captures.",
-      "lead": "Développement front-end sur le site commercial d'Iberdrola en Espagne, au sein d'une équipe NTT DATA travaillant pour le client final.",
+      "homeSummary": "Front-end avec Liferay, HTML, CSS et Angular, et back-end avec des microservices et des API, en contact avec le client et avec des mises en production à dates fixes. Code privé — pas de captures.",
+      "lead": "Développement front-end et back-end sur le site commercial d'Iberdrola en Espagne, au sein d'une équipe NTT DATA en relation directe avec le client final.",
       "meta": [
         {
           "label": "Client",
@@ -438,12 +437,11 @@
         },
         {
           "label": "Poste",
-          "value": "Développeur logiciel"
+          "value": "Rising Software Engineer"
         },
         {
           "label": "Période",
-          "value": "2025",
-          "pending": "[À CONFIRMER]"
+          "value": "2025 – aujourd'hui"
         },
         {
           "label": "Modalité",
@@ -461,6 +459,9 @@
         "HTML",
         "CSS",
         "Angular",
+        "Node",
+        "Microservices",
+        "API REST",
         "Jira",
         "Figma"
       ],
@@ -479,7 +480,7 @@
         },
         {
           "id": "role",
-          "title": "Ce que j'ai fait",
+          "title": "Ce que je fais",
           "blocks": [
             {
               "type": "ul",
@@ -488,13 +489,16 @@
                   "Développement front-end avec Liferay, HTML et CSS"
                 ],
                 [
-                  "Formation et collaboration sur des tâches Angular"
+                  "Développement Angular avec Angular CLI et Node"
                 ],
                 [
-                  "Travail en environnements de préproduction"
+                  "Back-end avec des microservices et des API"
                 ],
                 [
-                  "Résolution d'incidents sur un projet en production"
+                  "Contact direct avec le client"
+                ],
+                [
+                  "Mises en production à dates fixes"
                 ]
               ]
             }
@@ -507,7 +511,7 @@
             {
               "type": "p",
               "text": [
-                "Chaque modification suivait le même parcours, coordonné lors des réunions quotidiennes :"
+                "Chaque modification suit le même parcours, coordonné lors des réunions quotidiennes :"
               ]
             },
             {
@@ -515,8 +519,9 @@
               "steps": [
                 "Tâche · Jira",
                 "Design · Figma",
-                "Développement · Liferay, HTML/CSS",
-                "Revue · préproduction"
+                "Développement · Liferay, Angular, microservices",
+                "Revue · préproduction",
+                "Mise en production"
               ]
             },
             {
@@ -527,7 +532,7 @@
         },
         {
           "id": "learned",
-          "title": "Ce que j'ai appris",
+          "title": "Ce que j'apprends",
           "blocks": [
             {
               "type": "p",

@@ -1,7 +1,4 @@
-/**
- * AboutSection — Bento "Sobre mí": foto, declaración, ubicación con hora local,
- * aficiones, aprendizaje, trabajo en equipo y huecos para fotos nuevas.
- */
+// Sección "Sobre mí" (bento).
 
 import {
   ChangeDetectionStrategy,
@@ -26,7 +23,6 @@ const TIME_REFRESH_MS = 30_000;
 })
 export class AboutSection {
   protected readonly i18n = inject(I18nService);
-  protected readonly photo = PERSON.photo;
   /** Hora local de Salamanca; solo en el navegador (no se prerenderiza). */
   protected readonly localTime = signal<string | null>(null);
   private readonly ready = signal(false);

@@ -96,8 +96,8 @@
       "be": {
         "button": "Backend",
         "tag": "02 · API & LOGIC",
-        "tech": "Java · Spring Boot · REST",
-        "caption": "API and logic: business rules and REST services in Java with Spring Boot."
+        "tech": "Java · Spring Boot · Microservices",
+        "caption": "API and logic: business rules, REST APIs and microservices in Java with Spring Boot."
       },
       "db": {
         "button": "Data",
@@ -119,8 +119,7 @@
       "nttdata": {
         "period": "Feb 2026 – Present",
         "role": "Rising Software Engineer",
-        "details": "Salamanca · Hybrid.",
-        "pending": "[PENDING: what you work on now]"
+        "details": "Salamanca · Hybrid. Iberdrola project: front end with Liferay, HTML and CSS and with Angular (ng, Node), back end with microservices and APIs. Direct contact with the client and production releases on fixed dates."
       },
       "nttdata-internship": {
         "period": "Oct 2025 – Dec 2025",
@@ -153,12 +152,12 @@
       {
         "tag": "BACKEND",
         "title": "Java · Spring Boot",
-        "detail": "Business logic and REST APIs."
+        "detail": "Business logic, REST APIs and microservices."
       },
       {
         "tag": "FRONTEND",
         "title": "Angular · Liferay",
-        "detail": "HTML5 · CSS3 · JavaScript. Corporate portals."
+        "detail": "HTML5 · CSS3 · JavaScript · Node. Corporate portals."
       },
       {
         "tag": "MOBILE",
@@ -199,6 +198,7 @@
     "offKeyboardNote": "Discipline and consistency I bring to work.",
     "learningTag": "ALWAYS LEARNING",
     "learningValue": "Software · Languages · Finance",
+    "learningNote": "I want an environment where I can grow, add value and learn from real projects.",
     "teamworkTag": "TEAMWORK",
     "teamworkValue": "Empathy and communication are key. I like building a good atmosphere and trust.",
     "photoPortraitLabel": "NEW PHOTO · portrait · smart · 4:5",
@@ -424,8 +424,8 @@
       "shortTitle": "Iberdrola Spain",
       "eyebrow": "Corporate project · NTT DATA",
       "homeLabel": "Corporate project · NTT DATA",
-      "homeSummary": "Front-end work with Liferay, HTML, CSS and Angular in pre-production environments, inside a team with daily rituals. Private code — no screenshots.",
-      "lead": "Front-end work on the commercial website of Iberdrola in Spain, as part of an NTT DATA team working for the end client.",
+      "homeSummary": "Front end with Liferay, HTML, CSS and Angular, and back end with microservices and APIs, working with the client and releasing to production on fixed dates. Private code — no screenshots.",
+      "lead": "Front-end and back-end work on the commercial website of Iberdrola in Spain, as part of an NTT DATA team working directly with the end client.",
       "meta": [
         {
           "label": "Client",
@@ -437,12 +437,11 @@
         },
         {
           "label": "Role",
-          "value": "Software Developer"
+          "value": "Rising Software Engineer"
         },
         {
           "label": "Period",
-          "value": "2025",
-          "pending": "[CONFIRM]"
+          "value": "2025 – Present"
         },
         {
           "label": "Mode",
@@ -460,6 +459,9 @@
         "HTML",
         "CSS",
         "Angular",
+        "Node",
+        "Microservices",
+        "REST APIs",
         "Jira",
         "Figma"
       ],
@@ -478,7 +480,7 @@
         },
         {
           "id": "role",
-          "title": "What I did",
+          "title": "What I do",
           "blocks": [
             {
               "type": "ul",
@@ -487,13 +489,16 @@
                   "Front-end development with Liferay, HTML and CSS"
                 ],
                 [
-                  "Training and collaboration on Angular tasks"
+                  "Angular development with the Angular CLI and Node"
                 ],
                 [
-                  "Work in pre-production environments"
+                  "Back end with microservices and APIs"
                 ],
                 [
-                  "Incident resolution on a live project"
+                  "Direct contact with the client"
+                ],
+                [
+                  "Production releases on fixed dates"
                 ]
               ]
             }
@@ -501,12 +506,12 @@
         },
         {
           "id": "workflow",
-          "title": "How we worked",
+          "title": "How we work",
           "blocks": [
             {
               "type": "p",
               "text": [
-                "Every change followed the same path, coordinated in daily meetings:"
+                "Every change follows the same path, coordinated in daily meetings:"
               ]
             },
             {
@@ -514,8 +519,9 @@
               "steps": [
                 "Task · Jira",
                 "Design · Figma",
-                "Build · Liferay, HTML/CSS",
-                "Review · pre-production"
+                "Build · Liferay, Angular, microservices",
+                "Review · pre-production",
+                "Release · production"
               ]
             },
             {
@@ -526,7 +532,7 @@
         },
         {
           "id": "learned",
-          "title": "What I learned",
+          "title": "What I'm learning",
           "blocks": [
             {
               "type": "p",

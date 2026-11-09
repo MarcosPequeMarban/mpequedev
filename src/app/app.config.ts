@@ -1,11 +1,4 @@
-/**
- * app.config.ts — Proveedores globales.
- *
- * Router: scroll a anclas (#projects…), restaurar posición al volver,
- * parámetros de ruta como inputs y View Transitions entre páginas
- * (desactivadas con prefers-reduced-motion en base.scss).
- * Hidratación: el navegador reaprovecha el HTML prerenderizado.
- */
+// Proveedores globales.
 
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideClientHydration } from '@angular/platform-browser';

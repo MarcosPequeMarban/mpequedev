@@ -1,11 +1,4 @@
-/**
- * CommandPalette — Menú de comandos (Ctrl/⌘ K).
- *
- * - <dialog> nativo con showModal(): fondo inerte, Esc cierra y el foco vuelve
- *   al elemento que lo abrió.
- * - Patrón combobox + listbox: flechas, Inicio/Fin y Enter; aria-activedescendant.
- * - Es un atajo extra: todo lo que hace también está en la navegación normal.
- */
+// Menú de comandos (Ctrl/⌘ K).
 
 import {
   ChangeDetectionStrategy,

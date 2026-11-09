@@ -1,10 +1,4 @@
-/**
- * schema.ts — JSON-LD (Schema.org) generado desde src/data y src/i18n.
- *
- * Home: Person + WebSite + ProfilePage (un único @graph con @id enlazados).
- * Caso de estudio: Person + CreativeWork + BreadcrumbList.
- * Los @id de Person y WebSite son los mismos en todos los idiomas.
- */
+// JSON-LD (Schema.org) generado desde src/data y src/i18n.
 
 import { EDUCATION } from '../../data/experience';
 import { type Lang, LANGS } from '../../data/languages';

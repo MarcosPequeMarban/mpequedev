@@ -40,7 +40,7 @@
                 <div class="experience__highlight">
                   <p class="experience__highlight-text body_regular_s">
                     <strong class="experience__strong">{{ t.finalProject }}:</strong>
-                    {{ h.project }} · {{ t.grade }} <strong class="experience__strong">{{ h.grade }}</strong>
+                    {{ h.project }} · {{ t.grade }} <strong class="experience__strong">{{ item.grade }}</strong>
                   </p>
                   <span class="experience__highlight-links button_main">
                     <a class="experience__link" [routerLink]="i18n.link('/projects/' + h.caseSlug)">{{ t.caseStudy }}</a>

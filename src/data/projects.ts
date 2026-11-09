@@ -1,9 +1,4 @@
-/**
- * projects.ts — Datos neutros de los proyectos (orden, slug, año, enlaces).
- * Los textos de cada caso de estudio están en src/i18n/<idioma>.json → projects.<slug>.
- *
- * ⚠️ Iberdrola: nada de código, capturas ni información confidencial.
- */
+// Datos neutros de los proyectos (orden, slug, año, enlaces).
 
 export type ProjectSlug = 'healthy-wallet' | 'iberdrola' | 'la-tahona-de-alejos' | 'portfolio';
 

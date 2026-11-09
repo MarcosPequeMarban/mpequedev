@@ -1,7 +1,10 @@
 @let t = i18n.dict().ui;
 <header class="site-header" role="banner">
   <div class="site-header__inner container">
-    <a class="site-header__brand" [routerLink]="i18n.link('/')" (click)="closeMenu()">{{ name }}</a>
+    <a class="site-header__brand" [routerLink]="i18n.link('/')" (click)="closeMenu()">
+      <app-brand-mark />
+      <span class="site-header__name">{{ name }}</span>
+    </a>
 
     <nav
       class="site-header__nav"

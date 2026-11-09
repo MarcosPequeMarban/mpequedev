@@ -1,9 +1,4 @@
-/**
- * languages.ts — Idiomas del sitio.
- *
- * Inglés es el principal (sin prefijo, también x-default en hreflang).
- * ⚠️ FR y DE están marcados para revisión humana.
- */
+// Idiomas del sitio.
 
 export type Lang = 'en' | 'es' | 'de' | 'fr';
 

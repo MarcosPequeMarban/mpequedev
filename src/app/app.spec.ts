@@ -1,6 +1,4 @@
-/**
- * app.spec.ts — Pruebas básicas del shell y de las rutas.
- */
+// Pruebas básicas del shell y de las rutas.
 
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
@@ -54,7 +52,7 @@ describe('App', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(document.documentElement.lang).toBe('es');
     expect(el.querySelectorAll('h1').length).toBe(1);
-    expect(el.querySelector('h1')?.textContent).toContain('Veo el sistema completo');
+    expect(el.querySelector('h1')?.textContent).toContain('Construyo software');
   });
 
   it('el Home tiene un único h1', async () => {

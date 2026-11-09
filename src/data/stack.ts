@@ -1,13 +1,12 @@
-/**
- * stack.ts — Lista neutra de tecnologías para el JSON-LD (Person.knowsAbout).
- * Los bloques visibles de la sección Stack están en src/i18n → stack.groups.
- * Python, C y Kotlin: nivel básico–medio (confirmado por Marcos).
- */
+// Lista neutra de tecnologías para el JSON-LD (Person.knowsAbout).
 
 export const KNOWS_ABOUT: readonly string[] = [
   'Java',
   'Spring Boot',
+  'Microservices',
+  'REST APIs',
   'Angular',
+  'Node.js',
   'Liferay',
   'Android',
   'HTML5',

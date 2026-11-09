@@ -6,10 +6,11 @@
 @font-face{font-family:'Inter';src:url('../public/fonts/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900}
 @font-face{font-family:'Space Grotesk';src:url('../public/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:300 700}
 @font-face{font-family:'JetBrains Mono';src:url('../public/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800}
-:root{--bg:#FAFAF7;--surface:#FFFFFF;--ink:#141414;--muted:#55565B;--line:#E4E4DF;--accent:#1D4ED8;--soft:#E3EAFF}
+:root{--bg:#FAFAF7;--surface:#FFFFFF;--ink:#141414;--muted:#55565B;--line:#E4E4DF;--accent:#047857;--soft:#DCF5E8}
 *{box-sizing:border-box}
-body{margin:0;width:1200px;height:630px;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;display:flex;padding:72px;gap:56px;align-items:center}
+body{margin:0;width:1200px;height:630px;position:relative;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;display:flex;padding:72px;gap:56px;align-items:center}
 .text{flex:1}
+.logo{display:block;width:64px;height:64px;margin-bottom:28px}
 .eyebrow{margin:0 0 24px;font-size:22px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 h1{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:76px;line-height:1.02;letter-spacing:-.03em}
 .lead{margin:28px 0 0;font-size:26px;color:var(--muted)}
@@ -24,7 +25,8 @@ h1{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:76p
 </style></head>
 <body>
   <div class="text">
-    <p class="eyebrow">Software Developer · Salamanca, Spain</p>
+  <svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#141414"/><path fill="#FAFAF7" d="M8 20h3v3h-3zM20 20h3v3h-3zM8 23h3v3h-3zM11 23h3v3h-3zM17 23h3v3h-3zM20 23h3v3h-3zM8 26h3v3h-3zM14 26h3v3h-3zM20 26h3v3h-3zM8 29h3v3h-3zM14 29h3v3h-3zM20 29h3v3h-3zM8 32h3v3h-3zM20 32h3v3h-3zM8 35h3v3h-3zM20 35h3v3h-3zM8 38h3v3h-3zM20 38h3v3h-3zM41 20h3v3h-3zM53 20h3v3h-3zM41 23h3v3h-3zM44 23h3v3h-3zM50 23h3v3h-3zM53 23h3v3h-3zM41 26h3v3h-3zM47 26h3v3h-3zM53 26h3v3h-3zM41 29h3v3h-3zM47 29h3v3h-3zM53 29h3v3h-3zM41 32h3v3h-3zM53 32h3v3h-3zM41 35h3v3h-3zM53 35h3v3h-3zM41 38h3v3h-3zM53 38h3v3h-3z"/><path fill="#4ADE80" d="M12 7h2v2h-2zM10 9h2v2h-2zM8 11h2v2h-2zM10 13h2v2h-2zM12 15h2v2h-2zM26 20h3v3h-3zM29 20h3v3h-3zM32 20h3v3h-3zM26 23h3v3h-3zM35 23h3v3h-3zM26 26h3v3h-3zM35 26h3v3h-3zM26 29h3v3h-3zM29 29h3v3h-3zM32 29h3v3h-3zM26 32h3v3h-3zM26 35h3v3h-3zM26 38h3v3h-3zM46 47h2v2h-2zM46 49h2v2h-2zM44 51h2v2h-2zM42 53h2v2h-2zM42 55h2v2h-2zM50 47h2v2h-2zM52 49h2v2h-2zM54 51h2v2h-2zM52 53h2v2h-2zM50 55h2v2h-2z"/></svg>
+    <p class="eyebrow">Full-Stack Developer · Salamanca, Spain</p>
     <h1>Marcos Peque Marbán</h1>
     <p class="lead">Java · Spring Boot · Angular · Liferay · Android</p>
     <p class="url">mpequedev.work</p>

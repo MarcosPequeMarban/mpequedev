@@ -1,11 +1,4 @@
-// =============================================================================
-// _breakpoints.scss — Breakpoints del proyecto (mobile-first)
-// -----------------------------------------------------------------------------
-// Base: 360 px (sin media query). A partir de ahí, solo `min-width`.
-// Las media queries no admiten custom properties, por eso los valores viven
-// aquí como mapa SCSS y en ningún otro sitio.
-// Uso:  @use 'breakpoints' as bp;   @include bp.from(md) { … }
-// =============================================================================
+// Breakpoints del proyecto (mobile-first)
 
 @use 'sass:map';
 

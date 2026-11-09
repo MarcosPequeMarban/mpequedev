@@ -1,8 +1,5 @@
-// =============================================================================
-// case-block.scss — Bloque BEM .case-block (contenido de los casos de estudio)
-// Base 360: todo a una columna. La galería y las cifras usan flex-wrap y se
-// reparten solas al crecer el ancho; no necesitan media queries.
-// =============================================================================
+// Bloque BEM .case-block (contenido de los casos de estudio)
+// Base 360: una columna. Galería y cifras usan flex-wrap y se reparten solas.
 
 :host {
   display: block;

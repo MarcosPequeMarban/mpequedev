@@ -1,7 +1,4 @@
-/**
- * RichText — Pinta texto enriquecido de src/data sin innerHTML.
- * Segmentos: texto plano, { code } → <code>, { strong } → <strong>.
- */
+// Pinta texto enriquecido de src/data sin innerHTML.
 
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 

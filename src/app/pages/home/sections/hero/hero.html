@@ -2,10 +2,25 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__inner container">
     <div class="hero__content">
-      <p class="hero__eyebrow tag_m">{{ hero.eyebrow }}</p>
+      <div class="hero__intro">
+        <picture class="hero__avatar">
+          <source [attr.srcset]="photo.avif" type="image/avif" />
+          <source [attr.srcset]="photo.webp" type="image/webp" />
+          <img
+            class="hero__avatar-img"
+            [src]="photo.png"
+            [alt]="hero.photoAlt"
+            [width]="photo.width"
+            [height]="photo.height"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+        <p class="hero__eyebrow tag_m">{{ hero.eyebrow }}</p>
+      </div>
       <h1 class="hero__title title_xl" id="hero-title">{{ hero.title }}</h1>
       <p class="hero__lead body_regular_l">{{ hero.lead }}</p>
-      <p class="hero__pending pending-note">{{ hero.pending }}</p>
+      <p class="hero__lead-more body_regular_m">{{ hero.leadMore }}</p>
 
       <div class="hero__actions">
         <a class="btn-primary button_main" [routerLink]="i18n.link('/')" fragment="projects">

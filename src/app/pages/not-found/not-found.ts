@@ -1,7 +1,4 @@
-/**
- * NotFound — Página 404 propia (noindex), en el idioma activo.
- * La ruta /404 se prerenderiza y el build la copia a /404.html para Vercel.
- */
+// Página 404 propia (noindex), en el idioma activo.
 
 import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';

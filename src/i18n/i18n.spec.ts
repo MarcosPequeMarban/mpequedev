@@ -1,8 +1,4 @@
-/**
- * i18n.spec.ts — Los cuatro diccionarios deben tener la misma estructura que
- * el inglés (mismas claves, mismos ids de sección, mismo nº de elementos).
- * Así una traducción incompleta rompe el test en vez de la web.
- */
+// Los diccionarios deben tener la misma estructura que el inglés.
 
 import { describe, expect, it } from 'vitest';
 
@@ -21,7 +17,6 @@ function shape(value: unknown, path = ''): string[] {
   }
   if (value && typeof value === 'object') {
     return Object.entries(value as Record<string, unknown>)
-      .filter(([key]) => key !== '_note')
       .flatMap(([key, v]) => {
         const here = `${path}.${key}`;
         // Los ids y tipos de bloque deben coincidir literalmente

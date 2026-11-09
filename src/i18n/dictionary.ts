@@ -1,10 +1,4 @@
-/**
- * dictionary.ts — Contrato de los diccionarios src/i18n/{en,es,de,fr}.json.
- *
- * Todo texto visible del sitio vive en esos JSON. Los datos neutros
- * (URLs, fechas ISO, slugs) viven en src/data. El test i18n.spec.ts
- * comprueba que los cuatro idiomas tienen exactamente las mismas claves.
- */
+// Contrato de los diccionarios src/i18n/{en,es,de,fr}.json.
 
 import type { EducationId, WorkId } from '../data/experience';
 import type { ProjectSlug } from '../data/projects';
@@ -14,9 +8,6 @@ import type { ProjectText } from '../data/types';
 export type LayerId = 'fe' | 'be' | 'db';
 
 export interface Dictionary {
-  /** Nota interna (p. ej. "pendiente de revisión humana"). No se pinta. */
-  readonly _note?: string;
-
   readonly meta: {
     readonly homeTitle: string;
     readonly homeDescription: string;
@@ -140,6 +131,7 @@ export interface Dictionary {
     readonly offKeyboardNote: string;
     readonly learningTag: string;
     readonly learningValue: string;
+    readonly learningNote: string;
     readonly teamworkTag: string;
     readonly teamworkValue: string;
     readonly photoPortraitLabel: string;

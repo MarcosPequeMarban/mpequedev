@@ -1,10 +1,4 @@
-/**
- * LangSwitcher — Selector de idioma accesible.
- *
- * Son enlaces reales (no botones): cada idioma tiene su URL, con hreflang y
- * lang, y el actual lleva aria-current. Cambia sin recargar (router) y
- * recuerda la elección.
- */
+// Selector de idioma accesible.
 
 import { ChangeDetectionStrategy, Component, computed, inject, output } from '@angular/core';
 import { RouterLink } from '@angular/router';

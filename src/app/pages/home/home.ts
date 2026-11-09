@@ -1,10 +1,4 @@
-/**
- * Home — One-page con anclas:
- * Hero → Proyectos → Experiencia → Stack → Sobre mí → Contacto.
- *
- * SEO: title, description, canonical, hreflang y JSON-LD
- * Person/WebSite/ProfilePage en el idioma activo.
- */
+// Home: una sola página con anclas a cada sección.
 
 import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 

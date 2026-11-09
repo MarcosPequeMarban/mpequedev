@@ -96,8 +96,8 @@
       "be": {
         "button": "Backend",
         "tag": "02 · API Y LÓGICA",
-        "tech": "Java · Spring Boot · REST",
-        "caption": "API y lógica: reglas de negocio y servicios REST en Java con Spring Boot."
+        "tech": "Java · Spring Boot · Microservicios",
+        "caption": "API y lógica: reglas de negocio, APIs REST y microservicios en Java con Spring Boot."
       },
       "db": {
         "button": "Datos",
@@ -119,8 +119,7 @@
       "nttdata": {
         "period": "Feb 2026 – Actualidad",
         "role": "Rising Software Engineer",
-        "details": "Salamanca · Híbrido.",
-        "pending": "[PENDIENTE: en qué trabajas ahora]"
+        "details": "Salamanca · Híbrido. Proyecto para Iberdrola: frontend con Liferay, HTML y CSS y con Angular (ng, Node), backend con microservicios y APIs. Trato directo con el cliente y pases a producción con fechas cerradas."
       },
       "nttdata-internship": {
         "period": "Oct 2025 – Dic 2025",
@@ -153,12 +152,12 @@
       {
         "tag": "BACKEND",
         "title": "Java · Spring Boot",
-        "detail": "Lógica de negocio y APIs REST."
+        "detail": "Lógica de negocio, APIs REST y microservicios."
       },
       {
         "tag": "FRONTEND",
         "title": "Angular · Liferay",
-        "detail": "HTML5 · CSS3 · JavaScript. Portales corporativos."
+        "detail": "HTML5 · CSS3 · JavaScript · Node. Portales corporativos."
       },
       {
         "tag": "MÓVIL",
@@ -199,6 +198,7 @@
     "offKeyboardNote": "Disciplina y constancia que aplico también al trabajo.",
     "learningTag": "SIEMPRE APRENDIENDO",
     "learningValue": "Software · Idiomas · Finanzas",
+    "learningNote": "Busco un entorno donde crecer, aportar valor y aprender desde proyectos reales.",
     "teamworkTag": "TRABAJO EN EQUIPO",
     "teamworkValue": "La empatía y la comunicación son clave. Me gusta crear buen ambiente y generar confianza.",
     "photoPortraitLabel": "FOTO NUEVA · retrato · formal · 4:5",
@@ -424,8 +424,8 @@
       "shortTitle": "Iberdrola España",
       "eyebrow": "Proyecto corporativo · NTT DATA",
       "homeLabel": "Proyecto corporativo · NTT DATA",
-      "homeSummary": "Desarrollo frontend con Liferay, HTML, CSS y Angular en entornos preproductivos, dentro de un equipo con dinámicas diarias. Código privado — sin capturas.",
-      "lead": "Desarrollo frontend en la web comercial de Iberdrola en España, dentro de un equipo de NTT DATA que trabaja para el cliente final.",
+      "homeSummary": "Frontend con Liferay, HTML, CSS y Angular, y backend con microservicios y APIs, en contacto con el cliente y con pases a producción en fechas cerradas. Código privado — sin capturas.",
+      "lead": "Desarrollo frontend y backend en la web comercial de Iberdrola en España, dentro de un equipo de NTT DATA que trabaja directamente con el cliente final.",
       "meta": [
         {
           "label": "Cliente",
@@ -437,12 +437,11 @@
         },
         {
           "label": "Puesto",
-          "value": "Desarrollador de Software"
+          "value": "Rising Software Engineer"
         },
         {
           "label": "Periodo",
-          "value": "2025",
-          "pending": "[CONFIRMAR]"
+          "value": "2025 – Actualidad"
         },
         {
           "label": "Modalidad",
@@ -460,6 +459,9 @@
         "HTML",
         "CSS",
         "Angular",
+        "Node",
+        "Microservicios",
+        "APIs REST",
         "Jira",
         "Figma"
       ],
@@ -478,7 +480,7 @@
         },
         {
           "id": "role",
-          "title": "Qué hice",
+          "title": "Qué hago",
           "blocks": [
             {
               "type": "ul",
@@ -487,13 +489,16 @@
                   "Desarrollo frontend con Liferay, HTML y CSS"
                 ],
                 [
-                  "Formación y colaboración en tareas con Angular"
+                  "Desarrollo en Angular con Angular CLI y Node"
                 ],
                 [
-                  "Trabajo en entornos preproductivos"
+                  "Backend con microservicios y APIs"
                 ],
                 [
-                  "Resolución de incidencias en un proyecto en producción"
+                  "Trato directo con el cliente"
+                ],
+                [
+                  "Pases a producción con fechas cerradas"
                 ]
               ]
             }
@@ -501,12 +506,12 @@
         },
         {
           "id": "workflow",
-          "title": "Cómo trabajábamos",
+          "title": "Cómo trabajamos",
           "blocks": [
             {
               "type": "p",
               "text": [
-                "Cada cambio seguía el mismo camino, coordinado en las dailies:"
+                "Cada cambio sigue el mismo camino, coordinado en las dailies:"
               ]
             },
             {
@@ -514,8 +519,9 @@
               "steps": [
                 "Tarea · Jira",
                 "Diseño · Figma",
-                "Desarrollo · Liferay, HTML/CSS",
-                "Revisión · preproducción"
+                "Desarrollo · Liferay, Angular, microservicios",
+                "Revisión · preproducción",
+                "Pase · producción"
               ]
             },
             {
@@ -526,7 +532,7 @@
         },
         {
           "id": "learned",
-          "title": "Qué aprendí",
+          "title": "Qué estoy aprendiendo",
           "blocks": [
             {
               "type": "p",

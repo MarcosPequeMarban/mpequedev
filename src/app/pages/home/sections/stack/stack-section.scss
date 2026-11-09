@@ -1,8 +1,5 @@
-// =============================================================================
-// stack-section.scss — Bloque BEM .stack
-// Base 360: una columna. auto-fit reparte columnas según el ancho disponible
-// (1 → 2 → 3) sin media queries extra.
-// =============================================================================
+// Bloque BEM .stack
+// Base 360: una columna; auto-fit añade columnas según el ancho.
 
 :host {
   display: block;
@@ -31,6 +28,11 @@
     border: var(--border-1) solid var(--color-line);
     border-radius: var(--radius-18);
     background-color: var(--color-surface);
+
+    // Ocupa toda la fila: cierra el grid sin dejar una tarjeta huérfana
+    &--wide {
+      grid-column: 1 / -1;
+    }
   }
 
   &__tag {

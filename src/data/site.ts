@@ -1,11 +1,4 @@
-/**
- * site.ts — Datos globales neutros (no dependen del idioma).
- *
- * ⚠️ Pendientes de Marcos (CLAUDE.md §7):
- *  - Dominio definitivo (con o sin www).
- *  - Usuario de GitHub para sameAs (MarcosPequeMarban o MarcosPequeM).
- *  - Correo público.
- */
+// Datos globales neutros (no dependen del idioma).
 
 export const SITE = {
   /** URL canónica sin barra final. Pendiente: www o sin www. */
@@ -33,11 +26,19 @@ export const PERSON = {
     width: 119,
     height: 157,
   },
+  /** Avatar cuadrado del hero (recorte centrado en la cara, sin el marco del carnet). */
+  avatar: {
+    png: '/branding/avatar.png',
+    webp: '/branding/avatar.webp',
+    avif: '/branding/avatar.avif',
+    width: 128,
+    height: 128,
+  },
   /**
    * Correo partido en dos para que no aparezca entero en el HTML
    * (protección básica contra spam). Se compone solo al hacer clic.
    */
-  email: { user: 'marcospequemarban', domain: 'hotmail.com' },
+  email: { user: 'mpequedev', domain: 'hotmail.com' },
 } as const;
 
 export interface SocialLink {

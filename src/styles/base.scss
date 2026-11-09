@@ -1,27 +1,12 @@
-// =============================================================================
-// base.scss — Reset, elementos HTML, accesibilidad, movimiento e impresión
-// -----------------------------------------------------------------------------
+// Reset, elementos HTML, accesibilidad, movimiento e impresión
 // 1. Reset mínimo
-// 2. Documento y elementos
-// 3. Accesibilidad: skip link, :focus-visible, .sr-only
-// 4. Placeholder de imagen (huecos para fotos pendientes)
-// 5. prefers-reduced-motion
-// 6. @media print
-// =============================================================================
-
-// -----------------------------------------------------------------------------
-// 1. Reset mínimo
-// -----------------------------------------------------------------------------
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
-
-// -----------------------------------------------------------------------------
 // 2. Documento y elementos
-// -----------------------------------------------------------------------------
 
 html {
   -webkit-text-size-adjust: 100%;
@@ -90,10 +75,7 @@ dl,
 dd {
   margin: 0;
 }
-
-// -----------------------------------------------------------------------------
 // 3. Accesibilidad
-// -----------------------------------------------------------------------------
 
 // Foco visible de marca, solo con teclado
 :focus-visible {
@@ -142,10 +124,7 @@ dd {
     color: var(--color-bg);
   }
 }
-
-// -----------------------------------------------------------------------------
 // 4. Placeholder de imagen (huecos discontinuos para fotos y capturas)
-// -----------------------------------------------------------------------------
 
 .media-placeholder {
   display: flex;
@@ -169,10 +148,7 @@ dd {
     stroke-linejoin: round;
   }
 }
-
-// -----------------------------------------------------------------------------
 // 5. Movimiento reducido (cada animación del proyecto respeta esta preferencia)
-// -----------------------------------------------------------------------------
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -194,10 +170,7 @@ dd {
     animation: none !important;
   }
 }
-
-// -----------------------------------------------------------------------------
 // 6. Impresión: contenido legible en blanco y negro, sin navegación
-// -----------------------------------------------------------------------------
 
 @media print {
   :root {

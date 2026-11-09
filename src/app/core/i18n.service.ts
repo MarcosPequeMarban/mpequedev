@@ -1,14 +1,4 @@
-/**
- * I18nService — Servicio de idiomas propio (sin dependencias).
- *
- * - Diccionarios JSON en src/i18n. El inglés va incluido en el bundle;
- *   ES/DE/FR se cargan bajo demanda (import dinámico) y se cachean.
- * - El idioma lo fija la ruta (/, /es, /de, /fr) mediante `langGuard`,
- *   así el prerender genera HTML real en cada idioma.
- * - Cambio sin recargar (navegación del router) y elección recordada en
- *   localStorage, siempre dentro de try/catch.
- * - Actualiza <html lang>.
- */
+// Servicio de idiomas propio (sin dependencias).
 
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';

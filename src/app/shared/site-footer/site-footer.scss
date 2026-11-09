@@ -1,7 +1,5 @@
-// =============================================================================
-// site-footer.scss — Bloque BEM .site-footer
+// Bloque BEM .site-footer
 // Base 360: textos apilados.
-// =============================================================================
 
 @use 'breakpoints' as bp;
 
@@ -15,6 +13,7 @@
   &__inner {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
     gap: var(--space-8) var(--space-24);
     padding-block: var(--space-32);
@@ -22,6 +21,12 @@
 
   &__text {
     color: var(--color-muted);
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-10);
   }
 
   // La pista del atajo solo tiene sentido con teclado físico (≥ 992)

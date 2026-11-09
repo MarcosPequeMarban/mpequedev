@@ -1,8 +1,4 @@
-/**
- * CommandPaletteService — Estado compartido del menú de comandos (Ctrl/⌘ K).
- *
- * Lo abren el botón del header (solo ≥ 992 px), el atajo de teclado y el footer.
- */
+// Estado compartido del menú de comandos (Ctrl/⌘ K).
 
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';

@@ -1,11 +1,4 @@
-/**
- * SeoService — Metadatos por página y por idioma.
- *
- * title `Página · Marcos Peque Marbán`, description, canonical, robots,
- * hreflang (en/es/de/fr + x-default → inglés), Open Graph (con og:locale y
- * alternativos), Twitter y un único <script type="application/ld+json">.
- * Funciona igual en el navegador y en el prerender (solo usa DOCUMENT).
- */
+// Metadatos por página y por idioma.
 
 import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';

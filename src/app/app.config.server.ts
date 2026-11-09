@@ -1,6 +1,4 @@
-/**
- * app.config.server.ts — Proveedores extra para el prerender.
- */
+// Proveedores extra para el prerender.
 
 import { type ApplicationConfig, mergeApplicationConfig } from '@angular/core';
 import { provideServerRendering, withRoutes } from '@angular/ssr';

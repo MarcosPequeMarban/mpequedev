@@ -1,8 +1,5 @@
-// =============================================================================
-// system-diagram.scss — Bloque BEM .system-diagram
-// Base 360: tarjeta a todo el ancho; el layout no cambia por breakpoint
-// (el ancho lo controla .hero__diagram).
-// =============================================================================
+// Bloque BEM .system-diagram
+// Base 360: tarjeta a todo el ancho. Igual en todos los breakpoints.
 
 :host {
   display: block;

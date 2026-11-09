@@ -1,17 +1,4 @@
-/**
- * app.routes.ts — Rutas del portfolio.
- *
- *  /  ·  /es  ·  /de  ·  /fr           Home (one-page con anclas)
- *  [/<lang>]/projects/:slug            Caso de estudio
- *  /404                                404 propia (se copia a 404.html en el build)
- *  /about, /stack, /experience, /projects, /contact
- *                                      Rutas de la web anterior → ancla del Home
- *                                      (además, 301 en vercel.json)
- *  **                                  404 en el idioma del grupo
- *
- * Cada grupo de idioma lleva `langGuard`, que carga el diccionario antes de
- * pintar: así el prerender genera HTML real por idioma.
- */
+// Rutas del portfolio.
 
 import { inject } from '@angular/core';
 import { Router, type Routes } from '@angular/router';
