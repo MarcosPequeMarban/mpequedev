@@ -14,6 +14,7 @@ export const KNOWS_ABOUT: readonly string[] = [
   'JavaScript',
   'SQL',
   'PL/SQL',
+  'MySQL',
   'MongoDB',
   'Git',
   'Docker',

@@ -3,55 +3,69 @@
   <div class="page-section__inner container">
     <h2 class="page-section__title title_l reveal" id="about-title">{{ t.title }} <span class="page-section__title-sub">{{ t.subtitle }}</span></h2>
 
-    <div class="about__bento">
-      <div class="reveal lift about__card about__card--statement about__cell--wide">
+    <div class="about__layout">
+      <div class="about__text reveal">
         <p class="about__statement body_regular_l">{{ t.statement }}</p>
-        <p class="about__note body_regular_s">{{ t.statementNote }}</p>
+        <p class="about__paragraph body_regular_m">{{ t.statementNote }}</p>
+        <p class="about__paragraph body_regular_m">{{ i18n.dict().hero.leadMore }}</p>
+
+        @if (photo) {
+          <img
+            class="about__photo"
+            [src]="photo.src"
+            [alt]="i18n.dict().hero.photoAlt"
+            [width]="photo.width"
+            [height]="photo.height"
+            loading="lazy"
+            decoding="async"
+          />
+        }
       </div>
 
-      <div class="reveal lift about__card about__card--accent">
-        <p class="about__tag tag_s">{{ t.basedInTag }}</p>
-        <p class="about__place title_s">{{ t.basedInValue }}</p>
-        <p class="about__note body_regular_s">
-          {{ t.localTime }}
-          @if (localTime(); as time) {
-            · <time class="about__time">{{ time }}</time>
-          }
-        </p>
-      </div>
+      <dl class="about__facts reveal">
+        <div class="about__fact">
+          <dt class="about__tag tag_s">{{ t.basedInTag }}</dt>
+          <dd class="about__value">
+            <span class="about__main body_regular_l">{{ t.basedInValue }}</span>
+            <span class="about__note body_regular_s">
+              {{ t.localTime }}
+              @if (localTime(); as time) {
+                · <time class="about__time">{{ time }}</time>
+              }
+            </span>
+          </dd>
+        </div>
 
-      <div class="reveal lift about__card">
-        <p class="about__tag tag_s">{{ t.offKeyboardTag }}</p>
-        <p class="about__value title_xs">{{ t.offKeyboardValue }}</p>
-        <p class="about__note body_regular_s">{{ t.offKeyboardNote }}</p>
-      </div>
+        <div class="about__fact">
+          <dt class="about__tag tag_s">{{ t.languagesTag }}</dt>
+          <dd class="about__value">
+            <span class="about__main body_regular_l">{{ t.languagesValue }}</span>
+          </dd>
+        </div>
 
-      <div class="reveal about__media about__cell--tall media-placeholder" role="img" [attr.aria-label]="t.photoPortraitAlt">
-        <svg class="media-placeholder__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-          <circle cx="12" cy="13" r="4"></circle>
-        </svg>
-        <span class="tag_s">{{ t.photoPortraitLabel }}</span>
-      </div>
+        <div class="about__fact">
+          <dt class="about__tag tag_s">{{ t.offKeyboardTag }}</dt>
+          <dd class="about__value">
+            <span class="about__main body_regular_l">{{ t.offKeyboardValue }}</span>
+            <span class="about__note body_regular_s">{{ t.offKeyboardNote }}</span>
+          </dd>
+        </div>
 
-      <div class="reveal lift about__card">
-        <p class="about__tag tag_s">{{ t.learningTag }}</p>
-        <p class="about__value title_xs">{{ t.learningValue }}</p>
-        <p class="about__note body_regular_s">{{ t.learningNote }}</p>
-      </div>
+        <div class="about__fact">
+          <dt class="about__tag tag_s">{{ t.learningTag }}</dt>
+          <dd class="about__value">
+            <span class="about__main body_regular_l">{{ t.learningValue }}</span>
+            <span class="about__note body_regular_s">{{ t.learningNote }}</span>
+          </dd>
+        </div>
 
-      <div class="reveal lift about__card">
-        <p class="about__tag tag_s">{{ t.teamworkTag }}</p>
-        <p class="about__text body_regular_m">{{ t.teamworkValue }}</p>
-      </div>
-
-      <div class="reveal about__media about__media--desk media-placeholder" role="img" [attr.aria-label]="t.photoDeskAlt">
-        <svg class="media-placeholder__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-          <circle cx="12" cy="13" r="4"></circle>
-        </svg>
-        <span class="tag_s">{{ t.photoDeskLabel }}</span>
-      </div>
+        <div class="about__fact">
+          <dt class="about__tag tag_s">{{ t.teamworkTag }}</dt>
+          <dd class="about__value">
+            <span class="about__note body_regular_m">{{ t.teamworkValue }}</span>
+          </dd>
+        </div>
+      </dl>
     </div>
   </div>
 </section>

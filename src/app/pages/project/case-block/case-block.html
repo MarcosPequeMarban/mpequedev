@@ -27,12 +27,12 @@
   }
 
   @case ('flow') {
+    <!-- La flecha va pegada a cada paso (::after), así nunca queda sola al partir línea -->
     <ol class="case-block__flow">
-      @for (step of b.steps; track step; let last = $last) {
-        <li class="case-block__flow-step tag_s">{{ step }}</li>
-        @if (!last) {
-          <li class="case-block__flow-arrow" aria-hidden="true">→</li>
-        }
+      @for (step of b.steps; track step) {
+        <li class="case-block__flow-item">
+          <span class="case-block__flow-step tag_s">{{ step }}</span>
+        </li>
       }
     </ol>
   }

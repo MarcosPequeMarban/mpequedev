@@ -58,6 +58,7 @@
       "onThisPage": "Sur cette page",
       "nextProject": "Projet suivant",
       "nextProjectLabel": "Projet suivant",
+      "footprint": "Couches touchées par ce projet",
       "titleLabel": "Étude de cas"
     },
     "projects": {
@@ -81,29 +82,26 @@
     "eyebrow": "Développeur full-stack · Salamanque, Espagne",
     "title": "Je construis des logiciels, de l'interface aux données.",
     "lead": "Je suis Marcos Peque Marbán, développeur logiciel chez NTT DATA à Salamanque, en Espagne. Je travaille avec une vision complète du système : je comprends comment un back-end en Java et Spring Boot s'articule avec des interfaces en Angular, Liferay et Android pour construire des solutions solides et maintenables.",
-    "leadMore": "Ce qui me motive : progresser en tant que développeur, approfondir mes compétences techniques et m'adapter à des contextes et des projets différents, toujours avec de bonnes pratiques et l'envie d'apprendre. Loin du clavier, le football, la musculation et la boxe m'ont appris la discipline et la régularité.",
+    "leadMore": "Ce qui me motive : progresser en tant que développeur, approfondir mes compétences techniques et m'adapter à des contextes et des projets différents, toujours avec de bonnes pratiques et l'envie d'apprendre. Loin du clavier, le football et la musculation m'ont appris la discipline et la régularité.",
     "photoAlt": "Portrait de Marcos Peque Marbán",
     "primaryCta": "Voir les projets",
-    "secondaryCta": "Me contacter"
+    "secondaryCta": "Me contacter",
+    "cvCta": "Télécharger le CV"
   },
   "diagram": {
     "label": "Comment je travaille entre les couches : interface, API et données",
-    "groupLabel": "Mettre une couche en avant",
     "layers": {
       "fe": {
-        "button": "Frontend",
         "tag": "01 · INTERFACE",
         "tech": "Angular · Liferay · HTML/CSS · Android",
-        "caption": "Interface : ce que les gens voient et utilisent — applications Angular, portails Liferay et écrans Android."
+        "caption": "Interface : ce que les gens voient et utilisent, comme des applications Angular, des portails Liferay et des écrans Android."
       },
       "be": {
-        "button": "Backend",
         "tag": "02 · API ET LOGIQUE",
         "tech": "Java · Spring Boot · Microservices",
         "caption": "API et logique : règles métier, API REST et microservices en Java avec Spring Boot."
       },
       "db": {
-        "button": "Données",
         "tag": "03 · DONNÉES",
         "tech": "SQL · PL/SQL · MongoDB · Room",
         "caption": "Données : modélisation et requêtes avec SQL, PL/SQL, MongoDB et Room sur Android."
@@ -114,6 +112,10 @@
     "title": "Expérience et formation.",
     "work": "Expérience",
     "education": "Formation",
+    "certifications": "Certifications",
+    "certsTitle": "Certifications en préparation",
+    "certsStatus": "En préparation",
+    "certsNote": "Je m'y forme grâce à NTT DATA. J'utilise des outils d'IA générative au quotidien dans mon travail de développeur.",
     "finalProject": "Projet de fin d'études",
     "grade": "note",
     "caseStudy": "Étude de cas",
@@ -154,11 +156,6 @@
     "title": "Stack.",
     "groups": [
       {
-        "tag": "BACKEND",
-        "title": "Java · Spring Boot",
-        "detail": "Logique métier, API REST et microservices."
-      },
-      {
         "tag": "FRONTEND",
         "title": "Angular · Liferay",
         "detail": "HTML5 · CSS3 · JavaScript · Node. Portails d'entreprise."
@@ -169,9 +166,14 @@
         "detail": "Java · Room · MVVM · XML."
       },
       {
+        "tag": "BACKEND",
+        "title": "Java · Spring Boot",
+        "detail": "Logique métier, API REST et microservices."
+      },
+      {
         "tag": "DONNÉES",
         "title": "SQL · PL/SQL",
-        "detail": "MongoDB · XML."
+        "detail": "MySQL · MongoDB · XML."
       },
       {
         "tag": "OUTILS",
@@ -198,18 +200,16 @@
     "basedInTag": "BASÉ À",
     "basedInValue": "Salamanque, Espagne",
     "localTime": "Heure locale",
+    "languagesTag": "LANGUES",
+    "languagesValue": "Espagnol (langue maternelle) · Anglais (B2) · Français (notions)",
     "offKeyboardTag": "LOIN DU CLAVIER",
-    "offKeyboardValue": "Football · Musculation · Boxe",
+    "offKeyboardValue": "Football · Musculation · Investissements",
     "offKeyboardNote": "La discipline et la régularité que j'apporte aussi au travail.",
     "learningTag": "TOUJOURS EN APPRENTISSAGE",
     "learningValue": "Logiciel · Langues · Finance",
     "learningNote": "Je cherche un environnement où progresser, apporter de la valeur et apprendre sur des projets réels.",
     "teamworkTag": "TRAVAIL D'ÉQUIPE",
     "teamworkValue": "L'empathie et la communication sont essentielles. J'aime créer une bonne ambiance et instaurer la confiance.",
-    "photoPortraitLabel": "NOUVELLE PHOTO · portrait · tenue soignée · 4:5",
-    "photoPortraitAlt": "Emplacement photo : portrait professionnel en tenue de ville",
-    "photoDeskLabel": "NOUVELLE PHOTO · au bureau · 16:9",
-    "photoDeskAlt": "Emplacement photo : au travail au bureau, format paysage",
     "subtitle": "Ma façon de travailler et ce qui me motive."
   },
   "contact": {
@@ -218,9 +218,7 @@
     "emailCta": "M'écrire",
     "copyCta": "Copier l'adresse e-mail",
     "copiedCta": "Adresse e-mail copiée",
-    "copyError": "Copie impossible. Utilisez plutôt le bouton e-mail.",
-    "photoLabel": "NOUVELLE PHOTO · souriant · 4:5",
-    "photoAlt": "Emplacement photo : portrait chaleureux"
+    "copyError": "Copie impossible. Utilisez plutôt le bouton e-mail."
   },
   "projects": {
     "healthy-wallet": {
@@ -417,7 +415,7 @@
                 },
                 {
                   "value": "[#]",
-                  "label": "[EN ATTENTE : un chiffre réel — écrans, tests, entités…]",
+                  "label": "[EN ATTENTE : un chiffre réel (écrans, tests, entités…)]",
                   "pending": true
                 }
               ]
@@ -468,8 +466,10 @@
         "CSS",
         "Angular",
         "Node",
+        "Spring Boot",
         "Microservices",
         "API REST",
+        "MySQL",
         "Jira",
         "Figma"
       ],
@@ -527,14 +527,13 @@
               "steps": [
                 "Tâche · Jira",
                 "Design · Figma",
-                "Développement · Liferay, Angular, microservices",
-                "Revue · préproduction",
+                "Développement · Liferay / Angular",
+                "Tests",
+                "Alignement des environnements",
+                "Préproduction",
+                "Validation par le client",
                 "Mise en production"
               ]
-            },
-            {
-              "type": "pending",
-              "text": "[À CONFIRMER : ce flux correspond au fonctionnement de l'équipe]"
             }
           ]
         },
@@ -545,12 +544,31 @@
             {
               "type": "p",
               "text": [
-                "Les bonnes pratiques et le travail d'équipe dans un environnement professionnel."
+                "Mon premier projet à cette échelle, pour un client grand et exigeant. Ce que j'apprends surtout :"
               ]
             },
             {
-              "type": "pending",
-              "text": "[EN ATTENTE : 2–3 enseignements concrets, avec vos mots]"
+              "type": "ul",
+              "items": [
+                [
+                  {
+                    "strong": "SEO et GEO."
+                  },
+                  " La visibilité d'un grand site corporate dans les moteurs de recherche et les assistants IA."
+                ],
+                [
+                  {
+                    "strong": "Travailler pour un grand client."
+                  },
+                  " Son niveau d'exigence, les environnements, les validations et les mises en production à date fixe."
+                ],
+                [
+                  {
+                    "strong": "Formation continue."
+                  },
+                  " Grâce à l'entreprise, je prépare trois certifications : AWS Certified Cloud Practitioner, GitHub Copilot (GH‑300) et Microsoft Azure AI Fundamentals (AI‑901)."
+                ]
+              ]
             }
           ]
         }
@@ -595,10 +613,12 @@
         "Vanilla JS",
         "WordPress (thème propre)",
         "PHP 8.2",
+        "MySQL",
         "Schema.org / JSON-LD",
         "SEO technique · GEO",
         "WCAG AA",
-        "WooCommerce"
+        "WooCommerce",
+        "Local · AdminNeo"
       ],
       "sections": [
         {
@@ -701,13 +721,6 @@
             {
               "type": "gallery",
               "items": [
-                {
-                  "kind": "code",
-                  "label": "CODE · ~15–20 lignes · avec coloration syntaxique",
-                  "alt": "Emplacement code : extrait des design tokens de :root ou du JSON-LD des deux boutiques",
-                  "pending": "[EN ATTENTE : vrai extrait du thème — tokens de :root ou JSON-LD des deux boutiques]",
-                  "caption": "Extrait du code source du thème."
-                },
                 {
                   "kind": "screen",
                   "label": "MOBILE · page d'accueil",

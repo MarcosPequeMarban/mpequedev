@@ -18,7 +18,8 @@ Portfolio personal construido con **Angular 21** y prerenderizado en **cuatro id
 | Datos estructurados | Schema.org en JSON-LD |
 | Tests | Vitest |
 | Despliegue | Vercel |
-| Tipografía | Inter, Space Grotesk y JetBrains Mono, alojadas en el propio sitio |
+| Analítica | Vercel Web Analytics: sin cookies ni datos personales |
+| Tipografía | Mona Sans (variable en peso y anchura) y Monaspace Krypton, alojadas en el propio sitio |
 
 ## Arquitectura
 
@@ -67,6 +68,7 @@ vercel.json         Cabeceras de seguridad, caché y redirecciones
 - **Correo protegido contra spam:** la dirección nunca aparece entera en el HTML; se compone al pulsar el botón.
 - **Enlaces externos** con `rel="noopener noreferrer"`.
 - `/.well-known/security.txt` para comunicar vulnerabilidades.
+- **Analítica respetuosa con la privacidad:** sin cookies ni datos personales, así que no hace falta banner de consentimiento. Solo se carga en el dominio de producción.
 
 ## Rendimiento
 

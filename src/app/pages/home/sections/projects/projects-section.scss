@@ -55,6 +55,57 @@
     }
   }
 
+  // Proyecto principal: datos del proyecto en lugar de captura
+  &__facts-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-20);
+    padding: var(--space-20);
+    border-radius: var(--radius-16);
+    background-color: var(--color-bg);
+  }
+
+  &__logo {
+    display: block;
+    align-self: flex-start; // sin esto el panel (flex en columna) lo estira a todo el ancho
+    width: auto;
+    height: var(--client-logo);
+  }
+
+  &__facts {
+    display: grid;
+    gap: var(--space-16);
+    margin: 0;
+  }
+
+  &__fact-label {
+    color: var(--color-muted);
+  }
+
+  &__fact-value {
+    margin: var(--space-2) 0 0;
+    font-weight: var(--fw-semibold);
+  }
+
+  &__private {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    color: var(--color-muted);
+  }
+
+  &__private-icon {
+    flex: none;
+    width: var(--icon-s);
+    height: var(--icon-s);
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: var(--icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
   &__media {
     min-height: var(--media-min);
     border-radius: var(--radius-16);
@@ -74,16 +125,29 @@
   }
 }
 
-// ≥ 576 — sin cambios
+// >= 576: datos del proyecto principal en dos columnas
+@include bp.from(sm) {
+  .projects__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
-// ≥ 768 — más aire dentro de la tarjeta
+// >= 768: más aire dentro de la tarjeta; el proyecto principal, más todavía
 @include bp.from(md) {
   .projects__card {
     padding: var(--space-32);
   }
+
+  .projects__card--lead {
+    padding: var(--space-40);
+  }
+
+  .projects__facts-panel {
+    padding: var(--space-24);
+  }
 }
 
-// ≥ 992 — texto e imagen en dos columnas
+// >= 992: texto e imagen en dos columnas
 @include bp.from(lg) {
   .projects {
     &__card {
@@ -95,10 +159,15 @@
       flex: 3 1 0;
     }
 
-    &__media {
+    &__media,
+    &__facts-panel {
       flex: 2 1 0;
+    }
+
+    &__card--lead {
+      gap: var(--space-48);
     }
   }
 }
 
-// ≥ 1200 / ≥ 1920 — sin cambios (contenedor limitado)
+// >= 1200 / >= 1920: sin cambios (contenedor limitado)

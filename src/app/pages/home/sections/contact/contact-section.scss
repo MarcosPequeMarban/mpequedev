@@ -1,5 +1,5 @@
 // Bloque BEM .contact
-// Base 360: texto y acciones apilados; retrato debajo.
+// Banda invertida a todo el ancho (.surface-invert). Base 360: todo apilado.
 
 @use 'breakpoints' as bp;
 
@@ -8,15 +8,8 @@
 }
 
 .contact {
-  &__inner {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-48);
-  }
-
   &__title {
-    max-width: var(--measure-title-contact);
-    font-size: var(--fs-title-xl-compact);
+    max-width: var(--measure-s);
   }
 
   &__text {
@@ -25,11 +18,32 @@
     color: var(--color-muted);
   }
 
+  // Correo a tamaño de titular: es la acción principal
+  &__email {
+    display: inline-block;
+    min-height: var(--touch-min);
+    margin-top: var(--space-40);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-accent);
+    text-align: start;
+    text-decoration: underline;
+    text-decoration-thickness: var(--border-2);
+    text-underline-offset: var(--underline-offset);
+    cursor: pointer;
+    transition: color var(--duration-fast) var(--ease-standard);
+
+    &:hover {
+      color: var(--color-accent-hover);
+    }
+  }
+
   &__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-12);
+    gap: var(--space-12) var(--space-20);
     margin-top: var(--space-32);
   }
 
@@ -37,38 +51,9 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-4);
-    min-height: var(--touch-large);
-    padding-inline: var(--space-8);
+    min-height: var(--touch-min);
     color: var(--color-ink);
   }
-
-  &__media {
-    width: 100%;
-    max-width: var(--portrait-max);
-    aspect-ratio: var(--ratio-portrait);
-    border-radius: var(--radius-20);
-  }
 }
 
-// ≥ 576 / ≥ 768 — sin cambios
-
-// ≥ 992 — texto y retrato en dos columnas
-@include bp.from(lg) {
-  .contact {
-    &__inner {
-      flex-direction: row;
-      align-items: center;
-    }
-
-    &__content {
-      flex: 1 1 0;
-      min-width: 0;
-    }
-
-    &__media {
-      flex: 0 0 var(--portrait-max);
-    }
-  }
-}
-
-// ≥ 1200 / ≥ 1920 — sin cambios (contenedor limitado)
+// >= 576 / >= 768 / >= 992 / >= 1200 / >= 1920: sin cambios (contenedor limitado)

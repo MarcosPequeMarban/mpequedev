@@ -33,6 +33,7 @@ function personNode(dict: Dictionary): JsonLd {
     url: `${SITE.url}/`,
     sameAs: SOCIAL.map((s) => s.href),
     knowsAbout: KNOWS_ABOUT,
+    knowsLanguage: PERSON.languages,
     alumniOf: EDUCATION.map((e) => ({ '@type': 'EducationalOrganization', name: e.school })),
   };
 }

@@ -32,4 +32,8 @@ export class ProjectsSection {
       phone: !!project.featured,
     })),
   );
+
+  /** Proyecto principal a todo el ancho; el resto mantiene la tarjeta de siempre. */
+  protected readonly leadCard = computed(() => this.cards().find((card) => card.project.primary) ?? null);
+  protected readonly otherCards = computed(() => this.cards().filter((card) => !card.project.primary));
 }

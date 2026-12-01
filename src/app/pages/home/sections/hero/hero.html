@@ -1,31 +1,30 @@
 @let hero = i18n.dict().hero;
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__inner container">
+    <picture class="hero__avatar">
+      <source [attr.srcset]="photo.avif" type="image/avif" />
+      <source [attr.srcset]="photo.webp" type="image/webp" />
+      <img
+        class="hero__avatar-img"
+        [src]="photo.png"
+        [alt]="hero.photoAlt"
+        [width]="photo.width"
+        [height]="photo.height"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+
+    <!-- h1 = nombre + rol: lo que se busca en Google -->
+    <h1 class="hero__heading" id="hero-title">
+      <span class="hero__name title_display">{{ name }}</span>
+      <span class="sr-only">, </span>
+      <span class="hero__role tag_m">{{ hero.eyebrow }}</span>
+    </h1>
+
     <div class="hero__content">
-      <div class="hero__intro">
-        <picture class="hero__avatar">
-          <source [attr.srcset]="photo.avif" type="image/avif" />
-          <source [attr.srcset]="photo.webp" type="image/webp" />
-          <img
-            class="hero__avatar-img"
-            [src]="photo.png"
-            [alt]="hero.photoAlt"
-            [width]="photo.width"
-            [height]="photo.height"
-            fetchpriority="high"
-            decoding="async"
-          />
-        </picture>
-        <!-- h1 = nombre + rol: lo que se busca en Google -->
-        <h1 class="hero__heading" id="hero-title">
-          <span class="hero__name title_xs">{{ name }}</span>
-          <span class="sr-only">, </span>
-          <span class="hero__eyebrow tag_m">{{ hero.eyebrow }}</span>
-        </h1>
-      </div>
-      <p class="hero__title title_xl">{{ hero.title }}</p>
+      <p class="hero__title title_m">{{ hero.title }}</p>
       <p class="hero__lead body_regular_l">{{ hero.lead }}</p>
-      <p class="hero__lead-more body_regular_m">{{ hero.leadMore }}</p>
 
       <div class="hero__actions">
         <a class="btn-primary button_main" [routerLink]="i18n.link('/')" fragment="projects">
@@ -34,9 +33,12 @@
         <a class="btn-ghost button_main" [routerLink]="i18n.link('/')" fragment="contact">
           {{ hero.secondaryCta }}
         </a>
+        @if (cv) {
+          <a class="btn-ghost button_main" [href]="cv" download>{{ hero.cvCta }}</a>
+        }
       </div>
     </div>
 
-    <app-system-diagram class="hero__diagram" />
+    <app-trace class="hero__trace" />
   </div>
 </section>

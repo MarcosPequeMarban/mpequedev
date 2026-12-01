@@ -58,6 +58,7 @@
       "onThisPage": "En esta página",
       "nextProject": "Siguiente proyecto",
       "nextProjectLabel": "Siguiente proyecto",
+      "footprint": "Capas que toca este proyecto",
       "titleLabel": "Caso de estudio"
     },
     "projects": {
@@ -81,29 +82,26 @@
     "eyebrow": "Desarrollador Full-Stack · Salamanca, España",
     "title": "Construyo software, de la interfaz a los datos.",
     "lead": "Soy Marcos Peque Marbán, desarrollador de software en NTT DATA, en Salamanca. Desarrollo con una visión completa del sistema: entiendo cómo encaja un backend en Java y Spring Boot con interfaces en Angular, Liferay y Android para construir soluciones sólidas y mantenibles.",
-    "leadMore": "Me motiva seguir creciendo como desarrollador, mejorar mis conocimientos técnicos y adaptarme a distintos contextos y proyectos, siempre con buenas prácticas y ganas de aprender. Fuera del teclado, el fútbol, el gimnasio y el boxeo me han enseñado disciplina y constancia.",
+    "leadMore": "Me motiva seguir creciendo como desarrollador, mejorar mis conocimientos técnicos y adaptarme a distintos contextos y proyectos, siempre con buenas prácticas y ganas de aprender. Fuera del teclado, el fútbol y el gimnasio me han enseñado disciplina y constancia.",
     "photoAlt": "Retrato de Marcos Peque Marbán",
     "primaryCta": "Ver proyectos",
-    "secondaryCta": "Contactar"
+    "secondaryCta": "Contactar",
+    "cvCta": "Descargar CV"
   },
   "diagram": {
     "label": "Cómo trabajo entre capas: interfaz, API y datos",
-    "groupLabel": "Resaltar una capa",
     "layers": {
       "fe": {
-        "button": "Frontend",
         "tag": "01 · INTERFAZ",
         "tech": "Angular · Liferay · HTML/CSS · Android",
-        "caption": "Interfaz: lo que la gente ve y usa — apps Angular, portales Liferay y pantallas Android."
+        "caption": "Interfaz: lo que la gente ve y usa, como apps Angular, portales Liferay y pantallas Android."
       },
       "be": {
-        "button": "Backend",
         "tag": "02 · API Y LÓGICA",
         "tech": "Java · Spring Boot · Microservicios",
         "caption": "API y lógica: reglas de negocio, APIs REST y microservicios en Java con Spring Boot."
       },
       "db": {
-        "button": "Datos",
         "tag": "03 · DATOS",
         "tech": "SQL · PL/SQL · MongoDB · Room",
         "caption": "Datos: modelado y consultas con SQL, PL/SQL, MongoDB y Room en Android."
@@ -114,6 +112,10 @@
     "title": "Experiencia y formación.",
     "work": "Trabajo",
     "education": "Formación",
+    "certifications": "Certificaciones",
+    "certsTitle": "Certificaciones en preparación",
+    "certsStatus": "En preparación",
+    "certsNote": "Me estoy formando en ellas gracias a NTT DATA. Uso herramientas de IA generativa en mi día a día como desarrollador.",
     "finalProject": "TFG",
     "grade": "nota",
     "caseStudy": "Caso de estudio",
@@ -154,11 +156,6 @@
     "title": "Stack.",
     "groups": [
       {
-        "tag": "BACKEND",
-        "title": "Java · Spring Boot",
-        "detail": "Lógica de negocio, APIs REST y microservicios."
-      },
-      {
         "tag": "FRONTEND",
         "title": "Angular · Liferay",
         "detail": "HTML5 · CSS3 · JavaScript · Node. Portales corporativos."
@@ -169,9 +166,14 @@
         "detail": "Java · Room · MVVM · XML."
       },
       {
+        "tag": "BACKEND",
+        "title": "Java · Spring Boot",
+        "detail": "Lógica de negocio, APIs REST y microservicios."
+      },
+      {
         "tag": "DATOS",
         "title": "SQL · PL/SQL",
-        "detail": "MongoDB · XML."
+        "detail": "MySQL · MongoDB · XML."
       },
       {
         "tag": "HERRAMIENTAS",
@@ -198,18 +200,16 @@
     "basedInTag": "DESDE",
     "basedInValue": "Salamanca, España",
     "localTime": "Hora local",
+    "languagesTag": "IDIOMAS",
+    "languagesValue": "Español (nativo) · Inglés (B2) · Francés (básico)",
     "offKeyboardTag": "LEJOS DEL TECLADO",
-    "offKeyboardValue": "Fútbol · Gimnasio · Boxeo",
+    "offKeyboardValue": "Fútbol · Gimnasio · Inversiones",
     "offKeyboardNote": "Disciplina y constancia que aplico también al trabajo.",
     "learningTag": "SIEMPRE APRENDIENDO",
     "learningValue": "Software · Idiomas · Finanzas",
     "learningNote": "Busco un entorno donde crecer, aportar valor y aprender desde proyectos reales.",
     "teamworkTag": "TRABAJO EN EQUIPO",
     "teamworkValue": "La empatía y la comunicación son clave. Me gusta crear buen ambiente y generar confianza.",
-    "photoPortraitLabel": "FOTO NUEVA · retrato · formal · 4:5",
-    "photoPortraitAlt": "Hueco para foto: retrato profesional con ropa formal",
-    "photoDeskLabel": "FOTO NUEVA · trabajando en el escritorio · 16:9",
-    "photoDeskAlt": "Hueco para foto: trabajando en el escritorio, en horizontal",
     "subtitle": "Cómo trabajo y qué me mueve."
   },
   "contact": {
@@ -218,9 +218,7 @@
     "emailCta": "Escríbeme",
     "copyCta": "Copiar correo",
     "copiedCta": "Correo copiado",
-    "copyError": "No se pudo copiar. Usa el botón de correo.",
-    "photoLabel": "FOTO NUEVA · sonriendo · 4:5",
-    "photoAlt": "Hueco para foto: retrato cercano"
+    "copyError": "No se pudo copiar. Usa el botón de correo."
   },
   "projects": {
     "healthy-wallet": {
@@ -417,7 +415,7 @@
                 },
                 {
                   "value": "[#]",
-                  "label": "[PENDIENTE: una cifra real — pantallas, tests, entidades…]",
+                  "label": "[PENDIENTE: una cifra real (pantallas, tests, entidades…)]",
                   "pending": true
                 }
               ]
@@ -468,8 +466,10 @@
         "CSS",
         "Angular",
         "Node",
+        "Spring Boot",
         "Microservicios",
         "APIs REST",
+        "MySQL",
         "Jira",
         "Figma"
       ],
@@ -527,14 +527,13 @@
               "steps": [
                 "Tarea · Jira",
                 "Diseño · Figma",
-                "Desarrollo · Liferay, Angular, microservicios",
-                "Revisión · preproducción",
-                "Pase · producción"
+                "Desarrollo · Liferay / Angular",
+                "Testing",
+                "Alineación de entornos",
+                "Preproducción",
+                "Revisión del cliente",
+                "Subida a producción"
               ]
-            },
-            {
-              "type": "pending",
-              "text": "[CONFIRMAR: este flujo es como trabajaba el equipo]"
             }
           ]
         },
@@ -545,12 +544,31 @@
             {
               "type": "p",
               "text": [
-                "Buenas prácticas y trabajo en equipo en un entorno profesional."
+                "Mi primer proyecto a esta escala, para un cliente grande y exigente. Lo que más estoy aprendiendo:"
               ]
             },
             {
-              "type": "pending",
-              "text": "[PENDIENTE: 2–3 aprendizajes concretos con tus palabras]"
+              "type": "ul",
+              "items": [
+                [
+                  {
+                    "strong": "SEO y GEO."
+                  },
+                  " La visibilidad de una web corporativa de gran tamaño en buscadores y en asistentes de IA."
+                ],
+                [
+                  {
+                    "strong": "Trabajar para un gran cliente."
+                  },
+                  " Su nivel de exigencia, los entornos, las revisiones y los pases a producción con fechas cerradas."
+                ],
+                [
+                  {
+                    "strong": "Formación continua."
+                  },
+                  " Gracias a la empresa me estoy formando en tres certificaciones: AWS Certified Cloud Practitioner, GitHub Copilot (GH‑300) y Microsoft Azure AI Fundamentals (AI‑901)."
+                ]
+              ]
             }
           ]
         }
@@ -595,10 +613,12 @@
         "Vanilla JS",
         "WordPress (tema propio)",
         "PHP 8.2",
+        "MySQL",
         "Schema.org / JSON-LD",
         "SEO técnico · GEO",
         "WCAG AA",
-        "WooCommerce"
+        "WooCommerce",
+        "Local · AdminNeo"
       ],
       "sections": [
         {
@@ -701,13 +721,6 @@
             {
               "type": "gallery",
               "items": [
-                {
-                  "kind": "code",
-                  "label": "CÓDIGO · ~15–20 líneas · con resaltado",
-                  "alt": "Hueco para código: fragmento de los tokens de :root o del JSON-LD de las dos tiendas",
-                  "pending": "[PENDIENTE: fragmento real del tema — tokens de :root o JSON-LD de las dos tiendas]",
-                  "caption": "Del código fuente del tema."
-                },
                 {
                   "kind": "screen",
                   "label": "MÓVIL · portada",

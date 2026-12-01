@@ -9,31 +9,58 @@ $unicode-latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-0
   U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
   U+2C60-2C7F, U+A720-A7FF;
 
-$fonts: (
-  ('Inter', 'inter', '100 900'),
-  ('Space Grotesk', 'space-grotesk', '300 700'),
-  ('JetBrains Mono', 'jetbrains-mono', '100 800')
-);
-
-@each $family, $file, $weights in $fonts {
+// Mona Sans: variable en peso (200-900) y anchura (75%-125%)
+@each $subset, $range in (('latin', $unicode-latin), ('latin-ext', $unicode-latin-ext)) {
   @font-face {
-    font-family: $family;
+    font-family: 'Mona Sans';
     font-style: normal;
-    font-weight: #{$weights};
+    font-weight: 200 900;
+    font-stretch: 75% 125%;
     font-display: swap;
-    src: url('/fonts/#{$file}-latin-wght-normal.woff2') format('woff2-variations');
-    unicode-range: $unicode-latin;
-  }
-
-  @font-face {
-    font-family: $family;
-    font-style: normal;
-    font-weight: #{$weights};
-    font-display: swap;
-    src: url('/fonts/#{$file}-latin-ext-wght-normal.woff2') format('woff2-variations');
-    unicode-range: $unicode-latin-ext;
+    src: url('/fonts/mona-sans-#{$subset}-standard-normal.woff2') format('woff2-variations');
+    unicode-range: $range;
   }
 }
+
+// Monaspace Krypton: estática, solo los pesos que se usan
+@each $weight in (400, 500) {
+  @font-face {
+    font-family: 'Monaspace Krypton';
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url('/fonts/monaspace-krypton-latin-#{$weight}-normal.woff2') format('woff2');
+    unicode-range: $unicode-latin;
+  }
+}
+// Valores finales de color a partir de los canales. Se repite donde cambian los canales
+// (raíz y superficie invertida), porque una variable se resuelve en el elemento que la declara.
+@mixin color-values {
+  --color-bg: rgb(var(--rgb-bg));
+  --color-surface: rgb(var(--rgb-surface));
+  --color-ink: rgb(var(--rgb-ink));
+  --color-body: rgb(var(--rgb-body));
+  --color-muted: rgb(var(--rgb-muted));
+  --color-line: rgb(var(--rgb-line));
+  --color-line-strong: rgb(var(--rgb-line-strong));
+  --color-accent: rgb(var(--rgb-accent));
+  --color-accent-hover: rgb(var(--rgb-accent-hover));
+  --color-on-accent: rgb(var(--rgb-on-accent));
+  --color-accent-soft: rgb(var(--rgb-accent-soft));
+  --color-chip: rgb(var(--rgb-chip));
+  --color-pending: rgb(var(--rgb-pending));
+  --color-lane-edu: rgb(var(--rgb-lane-edu));
+  --color-placeholder: rgb(var(--rgb-placeholder));
+  --color-code-bg: rgb(var(--rgb-code-bg));
+  --color-code-ink: rgb(var(--rgb-code-ink));
+  --color-code-dot: rgb(var(--rgb-code-dot));
+  --color-code-pending: rgb(var(--rgb-code-pending));
+  --color-scrim: rgb(var(--rgb-ink) / var(--alpha-scrim));
+  --color-logo-bg: rgb(var(--rgb-logo-bg));
+  --color-logo-ink: rgb(var(--rgb-logo-ink));
+  --color-logo-accent: rgb(var(--rgb-logo-accent));
+}
+
 // 2. Tokens · tema claro (por defecto)
 
 :root {
@@ -53,6 +80,7 @@ $fonts: (
   --rgb-accent-soft: 220 245 232; //  #DCF5E8
   --rgb-chip: 239 239 234; //         #EFEFEA
   --rgb-pending: 154 52 18; //        #9A3412
+  --rgb-lane-edu: 29 78 216; //       #1D4ED8 · rama de formación en el git graph (AA)
   --rgb-placeholder: 185 186 179; //  #B9BAB3
   --rgb-code-bg: 20 20 20; //         #141414
   --rgb-code-ink: 163 166 174; //     #A3A6AE
@@ -65,29 +93,22 @@ $fonts: (
   --rgb-logo-ink: 250 250 247; //     #FAFAF7
   --rgb-logo-accent: 74 222 128; //   #4ADE80 · verde terminal
 
+  // Superficie invertida (banda de contacto): la paleta del tema contrario
+  --rgb-invert-bg: 14 15 18; //            #0E0F12
+  --rgb-invert-surface: 23 25 30; //       #17191E
+  --rgb-invert-ink: 242 242 238; //        #F2F2EE
+  --rgb-invert-body: 201 203 209; //       #C9CBD1
+  --rgb-invert-muted: 163 166 174; //      #A3A6AE
+  --rgb-invert-line: 42 45 52; //          #2A2D34
+  --rgb-invert-line-strong: 58 62 71; //   #3A3E47
+  --rgb-invert-accent: 74 222 128; //      #4ADE80 (AA sobre #0E0F12)
+  --rgb-invert-accent-hover: 134 239 172; // #86EFAC
+  --rgb-invert-on-accent: 14 15 18; //     #0E0F12
+  --rgb-invert-accent-soft: 19 40 28; //   #13281C
+  --rgb-invert-chip: 34 37 44; //          #22252C
+
   // --- Color: valores finales ---
-  --color-bg: rgb(var(--rgb-bg));
-  --color-surface: rgb(var(--rgb-surface));
-  --color-ink: rgb(var(--rgb-ink));
-  --color-body: rgb(var(--rgb-body));
-  --color-muted: rgb(var(--rgb-muted));
-  --color-line: rgb(var(--rgb-line));
-  --color-line-strong: rgb(var(--rgb-line-strong));
-  --color-accent: rgb(var(--rgb-accent));
-  --color-accent-hover: rgb(var(--rgb-accent-hover));
-  --color-on-accent: rgb(var(--rgb-on-accent));
-  --color-accent-soft: rgb(var(--rgb-accent-soft));
-  --color-chip: rgb(var(--rgb-chip));
-  --color-pending: rgb(var(--rgb-pending));
-  --color-placeholder: rgb(var(--rgb-placeholder));
-  --color-code-bg: rgb(var(--rgb-code-bg));
-  --color-code-ink: rgb(var(--rgb-code-ink));
-  --color-code-dot: rgb(var(--rgb-code-dot));
-  --color-code-pending: rgb(var(--rgb-code-pending));
-  --color-scrim: rgb(var(--rgb-ink) / var(--alpha-scrim));
-  --color-logo-bg: rgb(var(--rgb-logo-bg));
-  --color-logo-ink: rgb(var(--rgb-logo-ink));
-  --color-logo-accent: rgb(var(--rgb-logo-accent));
+  @include color-values;
 
   // --- Opacidades ---
   --alpha-scrim: 0.35;
@@ -95,25 +116,29 @@ $fonts: (
   --alpha-shadow-s: 0.08;
   --alpha-shadow-m: 0.12;
   --alpha-shadow-l: 0.25;
-  --alpha-ring: 0.55;
+  --alpha-ring: 0.55; //         contorno estático (movimiento reducido)
+  --trace-tail: 70%; //          inicio de la cola del pulso (el resto del borde, transparente)
+  --alpha-scan: 0.07; //         franja del escáner
+  --alpha-scan-line: 0.3; //     línea brillante del escáner
+  --scan-band: 35%; //           alto de la franja respecto a la tarjeta
   --alpha-cursor-idle: 0.55; //   esquinas del cursor en reposo
   --alpha-cursor-block: 0.8; //   esquinas sobre tarjetas, chips e imágenes
 
   // --- Tipografía: familias ---
-  --font-heading: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --font-heading: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Monaspace Krypton', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
-  // --- Tipografía: tamaños (rem; base 16 px) ---
-  --fs-title-xl: clamp(2.5rem, 6.4vw, 5.25rem); //        40 → 84
-  --fs-title-xl-compact: clamp(2.25rem, 5.6vw, 4.5rem); // 36 → 72 (cierre de contacto)
-  --fs-title-l: clamp(1.75rem, 4vw, 2.75rem); //          28 → 44
-  --fs-title-m: clamp(1.625rem, 3vw, 2.25rem); //         26 → 36
-  --fs-title-s: clamp(1.375rem, 2.6vw, 1.875rem); //      22 → 30
+  // --- Tipografía: tamaños (rem; base 16 px; fluidos entre 360 y 1800) ---
+  --fs-title-display: clamp(3rem, 2rem + 4.444vw, 6rem); // 48 → 96 (nombre del hero)
+  --fs-title-xl: clamp(2.5rem, 1.75rem + 3.333vw, 4.5rem); // 40 → 72
+  --fs-title-l: clamp(2.25rem, 1.75rem + 2.222vw, 3.75rem); // 36 → 60
+  --fs-title-m: clamp(1.5rem, 1.25rem + 1.111vw, 2.25rem); // 24 → 36
+  --fs-title-s: clamp(1.125rem, 1rem + 0.556vw, 1.5rem); // 18 → 24
   --fs-title-xs: 1.25rem; //                               20
-  --fs-body-l: clamp(1.125rem, 2vw, 1.3125rem); //        18 → 21
-  --fs-body-m: 1.0625rem; //                               17
-  --fs-body-s: 0.9375rem; //                               15
+  --fs-body-l: clamp(1.125rem, 1.0625rem + 0.278vw, 1.3125rem); // 18 → 21
+  --fs-body-m: 1rem; //                                    16
+  --fs-body-s: 0.875rem; //                                14
   --fs-tag-m: 0.875rem; //                                 14
   --fs-tag-s: 0.75rem; //                                  12
   --fs-chip: 0.8125rem; //                                 13
@@ -130,12 +155,22 @@ $fonts: (
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
+  --fw-title-m: 650;
   --fw-bold: 700;
+  --fw-display: 800;
 
-  --lh-display: 1.02;
-  --lh-heading: 1.1;
+  // Anchura de Mona Sans: el nombre va expandido, el resto normal
+  --fstretch-display: 125%;
+  --fstretch-normal: 100%;
+  --fstretch-condensed: 87.5%; // marca del header en móvil
+
+  --lh-display: 0.95;
+  --lh-title-l: 1.05;
+  --lh-heading: 1.15;
   --lh-snug: 1.25;
+  --lh-body-l: 1.55;
   --lh-body: 1.6;
+  --lh-body-s: 1.5;
   --lh-code: 1.7;
   --lh-stat: 1;
 
@@ -145,8 +180,6 @@ $fonts: (
   --ls-caps: 0.08em;
 
   // --- Medidas de lectura (máx. 70–78ch para texto largo) ---
-  --measure-title-hero: 16ch;
-  --measure-title-contact: 14ch;
   --measure-s: 52ch;
   --measure-m: 60ch;
   --measure-l: 72ch;
@@ -200,13 +233,11 @@ $fonts: (
   --shadow-s: 0 8px 24px rgb(var(--rgb-shadow) / var(--alpha-shadow-s));
   --shadow-l: 0 24px 64px rgb(var(--rgb-shadow) / var(--alpha-shadow-l));
   // Tarjeta al hover: sombra amplia + contorno fino del acento
-  --shadow-lift:
-    0 18px 40px rgb(var(--rgb-shadow) / var(--alpha-shadow-m)), 0 0 0 var(--border-1-5) rgb(var(--rgb-accent) / var(--alpha-ring));
+  --shadow-lift: 0 18px 40px rgb(var(--rgb-shadow) / var(--alpha-shadow-m));
 
   // --- Tamaños de componentes ---
   --touch-min: 2.75rem; //       44 px · mínimo táctil
   --touch-comfort: 3rem; //      48 px · botones principales
-  --touch-large: 3.25rem; //     52 px · CTA de contacto
   --viewport-min: 100svh; //     alto mínimo del documento (svh: sin saltos en móvil)
   --header-height: 4.5rem; //    72 px
   --header-height-compact: 3.5rem; // 56 px · header en píldora al hacer scroll
@@ -216,7 +247,9 @@ $fonts: (
   --cursor-corner: 0.5rem; //    8 px · esquinas del cursor de inspector
   --nudge: 0.1875rem; //         3 px · desplazamiento de flechas y botones al hover
   --lift: -0.3125rem; //         -5 px · elevación de las tarjetas al hover
-  --lane-offset: 1.5rem; //      24 px · separación entre ramas
+  --lane-offset: 1.5rem; //      24 px · separación entre carriles del git graph
+  --experience-date: 14rem; //   224 px · columna de fechas del git graph desde 992
+  --stack-tag: 8.5rem; //        136 px · columna de etiquetas del stack desde 768
   --container-max: 75rem; //     1200 px
   --dialog-max: 35rem; //        560 px
   --dialog-offset: 7.5rem; //    120 px desde arriba
@@ -233,12 +266,14 @@ $fonts: (
   --logo-size: 2.5rem; //        40 px · logo del header en móvil
   --logo-size-l: 3rem; //        48 px · logo del header desde 576
   --logo-size-s: 2rem; //        32 px · logo del footer
-  --dot-size: 0.5rem; //         puntos del diagrama
+  --client-logo: 3.5rem; //      56 px · logo del cliente en la tarjeta del Home
+  --client-logo-l: 4.5rem; //    72 px · logo del cliente en su caso de estudio
+  --trace-indent: 0.75rem; //    12 px · sangría de cada capa de la traza en móvil
+  --trace-inset: 6%; //          estrechamiento de cada capa desde 768
+  --dot-size: 0.5rem; //         puntos que fluyen entre capas
   --dot-offset: -0.1875rem; //   centra el punto sobre la línea de 2 px
-  --flow-line-height: 3rem;
-  --flow-travel: 2.5rem; //      recorrido del punto
-  --diagram-max: 27.5rem; //     440 px
-  --card-min: 16.25rem; //       260 px · min de columnas auto-fit
+  --flow-line-height: 2rem; //   32 px · conector entre capas
+  --flow-travel: 1.5rem; //      recorrido del punto (línea menos punto)
   --card-min-l: 18.75rem; //     300 px
   --media-min: 17.5rem; //       280 px
   --media-min-s: 11.25rem; //    180 px
@@ -260,12 +295,16 @@ $fonts: (
   --duration-instant: 0.01ms; //  movimiento reducido: transiciones prácticamente instantáneas
   --duration-fast: 150ms;
   --duration-base: 250ms;
-  --duration-flow: 1.8s;
-  --delay-flow: 0.9s;
-  --duration-enter: 500ms; //    entrada del diagrama, capa a capa
-  --stagger: 160ms;
+  --duration-trace: 2.4s; //     vuelta del pulso de luz alrededor de las tarjetas
+  --duration-scan: 900ms; //     pasada del escáner al entrar el ratón (una sola vez)
+  --duration-flow: 1.8s; //      bajada de cada punto entre capas
+  --delay-flow: 0.9s; //         desfase del segundo punto
+  --delay-flow-start: 1.2s; //   el flujo arranca al terminar de dibujarse la traza
+  --duration-enter: 600ms; //    dibujo de cada barra de la traza
+  --stagger: 300ms; //           3 barras: 0 + 300 + 600 + 600 = 1,2 s
   --reveal-distance: 1rem; //    desplazamiento sutil al aparecer con el scroll
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1); // recorrido uniforme (escáner)
 
   // --- Capas ---
   --z-raised: 1; //              por encima de su propio contexto (commits del git graph)
@@ -283,12 +322,12 @@ $fonts: (
   --page-margin-1920: 4rem;
 
   // --- Espaciado vertical de sección por breakpoint ---
-  --section-space-360: 3.5rem;
-  --section-space-576: 4rem;
-  --section-space-768: 5rem;
-  --section-space-992: 6rem;
-  --section-space-1200: 7rem;
-  --section-space-1920: 8rem;
+  --section-space-360: 2.75rem; //  44 px (aire entre secciones: el doble, arriba y abajo)
+  --section-space-576: 3rem;
+  --section-space-768: 3.75rem;
+  --section-space-992: 4.5rem;
+  --section-space-1200: 5.25rem;
+  --section-space-1920: 6rem;
 
   // --- Valores activos (los cambia la sección 4) ---
   --page-margin: var(--page-margin-360);
@@ -312,15 +351,29 @@ $fonts: (
   --rgb-accent-soft: 19 40 28; //     #13281C
   --rgb-chip: 34 37 44; //            #22252C
   --rgb-pending: 253 186 116; //      #FDBA74
+  --rgb-lane-edu: 96 165 250; //      #60A5FA
   --rgb-placeholder: 74 78 87; //     #4A4E57
   --rgb-logo-bg: 34 37 44; //         #22252C · el logo no se funde con el fondo
   --rgb-code-bg: 10 11 13; //         #0A0B0D
+
+  --rgb-invert-bg: 250 250 247; //         #FAFAF7
+  --rgb-invert-surface: 255 255 255; //    #FFFFFF
+  --rgb-invert-ink: 20 20 20; //           #141414
+  --rgb-invert-body: 58 59 64; //          #3A3B40
+  --rgb-invert-muted: 85 86 91; //         #55565B
+  --rgb-invert-line: 228 228 223; //       #E4E4DF
+  --rgb-invert-line-strong: 214 214 208; // #D6D6D0
+  --rgb-invert-accent: 4 120 87; //        #047857 (AA sobre #FAFAF7)
+  --rgb-invert-accent-hover: 6 95 70; //   #065F46
+  --rgb-invert-on-accent: 255 255 255; //  #FFFFFF
+  --rgb-invert-accent-soft: 220 245 232; // #DCF5E8
+  --rgb-invert-chip: 239 239 234; //       #EFEFEA
 
   --alpha-scrim: 0.6;
 }
 // 4. Tokens por breakpoint (mobile-first)
 
-// ≥ 576
+// >= 576
 @include bp.from(sm) {
   :root {
     --page-margin: var(--page-margin-576);
@@ -328,7 +381,7 @@ $fonts: (
   }
 }
 
-// ≥ 768
+// >= 768
 @include bp.from(md) {
   :root {
     --page-margin: var(--page-margin-768);
@@ -336,7 +389,7 @@ $fonts: (
   }
 }
 
-// ≥ 992
+// >= 992
 @include bp.from(lg) {
   :root {
     --page-margin: var(--page-margin-992);
@@ -344,7 +397,7 @@ $fonts: (
   }
 }
 
-// ≥ 1200
+// >= 1200
 @include bp.from(xl) {
   :root {
     --page-margin: var(--page-margin-1200);
@@ -352,7 +405,7 @@ $fonts: (
   }
 }
 
-// ≥ 1920
+// >= 1920
 @include bp.from(xxl) {
   :root {
     --page-margin: var(--page-margin-1920);
@@ -361,6 +414,7 @@ $fonts: (
 }
 // 5. Clases tipográficas base (se combinan con BEM; nunca se quitan)
 
+.title_display,
 .title_xl,
 .title_l,
 .title_m,
@@ -373,20 +427,32 @@ $fonts: (
   text-wrap: balance;
 }
 
+// Solo para el nombre del hero: ancho y pesado
+.title_display {
+  font-size: var(--fs-title-display);
+  font-weight: var(--fw-display);
+  font-stretch: var(--fstretch-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+}
+
 .title_xl {
   font-size: var(--fs-title-xl);
-  line-height: var(--lh-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-title-l);
   letter-spacing: var(--ls-display);
 }
 
 .title_l {
   font-size: var(--fs-title-l);
-  line-height: var(--lh-heading);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-title-l);
   letter-spacing: var(--ls-heading);
 }
 
 .title_m {
   font-size: var(--fs-title-m);
+  font-weight: var(--fw-title-m);
   line-height: var(--lh-heading);
   letter-spacing: var(--ls-heading);
 }
@@ -412,6 +478,7 @@ $fonts: (
 
 .body_regular_l {
   font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
 }
 
 .body_regular_m {
@@ -420,6 +487,7 @@ $fonts: (
 
 .body_regular_s {
   font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
 }
 
 // Eyebrow / etiqueta de sección: mayúsculas con tracking
@@ -440,6 +508,7 @@ $fonts: (
   font-size: var(--fs-tag-s);
   font-weight: var(--fw-medium);
   line-height: var(--lh-snug);
+  font-variant-numeric: tabular-nums;
 }
 
 .button_main {
@@ -459,9 +528,28 @@ $fonts: (
 }
 
 // Sección de página: separador superior y espaciado vertical por breakpoint
-.page-section {
-  border-top: var(--border-1) solid var(--color-line);
+// Superficie invertida: todo lo de dentro (texto, botones, foco) usa la paleta contraria
+.surface-invert {
+  --rgb-bg: var(--rgb-invert-bg);
+  --rgb-surface: var(--rgb-invert-surface);
+  --rgb-ink: var(--rgb-invert-ink);
+  --rgb-body: var(--rgb-invert-body);
+  --rgb-muted: var(--rgb-invert-muted);
+  --rgb-line: var(--rgb-invert-line);
+  --rgb-line-strong: var(--rgb-invert-line-strong);
+  --rgb-accent: var(--rgb-invert-accent);
+  --rgb-accent-hover: var(--rgb-invert-accent-hover);
+  --rgb-on-accent: var(--rgb-invert-on-accent);
+  --rgb-accent-soft: var(--rgb-invert-accent-soft);
+  --rgb-chip: var(--rgb-invert-chip);
+  @include color-values;
 
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.page-section {
+  // Sin línea entre secciones: las separa el espacio y el titular
   &__inner {
     padding-block: var(--section-space);
   }
@@ -530,18 +618,6 @@ $fonts: (
     background-color: var(--color-accent);
     color: var(--color-on-accent);
   }
-
-  // Variante de acento (CTA de contacto)
-  &--accent {
-    min-height: var(--touch-large);
-    background-color: var(--color-accent);
-    color: var(--color-on-accent);
-
-    &:hover {
-      background-color: var(--color-accent-hover);
-      color: var(--color-on-accent);
-    }
-  }
 }
 
 .btn-ghost {
@@ -552,19 +628,6 @@ $fonts: (
   &:hover {
     background-color: var(--color-ink);
     color: var(--color-bg);
-  }
-
-  // Variante suave (botón secundario sobre superficie)
-  &--soft {
-    min-height: var(--touch-large);
-    border-color: var(--color-line);
-    background-color: var(--color-surface);
-
-    &:hover {
-      border-color: var(--color-ink);
-      background-color: var(--color-surface);
-      color: var(--color-ink);
-    }
   }
 }
 
@@ -593,24 +656,111 @@ $fonts: (
   }
 }
 
-// Tarjeta que reacciona al pasar el ratón: se eleva, gana sombra y un contorno fino verde.
-// Usa `translate` (no `transform`) para no chocar con la animación de aparición.
+// Ángulo animable del pulso de luz (permite animar el conic-gradient)
+@property --trace-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+// Tarjeta que reacciona al pasar el ratón: se eleva, gana sombra, un escáner verde la
+// barre una vez y un pulso de luz recorre su borde. Usa `translate` (no `transform`) para no chocar con la
+// animación de aparición.
 .lift {
+  position: relative;
   transition:
     translate var(--duration-base) var(--ease-standard),
     box-shadow var(--duration-base) var(--ease-standard);
+
+  // Escáner: franja tenue con una línea brillante que baja una sola vez
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgb(var(--rgb-accent) / var(--alpha-scan)) 45%,
+        rgb(var(--rgb-accent) / var(--alpha-scan-line)) 50%,
+        rgb(var(--rgb-accent) / var(--alpha-scan)) 55%,
+        transparent
+      )
+      no-repeat 0 -60% / 100% var(--scan-band);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  // Trazo del pulso: un borde enmascarado con un degradado cónico que gira
+  &::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--border-1) * -1);
+    padding: var(--border-1-5);
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--trace-angle),
+      transparent var(--trace-tail),
+      rgb(var(--rgb-accent) / var(--alpha-ring)),
+      var(--color-accent)
+    );
+    mask:
+      linear-gradient(var(--color-ink) 0 0) content-box,
+      linear-gradient(var(--color-ink) 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-base) var(--ease-standard);
+  }
 
   @media (hover: hover) {
     &:hover {
       translate: 0 var(--lift);
       box-shadow: var(--shadow-lift);
     }
+
+    &:hover::before {
+      animation: lift-scan var(--duration-scan) var(--ease-in-out) 1;
+    }
+
+    &:hover::after {
+      opacity: 1;
+      animation: lift-trace var(--duration-trace) linear infinite;
+    }
   }
 
+  // Movimiento reducido: sin elevación ni giro; contorno verde quieto
   @media (hover: hover) and (prefers-reduced-motion: reduce) {
     &:hover {
       translate: none;
     }
+
+    &:hover::before {
+      animation: none;
+    }
+
+    &:hover::after {
+      background: rgb(var(--rgb-accent) / var(--alpha-ring));
+      animation: none;
+    }
+  }
+}
+
+@keyframes lift-scan {
+  0% {
+    opacity: 1;
+    background-position: 0 -60%;
+  }
+
+  100% {
+    opacity: 1;
+    background-position: 0 160%;
+  }
+}
+
+@keyframes lift-trace {
+  to {
+    --trace-angle: 360deg;
   }
 }
 

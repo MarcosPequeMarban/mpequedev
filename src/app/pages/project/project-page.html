@@ -11,9 +11,15 @@
         </ol>
       </nav>
 
+      @if (p.logo; as logo) {
+        <img class="case__logo" [src]="logo.src" alt="" [width]="logo.width" [height]="logo.height" decoding="async" />
+      }
       <p class="case__eyebrow tag_m">{{ p.eyebrow }}</p>
       <h1 class="case__title title_xl" id="case-title">{{ p.title }}</h1>
       <p class="case__lead body_regular_l">{{ p.lead }}</p>
+
+      <!-- Huella del proyecto en la misma traza del hero -->
+      <app-trace class="case__trace" [footprint]="p.layers" [label]="t.caseStudy.footprint" />
 
       <dl class="case__meta">
         @for (item of p.meta; track item.label) {

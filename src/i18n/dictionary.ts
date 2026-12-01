@@ -56,6 +56,8 @@ export interface Dictionary {
       readonly onThisPage: string;
       readonly nextProject: string;
       readonly nextProjectLabel: string;
+      /** aria-label de la huella del caso en la traza. */
+      readonly footprint: string;
       /** Etiqueta del <title> del caso: «Caso de estudio». */
       readonly titleLabel: string;
     };
@@ -88,13 +90,13 @@ export interface Dictionary {
     readonly photoAlt: string;
     readonly primaryCta: string;
     readonly secondaryCta: string;
+    readonly cvCta: string;
   };
 
   readonly diagram: {
     readonly label: string;
-    readonly groupLabel: string;
     readonly layers: Readonly<
-      Record<LayerId, { readonly button: string; readonly tag: string; readonly tech: string; readonly caption: string }>
+      Record<LayerId, { readonly tag: string; readonly tech: string; readonly caption: string }>
     >;
   };
 
@@ -103,12 +105,17 @@ export interface Dictionary {
     readonly subtitle: string;
     readonly work: string;
     readonly education: string;
+    /** Rama de certificaciones en preparación (sin confirmar en el historial). */
+    readonly certifications: string;
+    readonly certsTitle: string;
+    readonly certsStatus: string;
+    readonly certsNote: string;
     readonly finalProject: string;
     readonly grade: string;
     readonly caseStudy: string;
     readonly thesis: string;
     readonly workItems: Readonly<
-      Record<WorkId, { readonly period: string; readonly role: string; readonly details: string; readonly pending?: string }>
+      Record<WorkId, { readonly period: string; readonly role: string; readonly details: string }>
     >;
     readonly educationItems: Readonly<
       Record<
@@ -134,6 +141,8 @@ export interface Dictionary {
     readonly basedInTag: string;
     readonly basedInValue: string;
     readonly localTime: string;
+    readonly languagesTag: string;
+    readonly languagesValue: string;
     readonly offKeyboardTag: string;
     readonly offKeyboardValue: string;
     readonly offKeyboardNote: string;
@@ -142,10 +151,6 @@ export interface Dictionary {
     readonly learningNote: string;
     readonly teamworkTag: string;
     readonly teamworkValue: string;
-    readonly photoPortraitLabel: string;
-    readonly photoPortraitAlt: string;
-    readonly photoDeskLabel: string;
-    readonly photoDeskAlt: string;
   };
 
   readonly contact: {
@@ -155,8 +160,6 @@ export interface Dictionary {
     readonly copyCta: string;
     readonly copiedCta: string;
     readonly copyError: string;
-    readonly photoLabel: string;
-    readonly photoAlt: string;
   };
 
   readonly projects: Readonly<Record<ProjectSlug, ProjectText>>;

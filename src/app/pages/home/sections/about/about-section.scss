@@ -1,5 +1,5 @@
-// Bloque BEM .about (bento)
-// Base 360: una columna; las celdas anchas/altas se activan desde 768.
+// Bloque BEM .about
+// Base 360: texto y datos apilados. Desde 992, texto a la izquierda y datos a la derecha.
 
 @use 'breakpoints' as bp;
 
@@ -8,38 +8,47 @@
 }
 
 .about {
-  &__bento {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
-    grid-auto-rows: minmax(var(--media-min-s), auto);
-    // dense: rellena los huecos que dejan las celdas anchas/altas
-    grid-auto-flow: dense;
-    gap: var(--space-16);
-  }
-
-  &__card {
+  &__layout {
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    gap: var(--space-12);
-    padding: var(--space-24);
-    border: var(--border-1) solid var(--color-line);
-    border-radius: var(--radius-18);
-    background-color: var(--color-surface);
+    gap: var(--space-40);
+  }
 
-    &--statement {
-      justify-content: center;
-      padding: var(--space-28);
-    }
-
-    &--accent {
-      border-color: transparent;
-      background-color: var(--color-accent-soft);
-    }
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
   }
 
   &__statement {
     max-width: var(--measure-s);
+    color: var(--color-ink);
+  }
+
+  &__paragraph {
+    max-width: var(--measure-m);
+    color: var(--color-muted);
+  }
+
+  &__photo {
+    width: 100%;
+    max-width: var(--portrait-max);
+    height: auto;
+    margin-top: var(--space-8);
+    border-radius: var(--radius-18);
+  }
+
+  &__facts {
+    margin: 0;
+    border-top: var(--border-1) solid var(--color-line);
+  }
+
+  &__fact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-block: var(--space-20);
+    border-bottom: var(--border-1) solid var(--color-line);
   }
 
   &__tag,
@@ -47,53 +56,32 @@
     color: var(--color-muted);
   }
 
-  // La nota secundaria baja al pie; etiqueta y valor quedan arriba
-  &__card > &__note:last-child {
-    margin-top: auto;
+  &__value {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
   }
 
-  &__value {
-    font-family: var(--font-body);
+  &__main {
+    font-weight: var(--fw-semibold);
   }
 
   &__time {
     font-variant-numeric: tabular-nums;
   }
-
-  &__media {
-    min-height: var(--media-min-s);
-  }
-
-  &__cell--tall.about__media {
-    min-height: var(--card-min);
-  }
 }
 
-// ≥ 576 — sin cambios (una columna)
+// >= 576 / >= 768: sin cambios (una columna)
 
-// ≥ 768 — el grid ya tiene 2+ columnas: activamos celdas anchas y altas
-@include bp.from(md) {
-  .about {
-    &__cell--wide {
-      grid-column: span 2;
-    }
-
-    &__cell--tall {
-      grid-row: span 2;
-    }
-
-    // Con 2 columnas cierra la última fila sin hueco
-    &__media--desk {
-      grid-column: 1 / -1;
-    }
-  }
-}
-
-// ≥ 992 — 3 columnas: el bento encaja en 3×3 y la foto vuelve a una celda
+// >= 992: dos columnas
 @include bp.from(lg) {
-  .about__media--desk {
-    grid-column: auto;
+  .about__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-64);
+    align-items: start;
   }
 }
 
-// ≥ 1200 / ≥ 1920 — sin cambios
+// >= 1200 / >= 1920: sin cambios (contenedor limitado)

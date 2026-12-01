@@ -1,32 +1,29 @@
 @let t = i18n.dict().contact;
-<section class="contact page-section" id="contact" aria-labelledby="contact-title">
+<section class="contact page-section surface-invert" id="contact" aria-labelledby="contact-title">
   <div class="contact__inner page-section__inner container">
-    <div class="contact__content reveal">
-      <h2 class="contact__title title_xl" id="contact-title">{{ t.title }}</h2>
-      <p class="contact__text body_regular_m">{{ t.text }}</p>
+    <h2 class="contact__title title_xl reveal" id="contact-title">{{ t.title }}</h2>
+    <p class="contact__text body_regular_l reveal">{{ t.text }}</p>
 
-      <div class="contact__actions">
-        <button type="button" class="btn-primary btn-primary--accent button_main" (click)="sendEmail()">
-          {{ t.emailCta }}
-        </button>
-        <button type="button" class="btn-ghost btn-ghost--soft button_main" (click)="copyEmail()">
-          {{ copied() ? t.copiedCta : t.copyCta }}
-        </button>
-        @for (link of social; track link.id) {
-          <a class="contact__social button_main" [href]="link.href" target="_blank" rel="noopener noreferrer me">
-            {{ link.label }} <span class="link-arrow link-arrow--out" aria-hidden="true">↗</span><span class="sr-only"> {{ i18n.dict().ui.opensNewTab }}</span>
-          </a>
-        }
-      </div>
-      <p class="sr-only" role="status" aria-live="polite">{{ status() }}</p>
-    </div>
+    <!-- El correo solo se compone en el navegador: el HTML prerenderizado no lo lleva entero -->
+    <button type="button" class="contact__email title_l reveal" (click)="sendEmail()">
+      @if (address(); as a) {
+        <!-- Corte opcional antes de la arroba para que quepa en 360 -->
+        {{ a.split('@')[0] }}<wbr />{{ '@' + a.split('@')[1] }}
+      } @else {
+        {{ t.emailCta }}
+      }
+    </button>
 
-    <div class="contact__media media-placeholder" role="img" [attr.aria-label]="t.photoAlt">
-      <svg class="media-placeholder__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-        <circle cx="12" cy="13" r="4"></circle>
-      </svg>
-      <span class="tag_s">{{ t.photoLabel }}</span>
+    <div class="contact__actions reveal">
+      <button type="button" class="btn-ghost button_main" (click)="copyEmail()">
+        {{ copied() ? t.copiedCta : t.copyCta }}
+      </button>
+      @for (link of social; track link.id) {
+        <a class="contact__social button_main" [href]="link.href" target="_blank" rel="noopener noreferrer me">
+          {{ link.label }} <span class="link-arrow link-arrow--out" aria-hidden="true">↗</span><span class="sr-only"> {{ i18n.dict().ui.opensNewTab }}</span>
+        </a>
+      }
     </div>
+    <p class="sr-only" role="status" aria-live="polite">{{ status() }}</p>
   </div>
 </section>

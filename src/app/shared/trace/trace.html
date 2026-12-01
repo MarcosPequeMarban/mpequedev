@@ -1,0 +1,50 @@
+<figure class="trace" [class.trace--static]="footprint()" [attr.aria-label]="label() ?? diagram().label">
+  <ng-container *ngTemplateOutlet="level; context: { $implicit: 0 }" />
+
+  @if (!footprint()) {
+    <figcaption class="trace__caption body_regular_s" id="trace-caption" aria-live="polite">{{ caption() }}</figcaption>
+  }
+</figure>
+
+<!-- Cada capa es una lista dentro de la anterior: el anidado es el propio dato -->
+<ng-template #level let-i>
+  @let layer = layers()[i];
+  <ol class="trace__level" [style.--depth]="i">
+    <li class="trace__item">
+      @if (footprint()) {
+        <div class="trace__bar" [class.is-off]="!layer.tech">
+          <span class="trace__tag tag_s">{{ layer.tag }}</span>
+          @if (layer.tech) {
+            <span class="trace__tech body_regular_m">{{ layer.tech }}</span>
+          } @else {
+            <span class="trace__tech body_regular_m" aria-hidden="true">–</span>
+          }
+        </div>
+      } @else {
+        <button
+          type="button"
+          class="trace__bar"
+          [class.is-active]="active() === layer.id"
+          [attr.aria-pressed]="active() === layer.id"
+          aria-describedby="trace-caption"
+          (click)="active.set(layer.id)"
+          (focus)="active.set(layer.id)"
+          (mouseenter)="active.set(layer.id)"
+        >
+          <span class="trace__tag tag_s">{{ layer.tag }}</span>
+          <span class="trace__tech body_regular_m">{{ layer.tech }}</span>
+        </button>
+      }
+      @if (i < layers().length - 1) {
+        <!-- Conector con dos puntos que bajan de una capa a la siguiente -->
+        <div class="trace__link" aria-hidden="true">
+          @if (!footprint() || layers()[i + 1].tech) {
+            <span class="trace__dot"></span>
+            <span class="trace__dot trace__dot--late"></span>
+          }
+        </div>
+        <ng-container *ngTemplateOutlet="level; context: { $implicit: i + 1 }" />
+      }
+    </li>
+  </ol>
+</ng-template>

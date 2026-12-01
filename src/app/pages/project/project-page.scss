@@ -36,6 +36,13 @@
     color: var(--color-muted);
   }
 
+  &__logo {
+    display: block;
+    width: auto;
+    height: var(--client-logo-l);
+    margin-bottom: var(--space-20);
+  }
+
   &__eyebrow {
     margin-bottom: var(--space-16);
     color: var(--color-accent);
@@ -45,6 +52,10 @@
     max-width: var(--measure-m);
     margin-top: var(--space-24);
     color: var(--color-body);
+  }
+
+  &__trace {
+    margin-top: var(--space-32);
   }
 
   &__meta {
@@ -188,14 +199,14 @@
   }
 }
 
-// ≥ 576 / ≥ 768 — más aire en la cabecera
+// >= 576 / >= 768: más aire en la cabecera
 @include bp.from(md) {
   .case__intro {
     padding-block: var(--space-64) var(--space-40);
   }
 }
 
-// ≥ 992 — lateral fijo (sticky) a la izquierda y contenido a la derecha
+// >= 992: lateral fijo (sticky) a la izquierda y contenido a la derecha
 @include bp.from(lg) {
   .case {
     &__body {
@@ -216,11 +227,11 @@
   }
 }
 
-// ≥ 1200 — cabecera con más aire
+// >= 1200: cabecera con más aire
 @include bp.from(xl) {
   .case__intro {
     padding-top: var(--space-80);
   }
 }
 
-// ≥ 1920 — sin cambios (contenedor limitado)
+// >= 1920: sin cambios (contenedor limitado)

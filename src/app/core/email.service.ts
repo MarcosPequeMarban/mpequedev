@@ -10,7 +10,8 @@ export class EmailService {
   private readonly doc = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
-  private address(): string {
+  /** Dirección completa; solo se llama en el navegador. */
+  address(): string {
     return [PERSON.email.user, PERSON.email.domain].join('@');
   }
 

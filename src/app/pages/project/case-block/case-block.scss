@@ -1,6 +1,8 @@
 // Bloque BEM .case-block (contenido de los casos de estudio)
 // Base 360: una columna. Galería y cifras usan flex-wrap y se reparten solas.
 
+@use 'breakpoints' as bp;
+
 :host {
   display: block;
 }
@@ -53,14 +55,30 @@
   }
 
   // --- Flujo (pasos con flechas) ---
+  // Flujo de trabajo. Base 360: pasos en columna con flecha hacia abajo
   &__flow {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-8);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  &__flow-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+
+    // Flecha decorativa (alineada con el texto del paso): el texto alternativo vacío
+    // evita que se lea en voz alta
+    &:not(:last-child)::after {
+      content: '↓' / '';
+      padding-left: var(--space-12);
+      color: var(--color-muted);
+    }
   }
 
   &__flow-step {
@@ -69,10 +87,6 @@
     border-radius: var(--radius-10);
     background-color: var(--color-surface);
     color: var(--color-ink);
-  }
-
-  &__flow-arrow {
-    color: var(--color-muted);
   }
 
   // --- Galería ---
@@ -198,4 +212,25 @@
   }
 }
 
-// ≥ 576 / 768 / 992 / 1200 / 1920 — sin media queries (flex-wrap reparte solo)
+// >= 576 / 768 / 992 / 1200 / 1920: sin media queries (flex-wrap reparte solo)
+
+// >= 768: flujo en fila; cada paso lleva su flecha a la derecha
+@include bp.from(md) {
+  .case-block__flow {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .case-block__flow-item {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-8);
+
+    &:not(:last-child)::after {
+      content: '→' / '';
+      padding-left: 0;
+    }
+  }
+}

@@ -1,4 +1,4 @@
-// Tecnologías agrupadas por capa.
+// Tecnologías agrupadas por capa, como lista de definiciones.
 
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
@@ -13,20 +13,25 @@ import { I18nService } from '../../../../core/i18n.service';
         <div class="stack__header page-section__title">
           <h2 class="title_l reveal" id="stack-title">{{ t.title }} <span class="page-section__title-sub">{{ t.subtitle }}</span></h2>
         </div>
-        <ul class="stack__grid">
+        <!-- Agrupado como la traza del hero: interfaz, API, datos y lo que los rodea -->
+        <dl class="stack__list">
           @for (group of t.groups; track group.tag) {
-            <li class="stack__card lift reveal">
-              <p class="stack__tag tag_s">{{ group.tag }}</p>
-              <p class="stack__title body_regular_l">{{ group.title }}</p>
-              <p class="stack__detail body_regular_s">{{ group.detail }}</p>
-            </li>
+            <div class="stack__row reveal">
+              <dt class="stack__tag tag_s">{{ group.tag }}</dt>
+              <dd class="stack__value">
+                <span class="stack__title body_regular_l">{{ group.title }}</span>
+                <span class="stack__detail body_regular_s">{{ group.detail }}</span>
+              </dd>
+            </div>
           }
-          <li class="stack__card stack__card--wide lift reveal">
-            <p class="stack__tag tag_s">{{ t.extra.tag }}</p>
-            <p class="stack__title body_regular_l">{{ t.extra.title }}</p>
-            <p class="stack__detail body_regular_s">{{ t.extra.detail }}</p>
-          </li>
-        </ul>
+          <div class="stack__row reveal">
+            <dt class="stack__tag tag_s">{{ t.extra.tag }}</dt>
+            <dd class="stack__value">
+              <span class="stack__title body_regular_l">{{ t.extra.title }}</span>
+              <span class="stack__detail body_regular_s">{{ t.extra.detail }}</span>
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
   `,

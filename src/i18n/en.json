@@ -58,6 +58,7 @@
       "onThisPage": "On this page",
       "nextProject": "Next project",
       "nextProjectLabel": "Next project",
+      "footprint": "Layers this project touches",
       "titleLabel": "Case study"
     },
     "projects": {
@@ -81,29 +82,26 @@
     "eyebrow": "Full-Stack Developer · Salamanca, Spain",
     "title": "I build software, from the interface to the data.",
     "lead": "I'm Marcos Peque Marbán, a software developer at NTT DATA in Salamanca, Spain. I work with a full view of the system: I understand how a Java and Spring Boot back end fits with interfaces in Angular, Liferay and Android to build solid, maintainable solutions.",
-    "leadMore": "I'm driven by growing as a developer, sharpening my technical skills and adapting to different contexts and projects, always with good practices and a will to keep learning. Away from the keyboard, football, the gym and boxing have taught me discipline and consistency.",
+    "leadMore": "I'm driven by growing as a developer, sharpening my technical skills and adapting to different contexts and projects, always with good practices and a will to keep learning. Away from the keyboard, football and the gym have taught me discipline and consistency.",
     "photoAlt": "Portrait of Marcos Peque Marbán",
     "primaryCta": "See projects",
-    "secondaryCta": "Get in touch"
+    "secondaryCta": "Get in touch",
+    "cvCta": "Download CV"
   },
   "diagram": {
     "label": "How I work across layers: interface, API and data",
-    "groupLabel": "Highlight a layer",
     "layers": {
       "fe": {
-        "button": "Frontend",
         "tag": "01 · INTERFACE",
         "tech": "Angular · Liferay · HTML/CSS · Android",
-        "caption": "Interface: what people see and use — Angular apps, Liferay portals and Android screens."
+        "caption": "Interface: what people see and use, like Angular apps, Liferay portals and Android screens."
       },
       "be": {
-        "button": "Backend",
         "tag": "02 · API & LOGIC",
         "tech": "Java · Spring Boot · Microservices",
         "caption": "API and logic: business rules, REST APIs and microservices in Java with Spring Boot."
       },
       "db": {
-        "button": "Data",
         "tag": "03 · DATA",
         "tech": "SQL · PL/SQL · MongoDB · Room",
         "caption": "Data: modelling and queries with SQL, PL/SQL, MongoDB and Room on Android."
@@ -114,6 +112,10 @@
     "title": "Experience & education.",
     "work": "Work",
     "education": "Education",
+    "certifications": "Certifications",
+    "certsTitle": "Certifications in progress",
+    "certsStatus": "In progress",
+    "certsNote": "I'm training for them thanks to NTT DATA. I use generative AI tools in my day-to-day work as a developer.",
     "finalProject": "Final project",
     "grade": "grade",
     "caseStudy": "Case study",
@@ -154,11 +156,6 @@
     "title": "Stack.",
     "groups": [
       {
-        "tag": "BACKEND",
-        "title": "Java · Spring Boot",
-        "detail": "Business logic, REST APIs and microservices."
-      },
-      {
         "tag": "FRONTEND",
         "title": "Angular · Liferay",
         "detail": "HTML5 · CSS3 · JavaScript · Node. Corporate portals."
@@ -169,9 +166,14 @@
         "detail": "Java · Room · MVVM · XML."
       },
       {
+        "tag": "BACKEND",
+        "title": "Java · Spring Boot",
+        "detail": "Business logic, REST APIs and microservices."
+      },
+      {
         "tag": "DATA",
         "title": "SQL · PL/SQL",
-        "detail": "MongoDB · XML."
+        "detail": "MySQL · MongoDB · XML."
       },
       {
         "tag": "TOOLS",
@@ -193,23 +195,21 @@
   },
   "about": {
     "title": "About.",
-    "statement": "I like to understand the full context of a project — not just close tasks, but why each technical decision is made and how it affects the whole system.",
+    "statement": "I like to understand the full context of a project. Not just closing tasks, but knowing why each technical decision is made and how it affects the whole system.",
     "statementNote": "I value clear, well-structured solutions that other people can work on comfortably.",
     "basedInTag": "BASED IN",
     "basedInValue": "Salamanca, Spain",
     "localTime": "Local time",
+    "languagesTag": "LANGUAGES",
+    "languagesValue": "Spanish (native) · English (B2) · French (basic)",
     "offKeyboardTag": "OFF THE KEYBOARD",
-    "offKeyboardValue": "Football · Gym · Boxing",
+    "offKeyboardValue": "Football · Gym · Investments",
     "offKeyboardNote": "Discipline and consistency I bring to work.",
     "learningTag": "ALWAYS LEARNING",
     "learningValue": "Software · Languages · Finance",
     "learningNote": "I want an environment where I can grow, add value and learn from real projects.",
     "teamworkTag": "TEAMWORK",
     "teamworkValue": "Empathy and communication are key. I like building a good atmosphere and trust.",
-    "photoPortraitLabel": "NEW PHOTO · portrait · smart · 4:5",
-    "photoPortraitAlt": "Photo placeholder: professional portrait, business attire",
-    "photoDeskLabel": "NEW PHOTO · working at desk · 16:9",
-    "photoDeskAlt": "Photo placeholder: working at the desk, landscape",
     "subtitle": "How I work and what drives me."
   },
   "contact": {
@@ -218,9 +218,7 @@
     "emailCta": "Email me",
     "copyCta": "Copy email",
     "copiedCta": "Email copied",
-    "copyError": "Could not copy. Use the email button instead.",
-    "photoLabel": "NEW PHOTO · smiling · 4:5",
-    "photoAlt": "Photo placeholder: approachable portrait"
+    "copyError": "Could not copy. Use the email button instead."
   },
   "projects": {
     "healthy-wallet": {
@@ -417,7 +415,7 @@
                 },
                 {
                   "value": "[#]",
-                  "label": "[PENDING: a real figure — screens, tests, entities…]",
+                  "label": "[PENDING: a real figure (screens, tests, entities…)]",
                   "pending": true
                 }
               ]
@@ -468,8 +466,10 @@
         "CSS",
         "Angular",
         "Node",
+        "Spring Boot",
         "Microservices",
         "REST APIs",
+        "MySQL",
         "Jira",
         "Figma"
       ],
@@ -527,14 +527,13 @@
               "steps": [
                 "Task · Jira",
                 "Design · Figma",
-                "Build · Liferay, Angular, microservices",
-                "Review · pre-production",
-                "Release · production"
+                "Build · Liferay / Angular",
+                "Testing",
+                "Environment alignment",
+                "Pre-production",
+                "Client review",
+                "Release to production"
               ]
-            },
-            {
-              "type": "pending",
-              "text": "[CONFIRM: this flow matches how the team worked]"
             }
           ]
         },
@@ -545,12 +544,31 @@
             {
               "type": "p",
               "text": [
-                "Good practices and teamwork in a professional environment."
+                "My first project at this scale, for a large and demanding client. What I'm learning most:"
               ]
             },
             {
-              "type": "pending",
-              "text": "[PENDING: 2–3 concrete lessons in your words]"
+              "type": "ul",
+              "items": [
+                [
+                  {
+                    "strong": "SEO and GEO."
+                  },
+                  " Visibility of a large corporate website in search engines and AI assistants."
+                ],
+                [
+                  {
+                    "strong": "Working for a major client."
+                  },
+                  " Its standards, the environments, the reviews and production releases on fixed dates."
+                ],
+                [
+                  {
+                    "strong": "Ongoing training."
+                  },
+                  " Thanks to the company, I'm training for three certifications: AWS Certified Cloud Practitioner, GitHub Copilot (GH‑300) and Microsoft Azure AI Fundamentals (AI‑901)."
+                ]
+              ]
             }
           ]
         }
@@ -595,10 +613,12 @@
         "Vanilla JS",
         "WordPress (custom theme)",
         "PHP 8.2",
+        "MySQL",
         "Schema.org / JSON-LD",
         "Technical SEO · GEO",
         "WCAG AA",
-        "WooCommerce"
+        "WooCommerce",
+        "Local · AdminNeo"
       ],
       "sections": [
         {
@@ -701,13 +721,6 @@
             {
               "type": "gallery",
               "items": [
-                {
-                  "kind": "code",
-                  "label": "CODE · ~15–20 lines · syntax-highlighted",
-                  "alt": "Code placeholder: excerpt of the :root design tokens or the JSON-LD for both shops",
-                  "pending": "[PENDING: real snippet from the theme — :root tokens or JSON-LD of both shops]",
-                  "caption": "From the theme's source."
-                },
                 {
                   "kind": "screen",
                   "label": "MOBILE · home page",

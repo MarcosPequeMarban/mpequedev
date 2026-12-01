@@ -72,6 +72,7 @@
     font-family: var(--font-heading);
     font-size: var(--fs-brand-s);
     font-weight: var(--fw-bold);
+    font-stretch: var(--fstretch-condensed);
     color: var(--color-ink);
     text-decoration: none;
 
@@ -216,12 +217,13 @@
   }
 }
 
-// ≥ 576 — logo y nombre a tamaño completo
+// >= 576: logo y nombre a tamaño completo
 @include bp.from(sm) {
   .site-header__brand {
     --logo-size: var(--logo-size-l);
 
     font-size: var(--fs-brand);
+    font-stretch: var(--fstretch-normal);
   }
 
   .site-header.is-scrolled .site-header__inner {
@@ -230,16 +232,16 @@
   }
 }
 
-// ≥ 768 — sin cambios
+// >= 768: sin cambios
 
-// ≥ 992 — aparece el botón del menú de comandos (teclado físico)
+// >= 992: aparece el botón del menú de comandos (teclado físico)
 @include bp.from(lg) {
   .site-header__palette-button {
     display: inline-flex;
   }
 }
 
-// ≥ 1200 — navegación e idiomas en línea (en 992 no caben los textos en ES/DE/FR)
+// >= 1200: navegación e idiomas en línea (en 992 no caben los textos en ES/DE/FR)
 @include bp.from(xl) {
   .site-header {
     &__inner {
@@ -282,4 +284,4 @@
   }
 }
 
-// ≥ 1920 — sin cambios
+// >= 1920: sin cambios

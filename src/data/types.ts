@@ -1,5 +1,7 @@
 // Tipos de contenido compartidos.
 
+import type { LayerId } from '../i18n/dictionary';
+
 /** Texto enriquecido sin innerHTML: segmentos de texto, código o negrita. */
 export type RichSegment = string | { readonly code: string } | { readonly strong: string };
 export type Rich = readonly RichSegment[];
@@ -103,5 +105,9 @@ export interface ProjectCase extends Omit<ProjectText, 'links'> {
   readonly slug: string;
   readonly year: string;
   readonly next: string;
+  /** Proyecto principal del Home. */
+  readonly primary: boolean;
+  readonly logo: { readonly src: string; readonly width: number; readonly height: number } | null;
+  readonly layers: Partial<Record<LayerId, readonly string[]>>;
   readonly links: readonly ResolvedLink[];
 }

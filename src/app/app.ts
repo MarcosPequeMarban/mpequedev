@@ -1,8 +1,16 @@
-// Shell: skip link, header, <main>, footer y menú de comandos.
+// Shell: skip link, header, <main>, footer, menú de comandos y analítica.
 
-import { ChangeDetectionStrategy, Component, ElementRef, inject, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  afterNextRender,
+  inject,
+  viewChild,
+} from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+import { AnalyticsService } from './core/analytics.service';
 import { I18nService } from './core/i18n.service';
 import { CommandPalette } from './shared/command-palette/command-palette';
 import { CursorFollower } from './shared/cursor/cursor-follower';
@@ -19,6 +27,12 @@ import { SiteHeader } from './shared/site-header/site-header';
 export class App {
   protected readonly i18n = inject(I18nService);
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
+
+  constructor() {
+    // Tras el primer render: la analítica nunca retrasa la carga de la página
+    const analytics = inject(AnalyticsService);
+    afterNextRender(() => analytics.init());
+  }
 
   /** Salta al contenido sin cambiar la URL (evita navegar con href="#…"). */
   protected skipToContent(event: Event): void {

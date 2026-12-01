@@ -5,7 +5,7 @@ import { copyFile, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { DEFAULT_LANG, LANGS, type Lang, localizedPath } from '../src/data/languages.ts';
-import { EDUCATION, WORK } from '../src/data/experience.ts';
+import { CERTIFICATIONS, EDUCATION, WORK } from '../src/data/experience.ts';
 import { PROJECTS } from '../src/data/projects.ts';
 import { PERSON, SITE, SOCIAL } from '../src/data/site.ts';
 
@@ -88,6 +88,8 @@ async function main(): Promise<void> {
     `- Name: ${PERSON.name} (also written ${PERSON.alternateNames.join(', ')})`,
     `- Role: ${en.meta.jobTitle} at ${PERSON.worksFor}`,
     `- Location: ${PERSON.city}, Spain`,
+    `- Languages: ${en.about.languagesValue}`,
+    `- Certifications (in progress): ${CERTIFICATIONS.join(', ')}`,
     `- Website: ${SITE.url}/`,
     ...SOCIAL.map((s) => `- ${s.label}: ${s.href}`),
     '',
@@ -143,7 +145,7 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  console.log(`✔ postbuild: sitemap (${urls.length} URLs), robots.txt, llms.txt, 404.html y CSP verificada.`);
+  console.log(`postbuild ok: sitemap (${urls.length} URLs), robots.txt, llms.txt, 404.html y CSP verificada.`);
 }
 
 await main();

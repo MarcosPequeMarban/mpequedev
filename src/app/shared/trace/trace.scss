@@ -1,0 +1,185 @@
+// Bloque BEM .trace
+// Base 360: barras apiladas con una sangría corta y una guía a la izquierda.
+// Desde 768 cada capa se estrecha dentro de la anterior, como una traza.
+
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.trace {
+  margin: 0;
+  padding: var(--space-20);
+  border: var(--border-1) solid var(--color-line);
+  border-radius: var(--radius-20);
+  background-color: var(--color-surface);
+
+  &__level {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    // Capa hija: sangría con la línea de la capa que la contiene
+    .trace__level {
+      padding-left: var(--trace-indent);
+      border-left: var(--border-2) solid var(--color-line);
+    }
+  }
+
+  &__bar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    width: 100%;
+    min-height: var(--touch-min);
+    padding: var(--space-14) var(--space-18);
+    border: var(--border-1-5) solid var(--color-line);
+    border-radius: var(--radius-14);
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition:
+      border-color var(--duration-base) var(--ease-standard),
+      background-color var(--duration-base) var(--ease-standard);
+
+    &:hover {
+      border-color: var(--color-ink);
+    }
+
+    &.is-active {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent-soft);
+    }
+  }
+
+  // Huella de un caso: barras fijas; las que toca, en verde; las que no, atenuadas
+  &--static &__bar {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-soft);
+    cursor: default;
+
+    &.is-off {
+      border-style: dashed;
+      border-color: var(--color-line-strong);
+      background-color: transparent;
+      color: var(--color-muted);
+    }
+  }
+
+  &__tag {
+    color: var(--color-muted);
+  }
+
+  &__tech {
+    font-weight: var(--fw-semibold);
+  }
+
+  // Conector vertical entre una capa y la que contiene
+  &__link {
+    position: relative;
+    width: var(--border-2);
+    height: var(--flow-line-height);
+    margin-inline: auto;
+    background-color: var(--color-line);
+  }
+
+  &__dot {
+    position: absolute;
+    top: 0;
+    left: var(--dot-offset);
+    width: var(--dot-size);
+    height: var(--dot-size);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    animation: trace-flow var(--duration-flow) linear infinite;
+    // Empieza a fluir cuando las barras ya están dibujadas
+    animation-delay: var(--delay-flow-start);
+
+    &--late {
+      animation-delay: calc(var(--delay-flow-start) + var(--delay-flow));
+    }
+  }
+
+  &__caption {
+    max-width: var(--measure-m);
+    margin-top: var(--space-16);
+    color: var(--color-muted);
+  }
+}
+
+// Entrada al cargar: cada barra se dibuja desde la izquierda, una tras otra
+@media (prefers-reduced-motion: no-preference) {
+  .trace__bar {
+    animation: trace-draw var(--duration-enter) var(--ease-standard) both;
+    animation-delay: calc(var(--depth, 0) * var(--stagger));
+  }
+}
+
+@keyframes trace-flow {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  15%,
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(var(--flow-travel));
+    opacity: 0;
+  }
+}
+
+// Movimiento reducido: puntos quietos y visibles, uno arriba y otro abajo
+@media (prefers-reduced-motion: reduce) {
+  .trace__dot {
+    animation: none;
+
+    &--late {
+      top: auto;
+      bottom: 0;
+    }
+  }
+}
+
+@keyframes trace-draw {
+  from {
+    clip-path: inset(0 100% 0 0 round var(--radius-14));
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round var(--radius-14));
+  }
+}
+
+// >= 576: sin cambios
+
+// >= 768: anidado real, cada capa más estrecha y centrada en la anterior
+@include bp.from(md) {
+  .trace {
+    padding: var(--space-24);
+
+    &__level .trace__level {
+      padding-inline: var(--trace-inset);
+      border-left: 0;
+    }
+
+    &__bar {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-16);
+    }
+
+    &__tech {
+      text-align: end;
+    }
+  }
+}
+
+// >= 992 / >= 1200 / >= 1920: sin cambios (contenedor limitado)

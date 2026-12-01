@@ -23,6 +23,8 @@ export const PERSON = {
   city: 'Salamanca',
   countryCode: 'ES',
   timeZone: 'Europe/Madrid',
+  /** Idiomas que habla (para Person.knowsLanguage). */
+  languages: ['es', 'en', 'fr'],
   photo: {
     /** Fuente original (PNG) y formatos modernos generados. */
     png: '/branding/FotoCurriculum.png',
@@ -44,6 +46,10 @@ export const PERSON = {
    * (protección básica contra spam). Se compone solo al hacer clic.
    */
   email: { user: 'mpequedev', domain: 'hotmail.com' },
+  /** Ruta del CV en PDF dentro de /public; null oculta el botón de descarga. */
+  cv: null as string | null,
+  /** Foto opcional para Sobre mí; null no muestra nada (sin huecos de relleno). */
+  aboutPhoto: null as { readonly src: string; readonly width: number; readonly height: number } | null,
 } as const;
 
 export interface SocialLink {

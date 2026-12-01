@@ -4,7 +4,56 @@
     <h2 class="page-section__title title_l reveal" id="projects-title">{{ t.projects.title }} <span class="page-section__title-sub">{{ t.projects.subtitle }}</span></h2>
 
     <div class="projects__list">
-      @for (card of cards(); track card.project.slug) {
+      @if (leadCard(); as card) {
+        @let project = card.project;
+        <article class="projects__card projects__card--lead lift reveal" [attr.aria-labelledby]="'project-' + project.slug">
+          <div class="projects__body">
+            <ul class="projects__badges chip-list" [attr.aria-label]="t.projects.highlights">
+              @for (badge of card.badges; track badge.label) {
+                <li class="chip" [class.chip--accent]="badge.tone === 'accent'" [class.chip--muted]="badge.tone === 'muted'">
+                  {{ badge.label }}
+                </li>
+              }
+            </ul>
+            <h3 class="projects__title title_l" [id]="'project-' + project.slug">{{ project.title }}</h3>
+            <p class="projects__summary body_regular_l">{{ project.homeSummary }}</p>
+            <ul class="chip-list" [attr.aria-label]="t.projects.stack">
+              @for (chip of card.chips; track chip) {
+                <li class="chip">{{ chip }}</li>
+              }
+            </ul>
+            <div class="projects__links button_main">
+              <a class="projects__link projects__link--accent" [routerLink]="i18n.link('/projects/' + project.slug)">
+                {{ t.projects.readCase }} <span class="link-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Sin capturas: los datos del proyecto ocupan el lugar de la imagen -->
+          <div class="projects__facts-panel">
+            @if (project.logo; as logo) {
+              <img class="projects__logo" [src]="logo.src" alt="" [width]="logo.width" [height]="logo.height" loading="lazy" decoding="async" />
+            }
+            <dl class="projects__facts">
+              @for (item of project.meta; track item.label) {
+                <div class="projects__fact">
+                  <dt class="projects__fact-label tag_s">{{ item.label }}</dt>
+                  <dd class="projects__fact-value body_regular_m">{{ item.value }}</dd>
+                </div>
+              }
+            </dl>
+            <p class="projects__private tag_s">
+              <svg class="projects__private-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+              {{ t.projects.confidential }}
+            </p>
+          </div>
+        </article>
+      }
+
+      @for (card of otherCards(); track card.project.slug) {
         @let project = card.project;
         <article class="projects__card lift reveal" [attr.aria-labelledby]="'project-' + project.slug">
           <div class="projects__body">

@@ -3,65 +3,77 @@
   <div class="page-section__inner container">
     <h2 class="page-section__title title_l reveal" id="experience-title">{{ t.title }} <span class="page-section__title-sub">{{ t.subtitle }}</span></h2>
 
-    <div class="experience__columns">
-      <div class="experience__column">
-        <h3 class="experience__heading tag_m">{{ t.work }}</h3>
-        <ol class="experience__timeline">
-          @for (item of content.work(); track item.id) {
-            <li
-              class="experience__entry reveal"
-              [class.experience__entry--head]="!item.end"
-              [class.experience__entry--branch]="item.lane === 'branch'"
-            >
-              @if (item.lane === 'branch') {
-                <span class="experience__fork" aria-hidden="true"></span>
-              }
-              <p class="experience__period tag_s">
-                <time [attr.datetime]="item.start">{{ item.period }}</time>
-                @if (!item.end) {
-                  <span class="experience__ref" aria-hidden="true">HEAD</span>
-                }
-                @if (item.pending) {
-                  <span class="experience__pending"> {{ item.pending }}</span>
-                }
-              </p>
-              <h4 class="experience__role title_xs">{{ item.role }} · {{ item.org }}</h4>
-              <p class="experience__details body_regular_m">{{ item.details }}</p>
-            </li>
-          }
-        </ol>
-      </div>
+    <!-- Leyenda de las ramas, de la raíz a la más reciente (decorativa: cada entrada nombra la suya) -->
+    <ul class="experience__legend tag_m" aria-hidden="true">
+      <li class="experience__legend-item experience__legend-item--edu">{{ t.education }}</li>
+      <li class="experience__legend-item experience__legend-item--work">{{ t.work }}</li>
+      <li class="experience__legend-item experience__legend-item--certs">{{ t.certifications }}</li>
+    </ul>
 
-      <div class="experience__column">
-        <h3 class="experience__heading tag_m">{{ t.education }}</h3>
-        <ol class="experience__timeline">
-          @for (item of content.education(); track item.id) {
-            <li class="experience__entry reveal">
-              <p class="experience__period tag_s">
-                <time [attr.datetime]="item.start">{{ item.period }}</time>
-                @if (item.city) {
-                  · {{ item.city }}
-                }
-              </p>
-              <h4 class="experience__role title_xs">{{ item.title }}</h4>
-              <p class="experience__details body_regular_m">{{ item.school }}. {{ item.details }}</p>
-
-              @if (item.highlight; as h) {
-                <div class="experience__highlight">
-                  <p class="experience__highlight-text body_regular_s">
-                    <strong class="experience__strong">{{ t.finalProject }}:</strong>
-                    {{ h.project }} · {{ t.grade }} <strong class="experience__strong">{{ item.grade }}</strong>
-                  </p>
-                  <span class="experience__highlight-links button_main">
-                    <a class="experience__link" [routerLink]="i18n.link('/projects/' + h.caseSlug)">{{ t.caseStudy }}</a>
-                    <a class="experience__link" [href]="h.thesisHref" type="application/pdf">{{ t.thesis }}</a>
-                  </span>
-                </div>
-              }
-            </li>
+    <!-- Cambios sin confirmar: certificaciones en camino, por encima de HEAD -->
+    <div class="experience__staging reveal" [style.--head-lane]="headLane()">
+      <p class="experience__period tag_s">
+        <span class="sr-only">{{ t.certifications }}: </span>
+        <span class="experience__ref experience__ref--uncommitted" aria-hidden="true">uncommitted</span>
+        {{ t.certsStatus }}
+      </p>
+      <div class="experience__body">
+        <h3 class="experience__role title_xs">{{ t.certsTitle }}</h3>
+        <ul class="experience__certs body_regular_m">
+          @for (cert of certifications; track cert) {
+            <li class="experience__cert">{{ cert }}</li>
           }
-        </ol>
+        </ul>
+        <p class="experience__details body_regular_s">{{ t.certsNote }}</p>
       </div>
     </div>
+
+    <ol class="experience__graph">
+      @for (entry of entries(); track entry.id) {
+        <li
+          class="experience__entry reveal"
+          [class.experience__entry--edu]="entry.lane === 'edu'"
+          [class.experience__entry--head]="entry.head"
+          [style.--lane]="entry.graphLane"
+        >
+          <!-- Trozos de rama que pasan por esta fila (decorativos) -->
+          @for (line of entry.lines; track $index) {
+            <span
+              class="experience__line"
+              [class.experience__line--edu]="line.color === 'edu'"
+              [class.experience__line--from-node]="line.kind === 'from-node'"
+              [class.experience__line--to-node]="line.kind === 'to-node'"
+              [class.experience__line--elbow]="line.kind === 'elbow'"
+              [class.experience__line--merge]="line.kind === 'merge'"
+              [style.--lane]="line.lane"
+              [style.--from-lane]="line.from"
+              aria-hidden="true"
+            ></span>
+          }
+          <p class="experience__period tag_s">
+            <span class="sr-only">{{ entry.lane === 'work' ? t.work : t.education }}: </span>
+            <time [attr.datetime]="entry.start">{{ entry.period }}</time>
+            @if (entry.head) {
+              <span class="experience__ref" aria-hidden="true">HEAD</span>
+            }
+            @if (entry.place) {
+              · {{ entry.place }}
+            }
+          </p>
+          <div class="experience__body">
+            <h3 class="experience__role title_xs">{{ entry.title }}</h3>
+            <p class="experience__details body_regular_m">{{ entry.details }}</p>
+
+            @if (entry.highlight; as h) {
+              <p class="experience__tfg body_regular_s">
+                <span>{{ t.finalProject }}: {{ h.project }} · {{ t.grade }} <strong class="experience__strong">{{ h.grade }}</strong></span>
+                <a class="experience__link" [routerLink]="i18n.link('/projects/' + h.caseSlug)">{{ t.caseStudy }}</a>
+                <a class="experience__link" [href]="h.thesisHref" type="application/pdf">{{ t.thesis }}</a>
+              </p>
+            }
+          </div>
+        </li>
+      }
+    </ol>
   </div>
 </section>

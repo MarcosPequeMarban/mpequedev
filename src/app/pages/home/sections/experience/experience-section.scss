@@ -1,5 +1,7 @@
 // Bloque BEM .experience
-// Base 360: trabajo y formación apilados; timeline como git graph.
+// Base 360: git graph con ramas hijas: formación es la principal, cada etapa de prácticas
+// abre una rama desde su curso, el empleo sigue la suya y las certificaciones salen de HEAD.
+// Desde 992 la fecha pasa a su propia columna, como un git log.
 
 @use 'breakpoints' as bp;
 
@@ -8,63 +10,162 @@
 }
 
 .experience {
-  &__columns {
+  --node-center: calc(var(--space-4) + var(--node-size) / 2); // altura del centro del nodo
+  --graph-indent: calc(var(--lane-offset) * 2 + var(--node-size) + var(--space-20));
+  --graph-gap: var(--space-32);
+
+  &__legend {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-48);
-  }
-
-  &__column {
-    min-width: 0;
-  }
-
-  &__heading {
-    margin-bottom: var(--space-24);
+    flex-wrap: wrap;
+    gap: var(--space-8) var(--space-24);
+    margin: 0 0 var(--space-32);
+    padding: 0;
+    list-style: none;
     color: var(--color-muted);
   }
 
-  // Git graph: línea principal (main), cada etapa es un commit
-  &__timeline {
-    --graph-x: calc(var(--node-size) / 2 - var(--border-1)); // eje de main
-    --graph-gap: var(--space-32);
+  &__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
 
+    &::before {
+      content: '';
+      width: var(--node-size);
+      height: var(--node-size);
+      border: var(--border-2) solid var(--color-accent);
+      border-radius: var(--radius-round);
+    }
+
+    &--edu::before {
+      border-color: var(--color-lane-edu);
+    }
+
+    &--certs::before {
+      border-style: dashed;
+      border-color: var(--color-pending);
+    }
+  }
+
+  // Certificaciones: nodo hueco discontinuo en la tercera rama y un trazo
+  // discontinuo que baja y se une a la rama de trabajo, justo encima de HEAD
+  &__staging {
     position: relative;
+    margin-bottom: var(--graph-gap);
+    padding-left: var(--graph-indent);
+
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: var(--z-raised);
+      top: var(--space-4);
+      left: calc(var(--lane-offset) * (var(--head-lane, 0) + 1));
+      width: var(--node-size);
+      height: var(--node-size);
+      border: var(--border-2) dashed var(--color-pending);
+      border-radius: var(--radius-round);
+      background-color: var(--color-bg);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: calc(var(--space-4) + var(--node-size) / 2);
+      // Baja hasta la altura del nodo de HEAD, en la primera fila de la lista
+      bottom: calc((var(--graph-gap) + var(--space-4) + var(--node-size) / 2) * -1);
+      left: calc(var(--lane-offset) * var(--head-lane, 0) + var(--node-size));
+      width: calc(var(--lane-offset) - var(--node-size) / 2 + var(--border-1));
+      border-right: var(--border-2) dashed var(--color-pending);
+      border-bottom: var(--border-2) dashed var(--color-pending);
+      border-bottom-right-radius: var(--radius-14);
+    }
+  }
+
+  &__certs {
+    margin: var(--space-4) 0 0;
+    padding-left: var(--space-20);
+  }
+
+  &__cert {
+    margin-top: var(--space-2);
+  }
+
+  &__graph {
     display: flex;
     flex-direction: column;
     gap: var(--graph-gap);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
 
-    // main: línea base y trazo verde que se dibuja con el scroll
-    &::before,
-    &::after {
-      content: '';
-      position: absolute;
-      top: var(--space-6);
-      bottom: 0;
-      left: var(--graph-x);
-      width: var(--border-2);
-      background-color: var(--color-line);
+  // Trozo de rama dentro de una fila. --lane lo pone la plantilla (0 = rama principal)
+  &__line {
+    --x: calc(var(--lane-offset) * var(--lane) + var(--node-size) / 2 - var(--border-1));
+
+    position: absolute;
+    top: 0;
+    bottom: calc(var(--graph-gap) * -1); // cubre el hueco hasta la fila siguiente
+    left: var(--x);
+    width: var(--border-2);
+    background-color: var(--color-accent);
+
+    &--edu {
+      --line-color: var(--color-lane-edu);
+
+      background-color: var(--color-lane-edu);
     }
 
-    &::after {
-      background-color: var(--color-accent);
-      transform-origin: top;
+    // Commit más reciente de la rama: la línea nace en su nodo
+    &--from-node {
+      top: var(--node-center);
+    }
+
+    // Commit más antiguo de una rama sin madre: la línea muere en su nodo
+    &--to-node {
+      bottom: auto;
+      height: var(--node-center);
+    }
+
+    // Nacimiento de una rama hija: sale del nodo madre hacia la derecha y sube (┘)
+    &--elbow {
+      --from-x: calc(var(--lane-offset) * var(--from-lane) + var(--node-size));
+
+      bottom: auto;
+      left: var(--from-x);
+      width: calc(var(--x) - var(--from-x) + var(--border-2));
+      height: calc(var(--node-center) + var(--border-1));
+      border-right: var(--border-2) solid var(--line-color, var(--color-accent));
+      border-bottom: var(--border-2) solid var(--line-color, var(--color-accent));
+      border-bottom-right-radius: var(--radius-14);
+      background-color: transparent;
+    }
+
+    // Merge: la rama hija sube desde abajo y entra por la derecha en el nodo de destino (┐)
+    &--merge {
+      --from-x: calc(var(--lane-offset) * var(--from-lane) + var(--node-size));
+
+      top: calc(var(--node-center) - var(--border-1));
+      left: var(--from-x);
+      width: calc(var(--x) - var(--from-x) + var(--border-2));
+      border-top: var(--border-2) solid var(--line-color, var(--color-accent));
+      border-right: var(--border-2) solid var(--line-color, var(--color-accent));
+      border-top-right-radius: var(--radius-14);
+      background-color: transparent;
     }
   }
 
   &__entry {
     position: relative;
-    padding-left: calc(var(--node-size) + var(--space-20));
+    padding-left: var(--graph-indent);
 
-    // Commit
+    // Commit en su carril
     &::before {
       content: '';
       position: absolute;
       z-index: var(--z-raised);
       top: var(--space-4);
-      left: 0;
+      left: calc(var(--lane-offset) * var(--lane, 0));
       width: var(--node-size);
       height: var(--node-size);
       border: var(--border-2) solid var(--color-accent);
@@ -72,45 +173,15 @@
       background-color: var(--color-bg);
     }
 
+    &--edu::before {
+      border-color: var(--color-lane-edu);
+    }
+
     // Puesto actual: commit relleno (HEAD)
     &--head::before {
       background-color: var(--color-accent);
       box-shadow: 0 0 0 var(--space-4) var(--color-accent-soft);
     }
-
-    // Rama: sale de main por debajo y se fusiona en el commit de arriba
-    &--branch {
-      padding-left: calc(var(--lane-offset) + var(--node-size) + var(--space-20));
-
-      &::before {
-        left: var(--lane-offset);
-      }
-
-      // Fusión con main (┐ hacia arriba)
-      &::after {
-        content: '';
-        position: absolute;
-        top: calc(var(--graph-gap) / -2);
-        left: var(--graph-x);
-        width: var(--lane-offset);
-        height: calc(var(--graph-gap) / 2 + var(--space-4) + var(--node-size) / 2);
-        border-top: var(--border-2) solid var(--color-accent);
-        border-right: var(--border-2) solid var(--color-accent);
-        border-top-right-radius: var(--radius-14);
-      }
-    }
-  }
-
-  // Salida de la rama desde main (┘ hacia abajo)
-  &__fork {
-    position: absolute;
-    top: calc(var(--space-4) + var(--node-size) / 2);
-    bottom: calc(var(--graph-gap) / -2);
-    left: var(--graph-x);
-    width: var(--lane-offset);
-    border-right: var(--border-2) solid var(--color-accent);
-    border-bottom: var(--border-2) solid var(--color-accent);
-    border-bottom-right-radius: var(--radius-14);
   }
 
   // Etiqueta HEAD junto a la fecha del puesto actual
@@ -120,14 +191,19 @@
     border-radius: var(--radius-6);
     background-color: var(--color-accent-soft);
     color: var(--color-ink);
+
+    // Sin confirmar: mismo estilo que HEAD pero en el color de su rama
+    &--uncommitted {
+      margin-right: var(--space-8);
+      margin-left: 0;
+      border: var(--border-1) dashed var(--color-pending);
+      background-color: transparent;
+      color: var(--color-pending);
+    }
   }
 
   &__period {
     color: var(--color-muted);
-  }
-
-  &__pending {
-    color: var(--color-pending);
   }
 
   &__role {
@@ -141,26 +217,17 @@
     color: var(--color-muted);
   }
 
-  &__highlight {
+  // TFG: una línea con nota y dos enlaces
+  &__tfg {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-8) var(--space-16);
-    margin-top: var(--space-14);
-    padding: var(--space-16) var(--space-18);
-    border-radius: var(--radius-14);
-    background-color: var(--color-accent-soft);
+    gap: 0 var(--space-16);
+    margin-top: var(--space-8);
   }
 
   &__strong {
     font-weight: var(--fw-semibold);
-  }
-
-  &__highlight-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4) var(--space-16);
   }
 
   &__link {
@@ -170,43 +237,20 @@
   }
 }
 
-// ≥ 576 — sin cambios
+// >= 576 / >= 768: sin cambios
 
-// ≥ 768 — sin cambios
-
-// ≥ 992 — trabajo y formación en dos columnas
+// >= 992: fecha en columna propia y texto al lado
 @include bp.from(lg) {
-  .experience {
-    &__columns {
-      flex-direction: row;
-      gap: var(--space-64);
-    }
+  .experience__entry,
+  .experience__staging {
+    display: grid;
+    grid-template-columns: var(--experience-date) minmax(0, 1fr);
+    column-gap: var(--space-24);
+  }
 
-    &__column {
-      flex: 1 1 0;
-    }
+  .experience__role {
+    margin-top: 0;
   }
 }
 
-// ≥ 1200 / ≥ 1920 — sin cambios (contenedor limitado)
-
-// La línea verde de main se dibuja al entrar en pantalla (si el navegador lo soporta)
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .experience__timeline::after {
-      animation: experience-draw linear both;
-      animation-timeline: view();
-      animation-range: entry 20% cover 60%;
-    }
-  }
-}
-
-@keyframes experience-draw {
-  from {
-    transform: scaleY(0);
-  }
-
-  to {
-    transform: scaleY(1);
-  }
-}
+// >= 1200 / >= 1920: sin cambios (contenedor limitado)

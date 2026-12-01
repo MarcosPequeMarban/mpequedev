@@ -15,6 +15,9 @@ export function buildProject(data: ProjectData, dict: Dictionary): ProjectCase {
     slug: data.slug,
     year: data.year,
     next: data.next,
+    primary: !!data.primary,
+    logo: data.logo ?? null,
+    layers: data.layers,
     links: (data.links ?? []).map((link) => ({
       label: text.links?.[link.id] ?? link.id,
       href: link.href,

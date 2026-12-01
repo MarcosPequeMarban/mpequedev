@@ -8,12 +8,13 @@ import { I18nService } from '../../core/i18n.service';
 import { projectSchema } from '../../core/schema';
 import { SeoService } from '../../core/seo.service';
 import { RichText } from '../../shared/rich-text/rich-text';
+import { Trace } from '../../shared/trace/trace';
 import { NotFound } from '../not-found/not-found';
 import { CaseBlockView } from './case-block/case-block';
 
 @Component({
   selector: 'app-project-page',
-  imports: [RouterLink, CaseBlockView, RichText, NotFound],
+  imports: [RouterLink, CaseBlockView, RichText, NotFound, Trace],
   templateUrl: './project-page.html',
   styleUrl: './project-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

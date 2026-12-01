@@ -1,4 +1,4 @@
-// Sección "Sobre mí" (bento).
+// Sección "Sobre mí": texto a un lado y datos personales al otro.
 
 import {
   ChangeDetectionStrategy,
@@ -23,6 +23,7 @@ const TIME_REFRESH_MS = 30_000;
 })
 export class AboutSection {
   protected readonly i18n = inject(I18nService);
+  protected readonly photo = PERSON.aboutPhoto;
   /** Hora local de Salamanca; solo en el navegador (no se prerenderiza). */
   protected readonly localTime = signal<string | null>(null);
   private readonly ready = signal(false);

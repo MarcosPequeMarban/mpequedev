@@ -1,5 +1,8 @@
 // Bloque BEM .stack
-// Base 360: una columna; auto-fit añade columnas según el ancho.
+// Base 360: una columna de filas (etiqueta arriba, tecnologías debajo).
+// Desde 768, dos columnas de filas.
+
+@use 'breakpoints' as bp;
 
 :host {
   display: block;
@@ -14,30 +17,29 @@
     gap: var(--space-8) var(--space-24);
   }
 
-  &__grid {
+  &__list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min-l)), 1fr));
-    gap: var(--space-16);
     margin: 0;
-    padding: 0;
-    list-style: none;
+    border-top: var(--border-1) solid var(--color-line);
   }
 
-  &__card {
-    padding: var(--space-24);
-    border: var(--border-1) solid var(--color-line);
-    border-radius: var(--radius-18);
-    background-color: var(--color-surface);
-
-    // Ocupa toda la fila: cierra el grid sin dejar una tarjeta huérfana
-    &--wide {
-      grid-column: 1 / -1;
-    }
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-block: var(--space-20);
+    border-bottom: var(--border-1) solid var(--color-line);
   }
 
   &__tag {
-    margin-bottom: var(--space-12);
-    color: var(--color-accent);
+    color: var(--color-muted);
+  }
+
+  &__value {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
   }
 
   &__title {
@@ -45,10 +47,27 @@
   }
 
   &__detail {
-    margin-top: var(--space-6);
     color: var(--color-muted);
   }
 }
 
-// ≥ 576 / 768 / 992 / 1200 / 1920 — sin media queries: el grid auto-fit
-// pasa a 2 columnas hacia 650 px y a 3 columnas hacia 980 px.
+// >= 576: sin cambios
+
+// >= 768: dos columnas; etiqueta y valor en la misma fila
+@include bp.from(md) {
+  .stack {
+    &__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-48);
+    }
+
+    &__row {
+      display: grid;
+      grid-template-columns: var(--stack-tag) minmax(0, 1fr);
+      gap: var(--space-16);
+      align-items: baseline;
+    }
+  }
+}
+
+// >= 992 / >= 1200 / >= 1920: sin cambios (contenedor limitado)

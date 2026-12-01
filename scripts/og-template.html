@@ -3,22 +3,21 @@
 <!-- Plantilla de la imagen Open Graph (public/og/og-default.png, 1200×630).
      Para regenerarla: abrir este archivo en Chrome a 1200×630 y hacer captura. -->
 <style>
-@font-face{font-family:'Inter';src:url('../public/fonts/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900}
-@font-face{font-family:'Space Grotesk';src:url('../public/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:300 700}
-@font-face{font-family:'JetBrains Mono';src:url('../public/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800}
+@font-face{font-family:'Mona Sans';src:url('../public/fonts/mona-sans-latin-standard-normal.woff2') format('woff2');font-weight:200 900;font-stretch:75% 125%}
+@font-face{font-family:'Monaspace Krypton';src:url('../public/fonts/monaspace-krypton-latin-400-normal.woff2') format('woff2');font-weight:400}
 :root{--bg:#FAFAF7;--surface:#FFFFFF;--ink:#141414;--muted:#55565B;--line:#E4E4DF;--accent:#047857;--soft:#DCF5E8}
 *{box-sizing:border-box}
-body{margin:0;width:1200px;height:630px;position:relative;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;display:flex;padding:72px;gap:56px;align-items:center}
+body{margin:0;width:1200px;height:630px;position:relative;background:var(--bg);color:var(--ink);font-family:'Mona Sans',sans-serif;display:flex;padding:72px;gap:56px;align-items:center}
 .text{flex:1}
 .logo{display:block;width:64px;height:64px;margin-bottom:28px}
 .eyebrow{margin:0 0 24px;font-size:22px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-h1{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:76px;line-height:1.02;letter-spacing:-.03em}
+h1{margin:0;font-family:'Mona Sans',sans-serif;font-weight:800;font-stretch:125%;font-size:72px;line-height:.95;letter-spacing:-.03em}
 .lead{margin:28px 0 0;font-size:26px;color:var(--muted)}
-.url{margin:40px 0 0;font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--ink)}
+.url{margin:40px 0 0;font-family:'Monaspace Krypton',monospace;font-size:22px;color:var(--ink)}
 .diagram{width:340px;padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
 .layer{padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg)}
 .layer.is-active{border-color:var(--accent);background:var(--soft)}
-.tag{margin:0;font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--muted)}
+.tag{margin:0;font-family:'Monaspace Krypton',monospace;font-size:14px;color:var(--muted)}
 .tech{margin:4px 0 0;font-size:19px;font-weight:600}
 .link{position:relative;width:2px;height:34px;margin:0 auto;background:var(--line)}
 .dot{position:absolute;left:-3px;top:12px;width:8px;height:8px;border-radius:999px;background:var(--accent)}

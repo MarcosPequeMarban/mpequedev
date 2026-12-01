@@ -15,8 +15,8 @@ const INTERACTIVE = 'a[href], button, [role="option"], summary';
 /** Bloques que también se pueden "inspeccionar" (marco tenue): tarjetas, chips e imágenes.
  *  Titulares y texto suelto no, para no saturar la lectura. */
 const INSPECTABLE = [
-  '.stack__card', '.about__card', '.projects__card', '.experience__highlight',
-  '.system-diagram__layer', '.chip', 'img', '[role="img"]',
+  '.stack__row', '.about__fact', '.projects__card',
+  '.trace__bar', '.chip', 'img', '[role="img"]',
   '.case-block__step', '.case-block__stat', '.case-block__flow-step', '.case-block__code', '.case__notice',
 ].join(', ');
 /** Por encima de esta fracción de la pantalla no se enmarca (secciones enteras). */

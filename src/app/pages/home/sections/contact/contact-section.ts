@@ -1,6 +1,6 @@
-// Cierre con CTA de correo (protegido), copiar correo y redes.
+// Cierre en banda invertida: correo grande (protegido), copiar correo y redes.
 
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, afterNextRender, inject, signal } from '@angular/core';
 
 import { SOCIAL } from '../../../../../data/site';
 import { EmailService } from '../../../../core/email.service';
@@ -16,8 +16,14 @@ export class ContactSection {
   private readonly email = inject(EmailService);
   protected readonly i18n = inject(I18nService);
   protected readonly social = SOCIAL;
+  /** Dirección visible: null en el prerender (se muestra el texto del botón). */
+  protected readonly address = signal<string | null>(null);
   protected readonly copied = signal(false);
   protected readonly status = signal('');
+
+  constructor() {
+    afterNextRender(() => this.address.set(this.email.address()));
+  }
 
   protected sendEmail(): void {
     this.email.open();
