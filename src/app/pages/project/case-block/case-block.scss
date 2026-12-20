@@ -108,6 +108,26 @@
     &--phone {
       max-width: var(--phone-max);
     }
+
+    &--wide {
+      flex-basis: 100%;
+    }
+  }
+
+  // Captura real: mismo marco que los huecos
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio-shot); // misma altura para todas; se recorta por abajo
+    object-fit: cover;
+    object-position: top;
+    border: var(--border-1) solid var(--color-line);
+    border-radius: var(--radius-18);
+
+    &--wide {
+      aspect-ratio: auto;
+    }
   }
 
   &__screen {

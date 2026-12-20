@@ -17,7 +17,7 @@ const LOADERS: Record<Lang, () => Promise<Dictionary>> = {
   fr: () => import('../../i18n/fr.json').then((m) => m.default as unknown as Dictionary),
 };
 
-/** Quita el prefijo de idioma, la query y el fragmento: "/es/projects/x#a" → "/projects/x". */
+/** Quita el prefijo de idioma, la query y el fragmento: "/es/projects/x#a" queda en "/projects/x". */
 export function neutralPath(url: string): string {
   const clean = url.split(/[?#]/)[0] || '/';
   for (const l of LANGS) {
@@ -58,7 +58,7 @@ export class I18nService {
     this.doc.documentElement.setAttribute('lang', lang);
   }
 
-  /** Ruta localizada en el idioma activo: link('/projects/x') → '/es/projects/x'. */
+  /** Ruta localizada en el idioma activo: link('/projects/x') devuelve '/es/projects/x'. */
   link(path: string): string {
     return localizedPath(this.lang(), path);
   }

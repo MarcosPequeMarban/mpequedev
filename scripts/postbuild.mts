@@ -20,7 +20,7 @@ function absolute(route: string): string {
   return route === '/' ? `${SITE.url}/` : `${SITE.url}${route}`;
 }
 
-/** "/es/projects/x" → { lang: 'es', path: '/projects/x' } */
+/** Separa idioma y ruta: "/es/projects/x" da { lang: 'es', path: '/projects/x' } */
 function splitLang(route: string): { lang: Lang; path: string } {
   for (const l of LANGS) {
     if (!l.prefix) continue;
@@ -141,7 +141,7 @@ async function main(): Promise<void> {
     }
   }
   if (missing.size) {
-    console.error('✖ Scripts inline sin hash en la CSP de vercel.json:\n  ' + [...missing].join('\n  '));
+    console.error('Error: scripts inline sin hash en la CSP de vercel.json:\n  ' + [...missing].join('\n  '));
     process.exit(1);
   }
 

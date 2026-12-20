@@ -130,13 +130,13 @@ $unicode-latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-0
   --font-mono: 'Monaspace Krypton', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
   // --- Tipografía: tamaños (rem; base 16 px; fluidos entre 360 y 1800) ---
-  --fs-title-display: clamp(3rem, 2rem + 4.444vw, 6rem); // 48 → 96 (nombre del hero)
-  --fs-title-xl: clamp(2.5rem, 1.75rem + 3.333vw, 4.5rem); // 40 → 72
-  --fs-title-l: clamp(2.25rem, 1.75rem + 2.222vw, 3.75rem); // 36 → 60
-  --fs-title-m: clamp(1.5rem, 1.25rem + 1.111vw, 2.25rem); // 24 → 36
-  --fs-title-s: clamp(1.125rem, 1rem + 0.556vw, 1.5rem); // 18 → 24
+  --fs-title-display: clamp(3rem, 2rem + 4.444vw, 6rem); // de 48 a 96 (nombre del hero)
+  --fs-title-xl: clamp(2.5rem, 1.75rem + 3.333vw, 4.5rem); // de 40 a 72
+  --fs-title-l: clamp(2.25rem, 1.75rem + 2.222vw, 3.75rem); // de 36 a 60
+  --fs-title-m: clamp(1.5rem, 1.25rem + 1.111vw, 2.25rem); // de 24 a 36
+  --fs-title-s: clamp(1.125rem, 1rem + 0.556vw, 1.5rem); // de 18 a 24
   --fs-title-xs: 1.25rem; //                               20
-  --fs-body-l: clamp(1.125rem, 1.0625rem + 0.278vw, 1.3125rem); // 18 → 21
+  --fs-body-l: clamp(1.125rem, 1.0625rem + 0.278vw, 1.3125rem); // de 18 a 21
   --fs-body-m: 1rem; //                                    16
   --fs-body-s: 0.875rem; //                                14
   --fs-tag-m: 0.875rem; //                                 14
@@ -262,12 +262,13 @@ $unicode-latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-0
   --icon-stroke: 2;
   --icon-stroke-thin: 1.8;
   --sr-only-size: 1px;
-  --avatar-size: 4rem; //        64 px · foto del hero
+  --avatar-size: 6rem; //        96 px · foto del hero
   --logo-size: 2.5rem; //        40 px · logo del header en móvil
   --logo-size-l: 3rem; //        48 px · logo del header desde 576
   --logo-size-s: 2rem; //        32 px · logo del footer
   --client-logo: 3.5rem; //      56 px · logo del cliente en la tarjeta del Home
   --client-logo-l: 4.5rem; //    72 px · logo del cliente en su caso de estudio
+  --brand-cover-logo: clamp(3.5rem, 2rem + 6.667vw, 8rem); // de 56 a 128 px · logo de la portada de marca
   --trace-indent: 0.75rem; //    12 px · sangría de cada capa de la traza en móvil
   --trace-inset: 6%; //          estrechamiento de cada capa desde 768
   --dot-size: 0.5rem; //         puntos que fluyen entre capas
@@ -289,6 +290,7 @@ $unicode-latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-0
   --ratio-landscape: 4 / 3;
   --ratio-portrait: 4 / 5;
   --ratio-phone: 9 / 16;
+  --ratio-shot: 16 / 25; // captura real recortada por abajo
   --ratio-square: 1 / 1;
 
   // --- Movimiento ---

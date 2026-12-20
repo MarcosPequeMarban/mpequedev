@@ -1,6 +1,7 @@
 // Tipos de contenido compartidos.
 
 import type { LayerId } from '../i18n/dictionary';
+import type { ProjectImage } from './projects';
 
 /** Texto enriquecido sin innerHTML: segmentos de texto, código o negrita. */
 export type RichSegment = string | { readonly code: string } | { readonly strong: string };
@@ -29,7 +30,19 @@ export interface CodePlaceholder {
   readonly caption?: string;
 }
 
-export type GalleryItem = MediaPlaceholder | CodePlaceholder;
+/** Captura real (ruta en public/). */
+export interface MediaImage {
+  readonly kind: 'image';
+  readonly src: string;
+  readonly width: number;
+  readonly height: number;
+  readonly alt: string;
+  readonly caption?: string;
+  /** Captura de escritorio: ocupa todo el ancho y no se recorta. */
+  readonly wide?: boolean;
+}
+
+export type GalleryItem = MediaPlaceholder | CodePlaceholder | MediaImage;
 
 export interface StatItem {
   readonly value: string;
@@ -63,7 +76,7 @@ export interface CaseSection {
   readonly blocks: readonly CaseBlock[];
 }
 
-/** Textos de un proyecto en un idioma (src/i18n/<lang>.json → projects.<slug>). */
+/** Textos de un proyecto en un idioma (en src/i18n/<lang>.json, clave projects.<slug>). */
 export interface ProjectText {
   readonly title: string;
   /** Nombre corto para migas de pan. */
@@ -74,7 +87,7 @@ export interface ProjectText {
   readonly homeSummary: string;
   /** Resumen de una línea del caso (también meta description). */
   readonly lead: string;
-  /** Meta description del caso (≤ 160 caracteres, con el nombre del autor). */
+  /** Meta description del caso (160 caracteres como máximo, con el nombre del autor). */
   readonly metaDescription: string;
   /** Solo en el proyecto destacado del Home. */
   readonly featured?: {
@@ -94,6 +107,8 @@ export interface ProjectText {
 
 /** Enlace ya resuelto (dato neutro + texto del idioma). */
 export interface ResolvedLink {
+  /** Id del enlace en los datos (repo, thesis, site…). */
+  readonly id: string;
   readonly label: string;
   readonly href: string;
   readonly external?: boolean;
@@ -107,7 +122,14 @@ export interface ProjectCase extends Omit<ProjectText, 'links'> {
   readonly next: string;
   /** Proyecto principal del Home. */
   readonly primary: boolean;
-  readonly logo: { readonly src: string; readonly width: number; readonly height: number } | null;
+  readonly logo: {
+    readonly src: string;
+    readonly width: number;
+    readonly height: number;
+    readonly invertOnDark?: boolean;
+  } | null;
   readonly layers: Partial<Record<LayerId, readonly string[]>>;
+  readonly coverImage: ProjectImage | null;
+  readonly brandCover: boolean;
   readonly links: readonly ResolvedLink[];
 }

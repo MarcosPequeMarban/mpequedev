@@ -46,8 +46,11 @@ export const PERSON = {
    * (protección básica contra spam). Se compone solo al hacer clic.
    */
   email: { user: 'mpequedev', domain: 'hotmail.com' },
-  /** Ruta del CV en PDF dentro de /public; null oculta el botón de descarga. */
-  cv: null as string | null,
+  /** CV en PDF dentro de /public: español y versión en inglés (DE y FR usan la inglesa). */
+  cv: {
+    es: '/branding/docs/CV-MarcosPequeMarban.pdf',
+    en: '/branding/docs/CV-MarcosPequeMarban-EN.pdf',
+  },
   /** Foto opcional para Sobre mí; null no muestra nada (sin huecos de relleno). */
   aboutPhoto: null as { readonly src: string; readonly width: number; readonly height: number } | null,
 } as const;
@@ -68,5 +71,5 @@ export const HOME_SECTION_IDS = ['projects', 'experience', 'stack', 'about', 'co
 
 export type HomeSectionId = (typeof HOME_SECTION_IDS)[number];
 
-/** Rutas de la web anterior → ancla del Home (también como 301 en vercel.json). */
+/** Rutas de la web anterior y su ancla en el Home (también como 301 en vercel.json). */
 export const LEGACY_ROUTES: readonly HomeSectionId[] = ['about', 'stack', 'experience', 'projects', 'contact'];

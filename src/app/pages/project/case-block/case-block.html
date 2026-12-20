@@ -39,7 +39,7 @@
 
   @case ('gallery') {
     <div class="case-block__gallery">
-      @for (item of b.items; track item.label) {
+      @for (item of b.items; track $index) {
         @if (item.kind === 'code') {
           <figure class="case-block__figure case-block__figure--code">
             <div class="case-block__code" role="img" [attr.aria-label]="item.alt">
@@ -51,6 +51,13 @@
               <span class="case-block__code-pending tag_s">{{ item.pending }}</span>
               <span class="tag_s">{{ item.label }}</span>
             </div>
+            @if (item.caption) {
+              <figcaption class="case-block__caption body_regular_s">{{ item.caption }}</figcaption>
+            }
+          </figure>
+        } @else if (item.kind === 'image') {
+          <figure class="case-block__figure" [class.case-block__figure--phone]="!item.wide" [class.case-block__figure--wide]="item.wide">
+            <img class="case-block__image" [class.case-block__image--wide]="item.wide" [src]="item.src" [width]="item.width" [height]="item.height" [alt]="item.alt" loading="lazy" decoding="async" />
             @if (item.caption) {
               <figcaption class="case-block__caption body_regular_s">{{ item.caption }}</figcaption>
             }

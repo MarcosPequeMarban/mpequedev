@@ -32,7 +32,7 @@
           <!-- Sin capturas: los datos del proyecto ocupan el lugar de la imagen -->
           <div class="projects__facts-panel">
             @if (project.logo; as logo) {
-              <img class="projects__logo" [src]="logo.src" alt="" [width]="logo.width" [height]="logo.height" loading="lazy" decoding="async" />
+              <img class="projects__logo" [class.is-invert-dark]="logo.invertOnDark" [src]="logo.src" alt="" [width]="logo.width" [height]="logo.height" loading="lazy" decoding="async" />
             }
             <dl class="projects__facts">
               @for (item of project.meta; track item.label) {
@@ -57,6 +57,10 @@
         @let project = card.project;
         <article class="projects__card lift reveal" [attr.aria-labelledby]="'project-' + project.slug">
           <div class="projects__body">
+            @if (project.logo && !project.brandCover) {
+              @let logo = project.logo;
+              <img class="projects__logo" [class.is-invert-dark]="logo.invertOnDark" [src]="logo.src" alt="" [width]="logo.width" [height]="logo.height" loading="lazy" decoding="async" />
+            }
             <ul class="projects__badges chip-list" [attr.aria-label]="t.projects.highlights">
               @for (badge of card.badges; track badge.label) {
                 <li class="chip" [class.chip--accent]="badge.tone === 'accent'" [class.chip--muted]="badge.tone === 'muted'">
@@ -78,7 +82,7 @@
               @for (link of project.links; track link.href) {
                 @if (link.external) {
                   <a class="projects__link" [href]="link.href" target="_blank" rel="noopener noreferrer">
-                    {{ t.projects.repository }} <span class="link-arrow link-arrow--out" aria-hidden="true">↗</span><span class="sr-only"> {{ t.opensNewTab }}</span>
+                    {{ link.id === 'repo' ? t.projects.repository : link.label }} <span class="link-arrow link-arrow--out" aria-hidden="true">↗</span><span class="sr-only"> {{ t.opensNewTab }}</span>
                   </a>
                 }
               }
@@ -92,6 +96,13 @@
                 <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
               </svg>
               <span class="tag_s">{{ t.projects.confidential }}</span>
+            </div>
+          } @else if (project.coverImage; as img) {
+            <img class="projects__media projects__media--image" [src]="img.src" [width]="img.width" [height]="img.height" [alt]="card.media?.alt ?? ''" loading="lazy" decoding="async" />
+          } @else if (project.brandCover && project.logo) {
+            <div class="projects__media projects__brand" aria-hidden="true">
+              <img class="projects__brand-logo" [src]="project.logo.src" [width]="project.logo.width" [height]="project.logo.height" alt="" loading="lazy" decoding="async" />
+              <span class="projects__brand-name">{{ project.title }}</span>
             </div>
           } @else if (card.media; as media) {
             <div class="projects__media media-placeholder" role="img" [attr.aria-label]="media.alt">

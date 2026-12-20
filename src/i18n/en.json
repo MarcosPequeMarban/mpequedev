@@ -226,9 +226,9 @@
       "shortTitle": "Healthy Wallet",
       "eyebrow": "Final degree project · DAM",
       "homeLabel": "Final degree project",
-      "homeSummary": "Android app for personal finance and financial education, designed for people with no prior financial knowledge: income, expenses, budgets, savings goals and monthly statistics.",
-      "lead": "An Android app that helps people with no financial background manage their money and learn the basics of personal finance.",
-      "metaDescription": "Healthy Wallet, final degree project by Marcos Peque Marbán: an Android app in Java with MVVM and Room for personal finance and financial education.",
+      "homeSummary": "A working beta of an Android app for money management and financial education, built for my final degree project: income, expenses, budgets, savings goals and tiered learning.",
+      "lead": "An Android app that helps people with no financial background manage their money and learn the basics. This version is the beta I presented as my final degree project.",
+      "metaDescription": "Healthy Wallet, final degree project by Marcos Peque Marbán: beta of an Android app in Java with Room for personal finance and financial education.",
       "featured": {
         "badges": [
           {
@@ -238,19 +238,22 @@
           {
             "label": "Grade 8.43",
             "tone": "muted"
+          },
+          {
+            "label": "Beta",
+            "tone": "muted"
           }
         ],
         "chips": [
           "Java",
           "Android",
           "Room · SQLite",
-          "MVVM",
           "XML"
         ],
         "media": {
           "kind": "screen",
           "label": "SCREENSHOTS · 2–3 phones · 4:3",
-          "alt": "Photo placeholder: Healthy Wallet app screenshots",
+          "alt": "Healthy Wallet screens: home, monthly balance and budgets",
           "ratio": "landscape"
         }
       },
@@ -274,12 +277,16 @@
         {
           "label": "Platform",
           "value": "Android"
+        },
+        {
+          "label": "Status",
+          "value": "Working beta"
         }
       ],
       "cover": {
         "kind": "screen",
         "label": "COVER · 3 phone screenshots on a coloured background · 16:8",
-        "alt": "Image placeholder: Healthy Wallet cover with app screens",
+        "alt": "Healthy Wallet screens: home, monthly balance and budgets",
         "ratio": "wide"
       },
       "stack": [
@@ -287,7 +294,6 @@
         "Android",
         "Room",
         "SQLite",
-        "MVVM",
         "XML",
         "Git"
       ],
@@ -308,8 +314,16 @@
               ]
             },
             {
-              "type": "pending",
-              "text": "[PENDING: expand with the context from the thesis]"
+              "type": "p",
+              "text": [
+                "Financial education is rarely taught at school, and the best-known apps (Fintonic, Revolut, N26) are tied to a bank or a broker: they show your transactions but do not explain how to read them, and many features sit behind a subscription."
+              ]
+            },
+            {
+              "type": "p",
+              "text": [
+                "The idea is personal: it came up when I started learning about finance and saw how little we are taught about managing our own money."
+              ]
             }
           ]
         },
@@ -320,23 +334,26 @@
             {
               "type": "p",
               "text": [
-                "An app that combines everyday money management with a learning module:"
+                "A free app, independent from banks and brokers, that combines day-to-day money management with a learning module:"
               ]
             },
             {
               "type": "ul",
               "items": [
                 [
-                  "Income, expenses and budgets"
+                  "Income and expense tracking by category"
                 ],
                 [
-                  "Savings goals tracking"
+                  "Budgets per category with their usage percentage"
                 ],
                 [
-                  "Monthly balance and visual statistics"
+                  "Savings goals with a progress bar"
                 ],
                 [
-                  "Financial education module"
+                  "Monthly balance with the top spending category and the share of non-essential spending"
+                ],
+                [
+                  "Financial education in three levels (beginner, intermediate and expert), with videos, a book of the week and tools"
                 ]
               ]
             }
@@ -349,21 +366,23 @@
             {
               "type": "p",
               "text": [
-                "MVVM keeps the screens independent from the data; Room on top of SQLite stores everything locally on the device."
+                "A layered architecture built to work offline: each screen is a Fragment that delegates to its controller, and the controller runs the Room queries in the background. Everything is stored locally, on the device itself."
               ]
             },
             {
               "type": "flow",
               "steps": [
-                "View · XML",
-                "ViewModel",
-                "Repository",
+                "Screen · Fragment",
+                "Controller",
+                "DAO",
                 "Room · SQLite"
               ]
             },
             {
-              "type": "pending",
-              "text": "[CONFIRM: Repository layer exists in the code]"
+              "type": "p",
+              "text": [
+                "Tested on a Xiaomi Redmi Note 8, an OPPO A54, an emulated Pixel 5 and a 10-inch tablet."
+              ]
             }
           ]
         },
@@ -375,28 +394,52 @@
               "type": "gallery",
               "items": [
                 {
-                  "kind": "screen",
-                  "label": "SCREEN · dashboard",
-                  "alt": "Screenshot placeholder: dashboard",
-                  "ratio": "phone"
+                  "kind": "image",
+                  "src": "/projects/healthy-wallet/inicio.webp",
+                  "width": 416,
+                  "height": 762,
+                  "alt": "Healthy Wallet home screen with the total balance and shortcuts to budgets, transactions, goals and financial education",
+                  "caption": "Home"
                 },
                 {
-                  "kind": "screen",
-                  "label": "SCREEN · budgets",
-                  "alt": "Screenshot placeholder: budgets",
-                  "ratio": "phone"
+                  "kind": "image",
+                  "src": "/projects/healthy-wallet/balance.webp",
+                  "width": 415,
+                  "height": 749,
+                  "alt": "Monthly balance with savings, budget usage, goal progress and spending analysis",
+                  "caption": "Monthly balance"
                 },
                 {
-                  "kind": "screen",
-                  "label": "SCREEN · statistics",
-                  "alt": "Screenshot placeholder: statistics",
-                  "ratio": "phone"
+                  "kind": "image",
+                  "src": "/projects/healthy-wallet/movimientos.webp",
+                  "width": 415,
+                  "height": 715,
+                  "alt": "List of expenses and income by category, amount and date",
+                  "caption": "Transactions"
                 },
                 {
-                  "kind": "screen",
-                  "label": "SCREEN · learn",
-                  "alt": "Screenshot placeholder: education module",
-                  "ratio": "phone"
+                  "kind": "image",
+                  "src": "/projects/healthy-wallet/presupuestos.webp",
+                  "width": 411,
+                  "height": 715,
+                  "alt": "Budgets per category with their limit and amount spent, plus a bar for the monthly total",
+                  "caption": "Budgets"
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/healthy-wallet/meta.webp",
+                  "width": 419,
+                  "height": 752,
+                  "alt": "Savings goal detail with progress, target date and buttons to add savings or delete it",
+                  "caption": "Goal detail"
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/healthy-wallet/educacion.webp",
+                  "width": 415,
+                  "height": 641,
+                  "alt": "Financial education with programme progress and learning paths by level",
+                  "caption": "Financial education"
                 }
               ]
             }
@@ -414,10 +457,60 @@
                   "label": "Final project grade"
                 },
                 {
-                  "value": "[#]",
-                  "label": "[PENDING: a real figure (screens, tests, entities…)]",
-                  "pending": true
+                  "value": "14",
+                  "label": "Screens"
+                },
+                {
+                  "value": "8",
+                  "label": "Room entities"
                 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "beta",
+          "title": "Status: beta",
+          "blocks": [
+            {
+              "type": "p",
+              "text": [
+                "Healthy Wallet is a working beta built for my final degree project, not the finished product. Before launch it still needs:"
+              ]
+            },
+            {
+              "type": "ul",
+              "items": [
+                [
+                  {
+                    "strong": "Design."
+                  },
+                  " Polish the interface and the experience before publishing it."
+                ],
+                [
+                  {
+                    "strong": "Cloud sync."
+                  },
+                  " Keep your data when you switch devices."
+                ],
+                [
+                  {
+                    "strong": "Notifications."
+                  },
+                  " Budget and goal alerts, plus payment reminders."
+                ],
+                [
+                  {
+                    "strong": "More learning content."
+                  },
+                  " Interactive exercises and personalised follow-up."
+                ],
+                [
+                  {
+                    "strong": "Advanced analysis."
+                  },
+                  " Spending forecasts based on your history."
+                ]
               ]
             }
           ]
@@ -597,14 +690,13 @@
         },
         {
           "label": "Live site",
-          "value": "latahonadealejos.com",
-          "badge": "Launching soon"
+          "value": "latahonadealejos.com"
         }
       ],
       "cover": {
         "kind": "screen",
         "label": "COVER · website on desktop + phone · 16:8",
-        "alt": "Image placeholder: La Tahona website on desktop and phone",
+        "alt": "La Tahona de Alejos website home page on desktop, with the award-winning roscón",
         "ratio": "wide"
       },
       "stack": [
@@ -629,6 +721,12 @@
               "type": "p",
               "text": [
                 "A family bakery with two shops in Benavente needed a website to show its products, help people find both shops and grow into an online shop later. My goal was to build it like a professional product: maintainable, accessible, and easy for both Google and AI assistants to read."
+              ]
+            },
+            {
+              "type": "p",
+              "text": [
+                "The site is now live. For now WooCommerce works as a catalogue, with 122 products in 8 categories, ready to sell the Tejas de Alejos online later on."
               ]
             }
           ]
@@ -709,24 +807,65 @@
                     },
                     ", so AI assistants can understand the business and quote it."
                   ]
+                },
+                {
+                  "title": "Privacy and performance",
+                  "text": [
+                    "No third-party scripts on first load: a custom cookie banner, and Google analytics and maps only load after consent. Self-hosted fonts and a strict content security policy (CSP)."
+                  ]
                 }
               ]
             }
           ]
         },
         {
-          "id": "code-screens",
-          "title": "Code & screens",
+          "id": "screens",
+          "title": "Screens",
           "blocks": [
             {
               "type": "gallery",
               "items": [
                 {
-                  "kind": "screen",
-                  "label": "MOBILE · home page",
-                  "alt": "Screenshot placeholder: home page on a phone",
-                  "ratio": "phone",
-                  "caption": "Home page on mobile."
+                  "kind": "image",
+                  "src": "/projects/la-tahona-de-alejos/portada-escritorio.webp",
+                  "width": 1440,
+                  "height": 900,
+                  "alt": "La Tahona de Alejos home page on desktop, with the award-winning roscón and opening hours",
+                  "caption": "Home page on desktop.",
+                  "wide": true
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/la-tahona-de-alejos/productos-escritorio.webp",
+                  "width": 1440,
+                  "height": 900,
+                  "alt": "What we make section, with the Tejas de Alejos as the star product",
+                  "caption": "Products section on desktop.",
+                  "wide": true
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/la-tahona-de-alejos/menu-movil.webp",
+                  "width": 420,
+                  "height": 909,
+                  "alt": "Navigation menu open on mobile",
+                  "caption": "Menu on mobile."
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/la-tahona-de-alejos/tejas-movil.webp",
+                  "width": 420,
+                  "height": 909,
+                  "alt": "Tejas de Alejos product page on mobile, with breadcrumbs and a photo carousel",
+                  "caption": "Tejas de Alejos product page."
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/la-tahona-de-alejos/tiendas-movil.webp",
+                  "width": 420,
+                  "height": 909,
+                  "alt": "Find us in Benavente section on mobile, with the map blocked until cookies are accepted",
+                  "caption": "The map only loads if you accept cookies."
                 }
               ]
             }
@@ -740,18 +879,25 @@
               "type": "stats",
               "items": [
                 {
-                  "value": "6",
-                  "label": "breakpoints, mobile-first from 360 to 1920 px"
+                  "value": "100",
+                  "label": "in all four PageSpeed (Lighthouse) categories, on mobile and desktop"
                 },
                 {
-                  "value": "3",
-                  "label": "schema types: Bakery (2 shops), FAQPage, Breadcrumbs"
+                  "value": "0",
+                  "label": "errors in Google's Rich Results Test, with 7 valid items"
+                },
+                {
+                  "value": "122",
+                  "label": "products in the catalogue, across 8 categories"
                 }
               ]
             }
           ]
         }
-      ]
+      ],
+      "links": {
+        "site": "Visit the site"
+      }
     },
     "portfolio": {
       "title": "This portfolio",
@@ -786,7 +932,7 @@
       "cover": {
         "kind": "screen",
         "label": "COVER · website on desktop + phone · 16:8",
-        "alt": "Image placeholder: this portfolio on desktop and phone",
+        "alt": "This portfolio home page on desktop: name, introduction and buttons for projects, contact and CV",
         "ratio": "wide"
       },
       "stack": [
@@ -918,6 +1064,16 @@
                   ]
                 },
                 {
+                  "title": "Personal touches",
+                  "text": [
+                    "The layer trace on the home page (interface, API and data) comes back in every case study to show which layers the project touches. Experience is drawn as a git history, with branches computed from the data and the certifications in progress as uncommitted changes. And a command menu with ",
+                    {
+                      "code": "Ctrl K"
+                    },
+                    " to move around the whole site from the keyboard."
+                  ]
+                },
+                {
                   "title": "Security",
                   "text": [
                     "HSTS, ",
@@ -936,12 +1092,65 @@
                     {
                       "code": "Permissions-Policy"
                     },
-                    " headers, a strict CSP with a hash for the only inline script (the build fails if it stops matching), a spam-protected email address and a ",
+                    " headers, a CSP with a hash for the only inline script (the build fails if the hash stops matching), a spam-protected email address and a ",
                     {
                       "code": "security.txt"
                     },
                     "."
                   ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "screens",
+          "title": "Screens",
+          "blocks": [
+            {
+              "type": "gallery",
+              "items": [
+                {
+                  "kind": "image",
+                  "src": "/projects/portfolio/experiencia.webp",
+                  "width": 1440,
+                  "height": 1242,
+                  "alt": "Experience section drawn as a git graph: education in blue, work in green and uncommitted certifications",
+                  "caption": "Experience as a git history.",
+                  "wide": true
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/portfolio/menu-comandos.webp",
+                  "width": 1440,
+                  "height": 900,
+                  "alt": "Command menu open over the home page, with shortcuts to sections, case studies and actions",
+                  "caption": "Command menu with Ctrl K.",
+                  "wide": true
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/portfolio/hero-oscuro-movil.webp",
+                  "width": 420,
+                  "height": 909,
+                  "alt": "Portfolio home page on mobile in the dark theme",
+                  "caption": "Home page on mobile, dark theme."
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/portfolio/menu-movil.webp",
+                  "width": 420,
+                  "height": 909,
+                  "alt": "Navigation menu open on mobile, with the language switcher",
+                  "caption": "Menu on mobile."
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/portfolio/caso-movil.webp",
+                  "width": 420,
+                  "height": 909,
+                  "alt": "La Tahona de Alejos case study on mobile, with its layer trace",
+                  "caption": "A case study on mobile."
                 }
               ]
             }
@@ -963,12 +1172,8 @@
                   "label": "prerendered pages (5 per language)"
                 },
                 {
-                  "value": "6",
-                  "label": "breakpoints, from 360 to 1920 px"
-                },
-                {
-                  "value": "1",
-                  "label": "inline script, allowed by hash in the CSP"
+                  "value": "0",
+                  "label": "accessibility errors (axe-core) across all 20 pages, in light and dark"
                 }
               ]
             }

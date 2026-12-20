@@ -12,6 +12,20 @@ export interface ProjectLink {
   readonly download?: boolean;
 }
 
+export interface ProjectLogo {
+  readonly src: string;
+  readonly width: number;
+  readonly height: number;
+  /** Logo de un solo color oscuro: se invierte en el tema oscuro para que se vea. */
+  readonly invertOnDark?: boolean;
+}
+
+export interface ProjectImage {
+  readonly src: string;
+  readonly width: number;
+  readonly height: number;
+}
+
 export interface ProjectData {
   readonly slug: ProjectSlug;
   /** Año para el JSON-LD (CreativeWork.dateCreated). */
@@ -23,7 +37,11 @@ export interface ProjectData {
   readonly links?: readonly ProjectLink[];
   readonly next: ProjectSlug;
   /** Logo del cliente (decorativo: el nombre ya va en el texto). */
-  readonly logo?: { readonly src: string; readonly width: number; readonly height: number };
+  readonly logo?: ProjectLogo;
+  /** Portada real para el caso y la tarjeta del Home (sustituye al hueco). */
+  readonly coverImage?: ProjectImage;
+  /** Sin imagen de portada: se muestra la marca (logo y nombre). */
+  readonly brandCover?: boolean;
   /** Huella en la traza: tecnologías de su propio stack por capa. Capa ausente = no la toca. */
   readonly layers: Partial<Record<LayerId, readonly string[]>>;
 }
@@ -39,7 +57,9 @@ export const PROJECTS: readonly ProjectData[] = [
       { id: 'slides', href: '/branding/docs/Healthy_wallet_Presentaci%C3%B3n.pptx', download: true },
     ],
     next: 'iberdrola',
-    layers: { fe: ['Android', 'XML'], be: ['Java', 'MVVM'], db: ['Room', 'SQLite'] },
+    logo: { src: '/branding/logos/logo-healthy-wallet.webp', width: 114, height: 140 },
+    brandCover: true,
+    layers: { fe: ['Android', 'XML'], be: ['Java'], db: ['Room', 'SQLite'] },
   },
   {
     slug: 'iberdrola',
@@ -56,7 +76,10 @@ export const PROJECTS: readonly ProjectData[] = [
   {
     slug: 'la-tahona-de-alejos',
     year: '2026',
+    links: [{ id: 'site', href: 'https://latahonadealejos.com/', external: true }],
     next: 'portfolio',
+    logo: { src: '/branding/logos/logo-tahona.svg', width: 187, height: 140, invertOnDark: true },
+    coverImage: { src: '/projects/la-tahona-de-alejos/portada-hero.webp', width: 1440, height: 813 },
     layers: {
       fe: ['HTML5', 'CSS3', 'Vanilla JS'],
       be: ['WordPress', 'PHP 8.2', 'WooCommerce'],
@@ -68,6 +91,7 @@ export const PROJECTS: readonly ProjectData[] = [
     year: '2026',
     links: [{ id: 'repo', href: 'https://github.com/MarcosPequeMarban/mpequedev', external: true }],
     next: 'healthy-wallet',
+    coverImage: { src: '/projects/portfolio/portada.webp', width: 1440, height: 900 },
     layers: { fe: ['Angular 21', 'TypeScript', 'SCSS'] },
   },
 ];

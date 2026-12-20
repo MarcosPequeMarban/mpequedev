@@ -33,9 +33,7 @@
         <a class="btn-ghost button_main" [routerLink]="i18n.link('/')" fragment="contact">
           {{ hero.secondaryCta }}
         </a>
-        @if (cv) {
-          <a class="btn-ghost button_main" [href]="cv" download>{{ hero.cvCta }}</a>
-        }
+        <a class="btn-ghost button_main" [href]="cv()" download>{{ hero.cvCta }}</a>
       </div>
     </div>
 

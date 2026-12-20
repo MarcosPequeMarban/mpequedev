@@ -100,6 +100,40 @@
     }
   }
 
+  // Portada con imagen real
+  &__cover--image {
+    display: block;
+    height: auto;
+    object-fit: cover;
+    object-position: top;
+    border: var(--border-1) solid var(--color-line);
+  }
+
+  // Portada de marca: logo grande y nombre sobre la superficie
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-16);
+    padding: var(--space-24);
+    border: var(--border-1) solid var(--color-line);
+    background-color: var(--color-surface);
+  }
+
+  &__brand-logo {
+    width: auto;
+    height: var(--brand-cover-logo);
+  }
+
+  &__brand-name {
+    font-family: var(--font-heading);
+    font-size: var(--fs-title-m);
+    font-weight: var(--fw-title-m);
+    line-height: var(--lh-title-l);
+    color: var(--color-ink);
+  }
+
   &__notice {
     max-width: var(--measure-l);
     padding: var(--space-20) var(--space-24);

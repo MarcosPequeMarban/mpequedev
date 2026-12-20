@@ -1,5 +1,5 @@
 // Bloque BEM .projects
-// Base 360: tarjetas apiladas (texto → imagen), una debajo de otra.
+// Base 360: tarjetas apiladas (texto y debajo la imagen), una debajo de otra.
 
 @use 'breakpoints' as bp;
 
@@ -29,6 +29,30 @@
     flex-direction: column;
     gap: var(--space-12);
     min-width: 0;
+  }
+
+  // Portada de marca: logo y nombre
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-12);
+    padding: var(--space-16);
+    border: var(--border-1) solid var(--color-line);
+    background-color: var(--color-bg);
+  }
+
+  &__brand-logo {
+    width: auto;
+    height: var(--client-logo-l);
+  }
+
+  &__brand-name {
+    font-family: var(--font-heading);
+    font-size: var(--fs-title-s);
+    font-weight: var(--fw-title-m);
+    color: var(--color-ink);
   }
 
   &__summary {
@@ -110,6 +134,17 @@
     min-height: var(--media-min);
     border-radius: var(--radius-16);
 
+    // Portada con imagen real
+    &--image {
+      display: block;
+      width: 100%;
+      min-width: 0; // sin esto la imagen impone su ancho real y aplasta el texto
+      height: auto;
+      min-height: 0;
+      align-self: center;
+      border: var(--border-1) solid var(--color-line);
+    }
+
     // Proyecto confidencial: aviso en lugar de captura
     &--private {
       display: flex;
@@ -163,6 +198,7 @@
     &__facts-panel {
       flex: 2 1 0;
     }
+
 
     &__card--lead {
       gap: var(--space-48);

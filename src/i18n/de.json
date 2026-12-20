@@ -226,9 +226,9 @@
       "shortTitle": "Healthy Wallet",
       "eyebrow": "Abschlussprojekt · DAM",
       "homeLabel": "Abschlussprojekt",
-      "homeSummary": "Android-App für persönliche Finanzen und Finanzbildung, gedacht für Menschen ohne finanzielles Vorwissen: Einnahmen, Ausgaben, Budgets, Sparziele und monatliche Statistiken.",
-      "lead": "Eine Android-App, die Menschen ohne finanzielle Vorkenntnisse hilft, ihr Geld zu verwalten und die Grundlagen persönlicher Finanzen zu lernen.",
-      "metaDescription": "Healthy Wallet, Abschlussprojekt von Marcos Peque Marbán: Android-App in Java mit MVVM und Room für persönliche Finanzen und Finanzbildung.",
+      "homeSummary": "Funktionsfähige Beta einer Android-App für Geldverwaltung und Finanzbildung, entwickelt als Abschlussprojekt: Einnahmen, Ausgaben, Budgets, Sparziele und Lernen in Stufen.",
+      "lead": "Eine Android-App, die Menschen ohne Finanzwissen hilft, ihr Geld zu verwalten und die Grundlagen zu lernen. Diese Version ist die Beta, die ich als Abschlussprojekt vorgestellt habe.",
+      "metaDescription": "Healthy Wallet, Abschlussprojekt von Marcos Peque Marbán: Beta einer Android-App in Java mit Room für persönliche Finanzen und Finanzbildung.",
       "featured": {
         "badges": [
           {
@@ -238,19 +238,22 @@
           {
             "label": "Note 8,43",
             "tone": "muted"
+          },
+          {
+            "label": "Beta",
+            "tone": "muted"
           }
         ],
         "chips": [
           "Java",
           "Android",
           "Room · SQLite",
-          "MVVM",
           "XML"
         ],
         "media": {
           "kind": "screen",
           "label": "SCREENSHOTS · 2–3 Smartphones · 4:3",
-          "alt": "Platzhalter für Foto: Screenshots der App Healthy Wallet",
+          "alt": "Screens von Healthy Wallet: Start, Monatsbilanz und Budgets",
           "ratio": "landscape"
         }
       },
@@ -274,12 +277,16 @@
         {
           "label": "Plattform",
           "value": "Android"
+        },
+        {
+          "label": "Status",
+          "value": "Funktionsfähige Beta"
         }
       ],
       "cover": {
         "kind": "screen",
         "label": "TITELBILD · 3 Smartphone-Screenshots auf farbigem Hintergrund · 16:8",
-        "alt": "Platzhalter für Bild: Titelbild von Healthy Wallet mit App-Screens",
+        "alt": "Screens von Healthy Wallet: Start, Monatsbilanz und Budgets",
         "ratio": "wide"
       },
       "stack": [
@@ -287,7 +294,6 @@
         "Android",
         "Room",
         "SQLite",
-        "MVVM",
         "XML",
         "Git"
       ],
@@ -308,8 +314,16 @@
               ]
             },
             {
-              "type": "pending",
-              "text": "[AUSSTEHEND: mit dem Kontext aus der Abschlussarbeit ergänzen]"
+              "type": "p",
+              "text": [
+                "Finanzbildung wird in der Schule kaum vermittelt, und die bekanntesten Apps (Fintonic, Revolut, N26) sind an eine Bank oder einen Broker gebunden: Sie zeigen deine Buchungen, erklären aber nicht, wie man sie liest, und viele Funktionen gibt es nur im Abo."
+              ]
+            },
+            {
+              "type": "p",
+              "text": [
+                "Die Idee ist persönlich: Sie entstand, als ich anfing, mich mit Finanzen zu beschäftigen, und merkte, wie wenig uns über den Umgang mit Geld beigebracht wird."
+              ]
             }
           ]
         },
@@ -320,23 +334,26 @@
             {
               "type": "p",
               "text": [
-                "Eine App, die die tägliche Geldverwaltung mit einem Lernmodul verbindet:"
+                "Eine kostenlose App, unabhängig von Banken und Brokern, die die tägliche Geldverwaltung mit einem Lernmodul verbindet:"
               ]
             },
             {
               "type": "ul",
               "items": [
                 [
-                  "Einnahmen, Ausgaben und Budgets"
+                  "Erfassung von Einnahmen und Ausgaben nach Kategorie"
                 ],
                 [
-                  "Verfolgung von Sparzielen"
+                  "Budgets pro Kategorie mit Auslastung in Prozent"
                 ],
                 [
-                  "Monatsbilanz und visuelle Statistiken"
+                  "Sparziele mit Fortschrittsbalken"
                 ],
                 [
-                  "Modul zur Finanzbildung"
+                  "Monatsbilanz mit der Kategorie mit den höchsten Ausgaben und dem Anteil unnötiger Ausgaben"
+                ],
+                [
+                  "Finanzbildung in drei Stufen (Einsteiger, Fortgeschrittene und Experten) mit Videos, einem Buch der Woche und Tools"
                 ]
               ]
             }
@@ -349,21 +366,23 @@
             {
               "type": "p",
               "text": [
-                "MVVM hält die Screens unabhängig von den Daten; Room auf Basis von SQLite speichert alles lokal auf dem Gerät."
+                "Eine Schichtenarchitektur, die offline funktioniert: Jeder Screen ist ein Fragment, das an seinen Controller delegiert, und der Controller führt die Room-Abfragen im Hintergrund aus. Alles wird lokal auf dem Gerät gespeichert."
               ]
             },
             {
               "type": "flow",
               "steps": [
-                "View · XML",
-                "ViewModel",
-                "Repository",
+                "Screen · Fragment",
+                "Controller",
+                "DAO",
                 "Room · SQLite"
               ]
             },
             {
-              "type": "pending",
-              "text": "[BESTÄTIGEN: Repository-Schicht existiert im Code]"
+              "type": "p",
+              "text": [
+                "Getestet auf einem Xiaomi Redmi Note 8, einem OPPO A54, einem emulierten Pixel 5 und einem 10-Zoll-Tablet."
+              ]
             }
           ]
         },
@@ -375,28 +394,52 @@
               "type": "gallery",
               "items": [
                 {
-                  "kind": "screen",
-                  "label": "SCREEN · Übersicht",
-                  "alt": "Platzhalter für Screenshot: Übersicht",
-                  "ratio": "phone"
+                  "kind": "image",
+                  "src": "/projects/healthy-wallet/inicio.webp",
+                  "width": 416,
+                  "height": 762,
+                  "alt": "Startscreen von Healthy Wallet mit dem Gesamtsaldo und Zugängen zu Budgets, Buchungen, Zielen und Finanzbildung",
+                  "caption": "Start"
                 },
                 {
-                  "kind": "screen",
-                  "label": "SCREEN · Budgets",
-                  "alt": "Platzhalter für Screenshot: Budgets",
-                  "ratio": "phone"
+                  "kind": "image",
+                  "src": "/projects/healthy-wallet/balance.webp",
+                  "width": 415,
+                  "height": 749,
+                  "alt": "Monatsbilanz mit Ersparnis, Budgetauslastung, Zielfortschritt und Ausgabenanalyse",
+                  "caption": "Monatsbilanz"
                 },
                 {
-                  "kind": "screen",
-                  "label": "SCREEN · Statistiken",
-                  "alt": "Platzhalter für Screenshot: Statistiken",
-                  "ratio": "phone"
+                  "kind": "image",
+                  "src": "/projects/healthy-wallet/movimientos.webp",
+                  "width": 415,
+                  "height": 715,
+                  "alt": "Liste der Ausgaben und Einnahmen nach Kategorie, Betrag und Datum",
+                  "caption": "Buchungen"
                 },
                 {
-                  "kind": "screen",
-                  "label": "SCREEN · Lernen",
-                  "alt": "Platzhalter für Screenshot: Lernmodul",
-                  "ratio": "phone"
+                  "kind": "image",
+                  "src": "/projects/healthy-wallet/presupuestos.webp",
+                  "width": 411,
+                  "height": 715,
+                  "alt": "Budgets pro Kategorie mit Limit und Ausgaben sowie einem Balken für die Monatssumme",
+                  "caption": "Budgets"
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/healthy-wallet/meta.webp",
+                  "width": 419,
+                  "height": 752,
+                  "alt": "Detail eines Sparziels mit Fortschritt, Zieldatum und Buttons zum Einzahlen oder Löschen",
+                  "caption": "Sparziel im Detail"
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/healthy-wallet/educacion.webp",
+                  "width": 415,
+                  "height": 641,
+                  "alt": "Finanzbildung mit Programmfortschritt und Lernpfaden nach Stufen",
+                  "caption": "Finanzbildung"
                 }
               ]
             }
@@ -414,10 +457,60 @@
                   "label": "Note des Abschlussprojekts (von 10)"
                 },
                 {
-                  "value": "[#]",
-                  "label": "[AUSSTEHEND: eine echte Kennzahl – Screens, Tests, Entitäten…]",
-                  "pending": true
+                  "value": "14",
+                  "label": "Screens"
+                },
+                {
+                  "value": "8",
+                  "label": "Room-Entitäten"
                 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "beta",
+          "title": "Status: Beta",
+          "blocks": [
+            {
+              "type": "p",
+              "text": [
+                "Healthy Wallet ist eine funktionsfähige Beta für das Abschlussprojekt, nicht das fertige Produkt. Bis zum Launch fehlen noch:"
+              ]
+            },
+            {
+              "type": "ul",
+              "items": [
+                [
+                  {
+                    "strong": "Design."
+                  },
+                  " Oberfläche und Nutzererlebnis vor der Veröffentlichung verfeinern."
+                ],
+                [
+                  {
+                    "strong": "Cloud-Synchronisierung."
+                  },
+                  " Daten beim Gerätewechsel behalten."
+                ],
+                [
+                  {
+                    "strong": "Benachrichtigungen."
+                  },
+                  " Hinweise zu Budgets und Zielen sowie Zahlungserinnerungen."
+                ],
+                [
+                  {
+                    "strong": "Mehr Lerninhalte."
+                  },
+                  " Interaktive Übungen und persönliche Begleitung."
+                ],
+                [
+                  {
+                    "strong": "Erweiterte Analyse."
+                  },
+                  " Ausgabenprognosen auf Basis des Verlaufs."
+                ]
               ]
             }
           ]
@@ -597,14 +690,13 @@
         },
         {
           "label": "Website",
-          "value": "latahonadealejos.com",
-          "badge": "Bald online"
+          "value": "latahonadealejos.com"
         }
       ],
       "cover": {
         "kind": "screen",
         "label": "TITELBILD · Website auf Desktop + Smartphone · 16:8",
-        "alt": "Platzhalter für Bild: die Website von La Tahona auf Desktop und Smartphone",
+        "alt": "Startseite der Website von La Tahona de Alejos am Desktop, mit dem prämierten Roscón",
         "ratio": "wide"
       },
       "stack": [
@@ -629,6 +721,12 @@
               "type": "p",
               "text": [
                 "Eine Familienbäckerei mit zwei Filialen in Benavente brauchte eine Website, um ihre Produkte zu zeigen, beide Filialen auffindbar zu machen und später zu einem Onlineshop zu wachsen. Mein Ziel war, sie wie ein professionelles Produkt zu bauen: wartbar, barrierefrei und sowohl für Google als auch für KI-Assistenten leicht lesbar."
+              ]
+            },
+            {
+              "type": "p",
+              "text": [
+                "Die Website ist online. WooCommerce dient vorerst als Katalog mit 122 Produkten in 8 Kategorien und ist vorbereitet, die Tejas de Alejos später online zu verkaufen."
               ]
             }
           ]
@@ -709,24 +807,65 @@
                     },
                     ", damit KI-Assistenten das Unternehmen verstehen und zitieren können."
                   ]
+                },
+                {
+                  "title": "Datenschutz und Performance",
+                  "text": [
+                    "Keine Skripte von Drittanbietern beim ersten Laden: eigenes Cookie-Banner, Google Analytics und Karten laden erst nach Einwilligung. Selbst gehostete Schriften und eine strenge Content Security Policy (CSP)."
+                  ]
                 }
               ]
             }
           ]
         },
         {
-          "id": "code-screens",
-          "title": "Code & Screens",
+          "id": "screens",
+          "title": "Screens",
           "blocks": [
             {
               "type": "gallery",
               "items": [
                 {
-                  "kind": "screen",
-                  "label": "MOBIL · Startseite",
-                  "alt": "Platzhalter für Screenshot: Startseite auf dem Smartphone",
-                  "ratio": "phone",
-                  "caption": "Startseite auf dem Smartphone."
+                  "kind": "image",
+                  "src": "/projects/la-tahona-de-alejos/portada-escritorio.webp",
+                  "width": 1440,
+                  "height": 900,
+                  "alt": "Startseite von La Tahona de Alejos am Desktop, mit dem prämierten Roscón und den Öffnungszeiten",
+                  "caption": "Startseite am Desktop.",
+                  "wide": true
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/la-tahona-de-alejos/productos-escritorio.webp",
+                  "width": 1440,
+                  "height": 900,
+                  "alt": "Bereich Was wir backen, mit den Tejas de Alejos als Hauptprodukt",
+                  "caption": "Produktbereich am Desktop.",
+                  "wide": true
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/la-tahona-de-alejos/menu-movil.webp",
+                  "width": 420,
+                  "height": 909,
+                  "alt": "Geöffnetes Navigationsmenü auf dem Smartphone",
+                  "caption": "Menü auf dem Smartphone."
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/la-tahona-de-alejos/tejas-movil.webp",
+                  "width": 420,
+                  "height": 909,
+                  "alt": "Produktseite der Tejas de Alejos auf dem Smartphone, mit Breadcrumbs und Bilderkarussell",
+                  "caption": "Produktseite der Tejas de Alejos."
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/la-tahona-de-alejos/tiendas-movil.webp",
+                  "width": 420,
+                  "height": 909,
+                  "alt": "Bereich Finde uns in Benavente auf dem Smartphone, die Karte ist bis zur Zustimmung blockiert",
+                  "caption": "Die Karte lädt erst nach Zustimmung zu Cookies."
                 }
               ]
             }
@@ -740,18 +879,25 @@
               "type": "stats",
               "items": [
                 {
-                  "value": "6",
-                  "label": "Breakpoints, mobile-first von 360 bis 1920 px"
+                  "value": "100",
+                  "label": "in allen vier PageSpeed-Kategorien (Lighthouse), mobil und am Desktop"
                 },
                 {
-                  "value": "3",
-                  "label": "Schema-Typen: Bakery (2 Filialen), FAQPage, Breadcrumbs"
+                  "value": "0",
+                  "label": "Fehler im Rich-Results-Test von Google, mit 7 gültigen Elementen"
+                },
+                {
+                  "value": "122",
+                  "label": "Produkte im Katalog, in 8 Kategorien"
                 }
               ]
             }
           ]
         }
-      ]
+      ],
+      "links": {
+        "site": "Zur Website"
+      }
     },
     "portfolio": {
       "title": "Dieses Portfolio",
@@ -786,7 +932,7 @@
       "cover": {
         "kind": "screen",
         "label": "TITELBILD · Website auf Desktop + Smartphone · 16:8",
-        "alt": "Platzhalter für Bild: dieses Portfolio auf Desktop und Smartphone",
+        "alt": "Startseite dieses Portfolios am Desktop: Name, Vorstellung und Buttons zu Projekten, Kontakt und Lebenslauf",
         "ratio": "wide"
       },
       "stack": [
@@ -918,6 +1064,16 @@
                   ]
                 },
                 {
+                  "title": "Eigene Details",
+                  "text": [
+                    "Die Schichtenspur der Startseite (Oberfläche, API und Daten) kehrt in jeder Fallstudie wieder und zeigt, welche Schichten das Projekt berührt. Die Erfahrung ist als Git-Verlauf gezeichnet, mit Branches, die aus den Daten berechnet werden, und den laufenden Zertifizierungen als nicht committete Änderungen. Dazu ein Befehlsmenü mit ",
+                    {
+                      "code": "Ctrl K"
+                    },
+                    ", um sich per Tastatur durch die ganze Website zu bewegen."
+                  ]
+                },
+                {
                   "title": "Sicherheit",
                   "text": [
                     "Header für HSTS, ",
@@ -936,12 +1092,65 @@
                     {
                       "code": "Permissions-Policy"
                     },
-                    ", eine strenge CSP mit Hash für das einzige Inline-Skript (der Build schlägt fehl, wenn er nicht mehr passt), eine vor Spam geschützte E-Mail-Adresse und eine ",
+                    ", eine CSP mit Hash für das einzige Inline-Skript (der Build schlägt fehl, wenn der Hash nicht mehr passt), eine vor Spam geschützte E-Mail-Adresse und eine ",
                     {
                       "code": "security.txt"
                     },
                     "."
                   ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "screens",
+          "title": "Screens",
+          "blocks": [
+            {
+              "type": "gallery",
+              "items": [
+                {
+                  "kind": "image",
+                  "src": "/projects/portfolio/experiencia.webp",
+                  "width": 1440,
+                  "height": 1242,
+                  "alt": "Erfahrungsbereich als Git-Graph: Ausbildung in Blau, Arbeit in Grün und nicht committete Zertifizierungen",
+                  "caption": "Die Erfahrung als Git-Verlauf.",
+                  "wide": true
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/portfolio/menu-comandos.webp",
+                  "width": 1440,
+                  "height": 900,
+                  "alt": "Geöffnetes Befehlsmenü über der Startseite, mit Zugängen zu Bereichen, Fallstudien und Aktionen",
+                  "caption": "Befehlsmenü mit Ctrl K.",
+                  "wide": true
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/portfolio/hero-oscuro-movil.webp",
+                  "width": 420,
+                  "height": 909,
+                  "alt": "Startseite des Portfolios auf dem Smartphone im dunklen Theme",
+                  "caption": "Startseite auf dem Smartphone, dunkles Theme."
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/portfolio/menu-movil.webp",
+                  "width": 420,
+                  "height": 909,
+                  "alt": "Geöffnetes Navigationsmenü auf dem Smartphone, mit Sprachauswahl",
+                  "caption": "Menü auf dem Smartphone."
+                },
+                {
+                  "kind": "image",
+                  "src": "/projects/portfolio/caso-movil.webp",
+                  "width": 420,
+                  "height": 909,
+                  "alt": "Fallstudie La Tahona de Alejos auf dem Smartphone, mit ihrer Schichtenspur",
+                  "caption": "Eine Fallstudie auf dem Smartphone."
                 }
               ]
             }
@@ -963,12 +1172,8 @@
                   "label": "vorgerenderte Seiten (5 pro Sprache)"
                 },
                 {
-                  "value": "6",
-                  "label": "Breakpoints, von 360 bis 1920 px"
-                },
-                {
-                  "value": "1",
-                  "label": "Inline-Skript, per Hash in der CSP erlaubt"
+                  "value": "0",
+                  "label": "Barrierefreiheitsfehler (axe-core) auf allen 20 Seiten, hell und dunkel"
                 }
               ]
             }

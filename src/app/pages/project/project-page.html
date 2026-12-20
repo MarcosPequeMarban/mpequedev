@@ -11,8 +11,9 @@
         </ol>
       </nav>
 
-      @if (p.logo; as logo) {
-        <img class="case__logo" [src]="logo.src" alt="" [width]="logo.width" [height]="logo.height" decoding="async" />
+      @if (p.logo && !p.brandCover) {
+        @let logo = p.logo;
+        <img class="case__logo" [class.is-invert-dark]="logo.invertOnDark" [src]="logo.src" alt="" [width]="logo.width" [height]="logo.height" decoding="async" />
       }
       <p class="case__eyebrow tag_m">{{ p.eyebrow }}</p>
       <h1 class="case__title title_xl" id="case-title">{{ p.title }}</h1>
@@ -43,6 +44,14 @@
     <div class="container">
       @if (p.notice) {
         <p class="case__notice body_regular_m"><app-rich-text [text]="p.notice" /></p>
+      } @else if (p.coverImage; as img) {
+        <img class="case__cover case__cover--image" [src]="img.src" [width]="img.width" [height]="img.height" [alt]="p.cover?.alt ?? ''" fetchpriority="high" decoding="async" />
+      } @else if (p.brandCover && p.logo) {
+        <!-- Portada de marca: logo y nombre, sin capturas -->
+        <div class="case__cover case__brand" aria-hidden="true">
+          <img class="case__brand-logo" [src]="p.logo.src" [width]="p.logo.width" [height]="p.logo.height" alt="" decoding="async" />
+          <span class="case__brand-name">{{ p.title }}</span>
+        </div>
       } @else if (p.cover) {
         <div class="case__cover media-placeholder" role="img" [attr.aria-label]="p.cover.alt">
           <svg class="media-placeholder__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">

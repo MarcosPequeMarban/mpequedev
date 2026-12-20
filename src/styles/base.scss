@@ -125,6 +125,11 @@ dd {
     color: var(--color-bg);
   }
 }
+// Logos de un solo color oscuro: en el tema oscuro se invierten para que se vean
+:root[data-theme='dark'] .is-invert-dark {
+  filter: invert(1);
+}
+
 // 4. Placeholder de imagen (huecos discontinuos para fotos y capturas)
 
 .media-placeholder {
